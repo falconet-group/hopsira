@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hopsira brand kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111111; --orange: #FF5A20; --white: #FFFFFF; --paper: #F7F6F2; --stone: #E9E6DF;
+    --grey: #6B6B66; --orange-dark: #C93C0B; --orange-tint: #FFE8DE;
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 500 16px/1.55 Manrope, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 1120px; margin: 0 auto; padding: 56px 28px 96px; }
+  h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 800; margin: 0 0 16px; text-wrap: balance; }
+  h2 { font-size: 30px; letter-spacing: -0.02em; font-weight: 800; margin: 0 0 6px; }
+  h3 { font-size: 17px; font-weight: 700; margin: 0 0 4px; }
+  p { margin: 0 0 12px; max-width: 68ch; }
+  .eyebrow { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--grey); font-weight: 700; margin-bottom: 10px; }
+  .dot { color: var(--orange); }
+  section { margin-top: 72px; }
+  .lede { font-size: 19px; color: #33332F; }
+  .grid { display: grid; gap: 16px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); } .g5 { grid-template-columns: repeat(5, 1fr); }
+  @media (max-width: 820px) { .g3, .g4, .g5 { grid-template-columns: repeat(2, 1fr); } .g2 { grid-template-columns: 1fr; } }
+  .tile { border-radius: var(--radius); min-height: 220px; display: grid; place-items: center; padding: 36px; position: relative; overflow: hidden; }
+  .tile img { max-width: 78%; max-height: 150px; }
+  .tile small, .cap { position: absolute; left: 18px; bottom: 14px; font-size: 12px; font-weight: 600; opacity: 0.7; }
+  .white { background: var(--white); } .dark { background: var(--ink); color: var(--white); } .orange { background: var(--orange); color: var(--white); } .stone { background: var(--stone); }
+  .hero { min-height: 380px; } .hero img { max-height: 190px; }
+  .swatch { border-radius: var(--radius); padding: 18px; min-height: 170px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 13px; font-weight: 600; }
+  .swatch b { font-size: 16px; font-weight: 800; } .swatch span { font-variant-numeric: tabular-nums; opacity: 0.85; }
+  .ring { box-shadow: inset 0 0 0 1px rgba(17,17,17,0.08); }
+  .card { background: var(--white); border-radius: var(--radius); padding: 26px; }
+  .type-xl { font-size: clamp(36px, 5vw, 60px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+  .type-l { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid rgba(17,17,17,0.08); vertical-align: top; }
+  th { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey); }
+  td.num { font-variant-numeric: tabular-nums; }
+  .dont { background: var(--white); border-radius: var(--radius); padding: 22px; min-height: 190px; display: grid; place-items: center; position: relative; }
+  .dont img { max-width: 70%; max-height: 80px; }
+  .dont::after { content: "✕  " attr(data-why); position: absolute; left: 16px; bottom: 12px; font-size: 12px; font-weight: 700; color: var(--orange-dark); }
+  .mock { border-radius: var(--radius); overflow: hidden; background: var(--stone); outline: 1px solid rgba(17,17,17,0.08); outline-offset: -1px; }
+  .mock img { display: block; width: 100%; height: auto; }
+  .clear { position: relative; display: inline-block; padding: 44px; outline: 1.5px dashed var(--orange); outline-offset: -1px; border-radius: 6px; }
+  .clear img { height: 88px; display: block; }
+  video { width: 100%; border-radius: var(--radius); display: block; background: var(--white); }
+  code { font: 600 13px ui-monospace, Menlo, Consolas, monospace; background: var(--stone); padding: 2px 7px; border-radius: 6px; }
+  .pill { display: inline-block; background: var(--orange); color: #fff; font-weight: 700; border-radius: 999px; padding: 10px 20px; }
+  .pill.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+  footer { margin-top: 80px; font-size: 13px; color: var(--grey); }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Hopsira · Brand kit · v1.0 · December 2026</div>
+  <h1>The hopping <span class="dot">dot</span>.</h1>
+  <p class="lede">The dot is the guest whose turn it is. It hops out of the h and lands on the i. One dot, one meaning, everywhere.</p>
+
+  <section>
+    <div class="tile white hero ring"><img src="../logo/hopsira-lockup-color.png" alt="Hopsira logo, black symbol and wordmark with orange dots"></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">01 · Logo</div>
+    <h2>Logo versions</h2>
+    <p>Use the horizontal lockup first. Use the symbol alone where space is tight or where the name is already nearby (app icon, avatar, sticker). Use the stacked version in square and vertical formats.</p>
+    <div class="grid g3" style="margin-top:20px">
+      <div class="tile white ring"><img src="../logo/hopsira-lockup-color.png" alt=""><small>Primary · on white</small></div>
+      <div class="tile dark"><img src="../logo/hopsira-lockup-reversed.png" alt=""><small>Reversed · on ink</small></div>
+      <div class="tile orange"><img src="../logo/hopsira-lockup-on-orange.png" alt=""><small>On orange · all white</small></div>
+      <div class="tile stone"><img src="../logo/hopsira-mark-color.png" alt=""><small>Symbol</small></div>
+      <div class="tile dark"><img src="../logo/hopsira-stacked-reversed.png" alt="" style="max-height:170px"><small>Stacked</small></div>
+      <div class="tile white ring"><img src="../logo/hopsira-wordmark-color.png" alt=""><small>Wordmark</small></div>
+    </div>
+    <div class="grid g4" style="margin-top:16px">
+      <div class="tile stone"><img src="../logo/hopsira-app-icon-dark-1024.png" alt="" style="max-height:120px"><small>App icon</small></div>
+      <div class="tile dark"><img src="../logo/hopsira-app-icon-orange-1024.png" alt="" style="max-height:120px"><small>App icon · orange</small></div>
+      <div class="tile stone"><img src="../logo/hopsira-app-icon-light-1024.png" alt="" style="max-height:120px"><small>App icon · light</small></div>
+      <div class="tile white ring" style="display:flex;gap:18px;align-items:flex-end;justify-content:center">
+        <img src="../logo/hopsira-icon-64.png" alt="" style="width:64px;max-width:none"><img src="../logo/hopsira-icon-48.png" alt="" style="width:48px;max-width:none"><img src="../logo/hopsira-icon-32.png" alt="" style="width:32px;max-width:none"><img src="../logo/hopsira-icon-16.png" alt="" style="width:16px;max-width:none">
+        <small>64 · 48 · 32 · 16</small>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">02 · Space and size</div>
+    <h2>Clear space and minimum size</h2>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card" style="display:grid;place-items:center;min-height:260px"><div class="clear"><img src="../logo/hopsira-lockup-color.png" alt=""></div></div>
+      <div class="card">
+        <h3>Clear space</h3>
+        <p>Keep an empty margin on every side equal to the diameter of two orange dots. Nothing enters it: no text, no edge, no photo detail.</p>
+        <h3>Minimum size</h3>
+        <p>Lockup: 96 px wide on screen, 25 mm in print. Symbol: 16 px on screen, 6 mm in print. Below 24 px use the app icon tile so the dot stays visible.</p>
+        <h3>Placement</h3>
+        <p>Top left or centred. On photos, place it on a calm area or on a white, ink or orange panel.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">03 · Colour</div>
+    <h2>Palette</h2>
+    <p>Ink and white do the work. Orange is the signal: the dot, one button, one highlight per layout. If everything is orange, nothing is.</p>
+    <div class="grid g5" style="margin-top:20px">
+      <div class="swatch dark"><b>Ink</b><span>#111111</span><span>RGB 17 17 17</span></div>
+      <div class="swatch orange"><b>Hop Orange</b><span>#FF5A20</span><span>RGB 255 90 32</span></div>
+      <div class="swatch white ring"><b>White</b><span>#FFFFFF</span><span>RGB 255 255 255</span></div>
+      <div class="swatch ring" style="background:var(--paper)"><b>Paper</b><span>#F7F6F2</span><span>RGB 247 246 242</span></div>
+      <div class="swatch stone"><b>Stone</b><span>#E9E6DF</span><span>RGB 233 230 223</span></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <table>
+        <thead><tr><th>Pairing</th><th>Contrast</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>Ink on White or Paper</td><td class="num">18.9 : 1 / 17.5 : 1</td><td>All body text</td></tr>
+          <tr><td>White on Ink</td><td class="num">18.9 : 1</td><td>Dark panels, app icon</td></tr>
+          <tr><td>Ink on Hop Orange</td><td class="num">6.1 : 1</td><td>Small text on orange (preferred)</td></tr>
+          <tr><td>White on Hop Orange</td><td class="num">3.1 : 1</td><td>Logo and large headlines only (24 px bold and up)</td></tr>
+          <tr><td>Hop Orange on White</td><td class="num">3.1 : 1</td><td>The dot, icons, large numerals. Never body text</td></tr>
+          <tr><td>Orange Dark #C93C0B on White</td><td class="num">5.1 : 1</td><td>Orange text links and small labels</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">04 · Type</div>
+    <h2>Typography</h2>
+    <p>Manrope is the working brand typeface: geometric, friendly, free, with full Turkish characters (ç ğ ı İ ö ş ü). The wordmark itself is artwork and is never retyped.</p>
+    <div class="card" style="margin-top:20px">
+      <div class="type-xl">Hop! Sıran geldi<span class="dot">.</span></div>
+      <p style="margin-top:6px;color:var(--grey)">Display · Manrope ExtraBold 800 · tracking −3% · line height 105%</p>
+      <div class="type-l" style="margin-top:22px">Sen otur, telefonun seni çağırsın.</div>
+      <p style="color:var(--grey)">Headline · Manrope Bold 700 · tracking −2%</p>
+      <p style="margin-top:22px">Kafe ve restoranlar için QR ile sipariş çağrı sistemi. Müşteri QR'ı okutur, masasına oturur; siparişi hazır olunca telefonu çalar. Uygulama yok, cihaz yok, bekleme yok.</p>
+      <p style="color:var(--grey)">Body · Manrope Medium 500 · 16 px · line height 155%</p>
+      <div style="margin-top:22px;font-size:64px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-0.03em">112 <span style="font-size:16px;font-weight:600;color:var(--grey);letter-spacing:0">Order numbers · Manrope ExtraBold, tabular figures</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">05 · The dot</div>
+    <h2>One dot, one meaning</h2>
+    <div class="grid g3" style="margin-top:20px">
+      <div class="card"><h3>It means "your turn"</h3><p>Use the orange dot for the ready state, the current step, the active item. Nothing else gets to be an orange circle.</p></div>
+      <div class="card"><h3>It hops</h3><p>In motion the dot arrives with a bounce and settles. Two or three hops, quick ease-out, then stillness. It never spins, pulses forever or leaves a trail.</p></div>
+      <div class="card"><h3>It ends sentences</h3><p>Headlines may end with an orange full stop: Hop! Sıran geldi<span class="dot">.</span> One per layout.</p></div>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap"><span class="pill">Ücretsiz dene</span><span class="pill ghost">Nasıl çalışır?</span></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">06 · Voice</div>
+    <h2>How Hopsira talks</h2>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card">
+        <h3>Short, warm, a little playful</h3>
+        <p>We talk like a good barista: quick, friendly, clear. Turkish first, informal "sen". One idea per sentence.</p>
+        <table>
+          <tbody>
+            <tr><td>Guest line</td><td><b>Hop! Sıran geldi.</b></td></tr>
+            <tr><td>Venue line</td><td><b>Sen otur, telefonun seni çağırsın.</b></td></tr>
+            <tr><td>Proof line</td><td><b>Uygulama yok · Cihaz yok · Bekleme yok</b></td></tr>
+            <tr><td>Door line</td><td><b>Burada sıra beklemek yok.</b></td></tr>
+            <tr><td>Ready alert</td><td><b>Hop! Sıran geldi. Siparişin hazır.</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Say / don't say</h3>
+        <table>
+          <thead><tr><th>Say</th><th>Don't say</th></tr></thead>
+          <tbody>
+            <tr><td>Siparişin hazır.</td><td>Siparişiniz teslimata hazır hale gelmiştir.</td></tr>
+            <tr><td>QR'ı okut, otur.</td><td>Dijital sıra yönetim platformumuza giriş yapın.</td></tr>
+            <tr><td>Cihaz yok.</td><td>Donanım bağımsız bulut tabanlı çözüm.</td></tr>
+            <tr><td>5 dakikada kurulur.</td><td>Anında, sıfır efor, mucize gibi.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">07 · Misuse</div>
+    <h2>Don't</h2>
+    <div class="grid g4" style="margin-top:20px">
+      <div class="dont" data-why="Don't stretch"><img src="../logo/hopsira-lockup-color.png" alt="" style="transform:scaleX(1.45)"></div>
+      <div class="dont" data-why="Don't rotate"><img src="../logo/hopsira-lockup-color.png" alt="" style="transform:rotate(-12deg)"></div>
+      <div class="dont" data-why="Don't recolour the dot"><img src="../logo/hopsira-lockup-color.png" alt="" style="filter:hue-rotate(200deg)"></div>
+      <div class="dont" data-why="Don't add effects"><img src="../logo/hopsira-lockup-color.png" alt="" style="filter:drop-shadow(6px 8px 5px rgba(0,0,0,.55))"></div>
+      <div class="dont" data-why="Don't put black on a dark photo" style="background:#3a3a36"><img src="../logo/hopsira-lockup-mono-black.png" alt=""></div>
+      <div class="dont" data-why="Don't outline or box it"><img src="../logo/hopsira-lockup-color.png" alt="" style="outline:3px solid #111;outline-offset:6px"></div>
+      <div class="dont" data-why="Don't fade it"><img src="../logo/hopsira-lockup-color.png" alt="" style="opacity:.28"></div>
+      <div class="dont" data-why="Don't crowd it"><div style="display:flex;align-items:center;gap:4px;font-weight:800"><img src="../logo/hopsira-lockup-color.png" alt="" style="max-width:120px">YENİ!</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">08 · Applications</div>
+    <h2>In the venue</h2>
+    <p>Concept mockups. Printed pieces must be built from the logo files in this kit, not copied from these images.</p>
+    <div class="grid g4" style="margin-top:20px">
+      <div class="mock"><img src="mockup-table-card.png" alt="Table card with QR code on a cafe counter"></div>
+      <div class="mock"><img src="mockup-phone-notification.png" alt="Phone lock screen showing a Hopsira ready alert"></div>
+      <div class="mock"><img src="mockup-cup-sticker-apron.png" alt="Cup, sticker and apron with the Hopsira symbol"></div>
+      <div class="mock"><img src="mockup-door-decal.png" alt="Orange door decal on a coffee shop entrance"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">09 · Motion</div>
+    <h2>Logo reveal</h2>
+    <p>The dot hops in, the h draws itself, the dot lands under the short leg, the name slides out and a second dot hops onto the i. Five seconds, silent master. Files in <code>brand/motion/</code> as 16:9, 1:1 and 9:16.</p>
+    <video src="../motion/hopsira-logo-reveal-16x9.mp4" controls muted playsinline preload="metadata" style="margin-top:20px"></video>
+  </section>
+
+  <footer>Hopsira brand kit v1.0. Logo masters generated with Higgsfield from the founders' reference board; all other logo files are derived from those masters by <code>scripts/build_logo_assets.py</code>.</footer>
+</main>
+</body>
+</html>
