@@ -106,7 +106,7 @@ class Reveal:
         self.fill = skia.Paint(AntiAlias=True, Color=INK)
         self.orange = skia.Paint(AntiAlias=True, Color=ORANGE)
         self.dst_in = skia.Paint(BlendMode=skia.BlendMode.kDstIn)
-        self.masks = {l.char: PenMask(l, lg.stem, self.scale * 1.6) for l in lg.letters}
+        self.masks = {l.char: PenMask(l, lg.stem, self.scale * 2.0) for l in lg.letters}
 
     def letter_span(self, i):
         s = LETTER_START + i * LETTER_STEP
@@ -217,6 +217,8 @@ class PenMask:
     that never spills into a neighbouring stroke.
     """
 
+    REACH, BODY, WEB = 1.08, 1.08, 1.25
+
     def __init__(self, letter, stem, px_per_unit):
         from scipy.spatial import cKDTree
         pad = stem * 0.3
@@ -231,7 +233,10 @@ class PenMask:
         tip = stem * 0.5            # pen tip radius
         self.aa = 1.4 / px_per_unit
         self.lengths = letter.lengths
-        self.tip = tip
+        # Glyph strokes swell a little past the nominal stem width (joins,
+        # optical corrections), so the pen is slightly wider than the stem.
+        reach = tip * self.REACH
+        self.tip = reach
         dist, along = [], []
         for g, length in zip(letter.strokes, letter.lengths):
             pm = skia.PathMeasure(g, False)
@@ -245,16 +250,17 @@ class PenMask:
         owner = dist.argmin(axis=0)
         # Joins between strokes lie outside every stroke body. They arrive
         # with the later stroke, the one that makes the join.
-        web = dist.min(axis=0) > tip * 1.06
+        web = dist.min(axis=0) > tip * self.BODY
         for i in range(len(letter.strokes)):
-            owner = np.where(web & (dist[i] <= tip * 1.6), i, owner)
+            owner = np.where(web & (dist[i] <= tip * self.WEB), i, owner)
         self.first = []
         for i in range(len(letter.strokes)):
             d = dist[i]
-            touch = along[i] - np.sqrt(np.clip(tip * tip - d * d, 0, None))
+            touch = along[i] - np.sqrt(np.clip(reach * reach - d * d, 0, None))
             # A pixel is drawn by the stroke whose centre line is nearest, and
             # also by any stroke whose own body (tip radius) passes over it.
-            mine = (d <= tip * 1.03) | (owner == i)
+            mine = (d <= tip * self.BODY) | (owner == i)
+            self.owner = owner.reshape(h, w)
             self.first.append(np.where(mine, touch, np.inf).reshape(h, w).astype(np.float32))
         total = sum(letter.lengths)
         self.spans, acc = [], 0.0
