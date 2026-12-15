@@ -1,0 +1,122 @@
+{
+ "video": "D:/claude-tmp/claude/s/885650483211/scratchpad/pic/reveal-16x9.mp4",
+ "keep_audio": "no",
+ "cues": [
+  {
+   "t": 0.34,
+   "label": "h stem",
+   "file": "D:/hopsira/brand/motion/sfx_clips/stroke_slow.wav",
+   "role": "whoosh",
+   "anchor": "start",
+   "gain_db": -15,
+   "fit_dur": 0.66,
+   "lowpass": 6000,
+   "pan": -0.4
+  },
+  {
+   "t": 0.78,
+   "label": "h arch",
+   "file": "D:/hopsira/brand/motion/sfx_clips/stroke_d.wav",
+   "role": "whoosh",
+   "anchor": "start",
+   "gain_db": -15,
+   "lowpass": 6000,
+   "pan": -0.34
+  },
+  {
+   "t": 1.3,
+   "label": "dot under h",
+   "file": "D:/hopsira/brand/motion/sfx_clips/pop_1.wav",
+   "role": "pop",
+   "gain_db": -3,
+   "pan": -0.3
+  },
+  {
+   "t": 1.4,
+   "label": "o",
+   "file": "D:/hopsira/brand/motion/sfx_clips/stroke_c.wav",
+   "role": "whoosh",
+   "anchor": "start",
+   "gain_db": -17,
+   "lowpass": 6000,
+   "pan": -0.2
+  },
+  {
+   "t": 1.71,
+   "label": "p",
+   "file": "D:/hopsira/brand/motion/sfx_clips/stroke_a.wav",
+   "role": "whoosh",
+   "anchor": "start",
+   "gain_db": -17,
+   "lowpass": 6000,
+   "pan": -0.08
+  },
+  {
+   "t": 2.02,
+   "label": "s",
+   "file": "D:/hopsira/brand/motion/sfx_clips/stroke_d.wav",
+   "role": "whoosh",
+   "anchor": "start",
+   "gain_db": -17,
+   "pitch": 1,
+   "lowpass": 6000,
+   "pan": 0.05
+  },
+  {
+   "t": 2.35,
+   "label": "i",
+   "file": "D:/hopsira/brand/motion/sfx_clips/stroke_b.wav",
+   "role": "whoosh",
+   "anchor": "start",
+   "gain_db": -17,
+   "lowpass": 6000,
+   "pan": 0.16
+  },
+  {
+   "t": 2.64,
+   "label": "r",
+   "file": "D:/hopsira/brand/motion/sfx_clips/stroke_a.wav",
+   "role": "whoosh",
+   "anchor": "start",
+   "gain_db": -17,
+   "pitch": -1,
+   "lowpass": 6000,
+   "pan": 0.26
+  },
+  {
+   "t": 2.7,
+   "label": "dot on i",
+   "file": "D:/hopsira/brand/motion/sfx_clips/pop_2.wav",
+   "role": "pop",
+   "gain_db": -3,
+   "pitch": 3,
+   "pan": 0.16
+  },
+  {
+   "t": 2.95,
+   "label": "a",
+   "file": "D:/hopsira/brand/motion/sfx_clips/stroke_c.wav",
+   "role": "whoosh",
+   "anchor": "start",
+   "gain_db": -17,
+   "pitch": 1,
+   "lowpass": 6000,
+   "pan": 0.38
+  },
+  {
+   "t": 3.58,
+   "label": "wordmark settles",
+   "file": "D:/hopsira/brand/motion/sfx_clips/kalimba_c5.wav",
+   "role": "chime",
+   "gain_db": 3,
+   "layers": [
+    {
+     "dt": 0.0,
+     "file": "D:/hopsira/brand/motion/sfx_clips/sansula_f4.wav",
+     "role": "chime",
+     "gain_db": -7
+    }
+   ]
+  }
+ ]
+}

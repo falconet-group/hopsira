@@ -40,3 +40,18 @@ Open [kit/brand-guidelines.html](kit/brand-guidelines.html) in a browser for the
 python scripts/build_logo_assets.py
 python scripts/trace_mark_svg.py
 ```
+
+## One-word logo and write-on reveal (primary)
+
+The primary logo is one word: the custom hopping **h** is the first letter, followed by `opsıra` set in Manrope (weight 770, real font outlines), with an orange dot under the h and on the i.
+
+- `logo/hopsira-logo-{color,reversed,mono-black,mono-white}.svg` and `.png` (4000 px wide, transparent)
+- `fonts/` holds Manrope (SIL Open Font License, see `fonts/OFL.txt`)
+- `motion/hopsira-wordmark-reveal-16x9-4k.mp4` (3840x2160, 60 fps, 6 s, with sound), plus `-16x9-1080p`, `-1x1` (2160x2160) and `-9x16` (2160x3840)
+- `motion/hopsira-wordmark-reveal-endframe.png`, `motion/hopsira-wordmark-reveal-sfx.wav` (sound only)
+- `motion/reveal-cues.json` (picture timing), `motion/reveal-sfx-cues.json` (sound placement)
+- `motion/sfx_raw/` source recordings from Freesound via Openverse, all CC0, each with a `.credit.json`; `motion/sfx_clips/` the trimmed pieces used
+
+Rebuild: `python scripts/export_wordmark.py` and `python scripts/render_reveal.py --size 3840x2160 --out <file.mp4>` (needs `skia-python`, `fonttools`, `numpy`, `pillow`, and ffmpeg).
+
+The earlier symbol-plus-wordmark lockup files (`hopsira-lockup-*`) and the Higgsfield reveal (`hopsira-logo-reveal-*`) are kept for reference but are superseded by the one-word logo.
