@@ -105,6 +105,8 @@ class Reveal:
         self.cy = -lg.asc * 0.5 + lg.asc * 0.04
         self.fill = skia.Paint(AntiAlias=True, Color=INK)
         self.orange = skia.Paint(AntiAlias=True, Color=ORANGE)
+        self.dst_in = skia.Paint(BlendMode=skia.BlendMode.kDstIn)
+        self.masks = {l.char: PenMask(l, lg.stem, self.scale * 1.6) for l in lg.letters}
 
     def letter_span(self, i):
         s = LETTER_START + i * LETTER_STEP
@@ -195,18 +197,86 @@ class Reveal:
             canvas.drawPath(letter.outline, self.fill)
             canvas.restore()
             return
-        prog = EASE_WRITE(p)
-        canvas.clipPath(letter.outline, skia.ClipOp.kIntersect, True)
-        total = sum(letter.lengths)
-        acc = 0.0
-        for g, length, width in zip(letter.strokes, letter.lengths, letter.mask_widths):
-            a, b = acc / total, (acc + length) / total
-            acc += length
-            s, e = a * 0.82, b * 0.82 + 0.18
-            local = clamp((prog - s) / (e - s))
-            if local > 0:
-                canvas.drawPath(segment(g, local), stroke_paint(width, INK))
+        # The glyph itself is always drawn as a vector; only the moving pen
+        # front comes from the mask, so edges are identical to the final logo.
+        mask = self.masks[letter.char]
+        canvas.saveLayer(mask.rect, None)
+        canvas.drawPath(letter.outline, self.fill)
+        canvas.drawImageRect(mask.image(EASE_WRITE(p)), mask.rect,
+                             skia.SamplingOptions(skia.FilterMode.kLinear), self.dst_in)
         canvas.restore()
+        canvas.restore()
+
+
+class PenMask:
+    """Where the pen has been, for one letter.
+
+    Every pixel of the letter is tied to the stroke it belongs to and to the
+    distance along that stroke at which a round pen tip, as wide as the stroke
+    itself, first touches it. The reveal front is therefore a clean round tip
+    that never spills into a neighbouring stroke.
+    """
+
+    def __init__(self, letter, stem, px_per_unit):
+        from scipy.spatial import cKDTree
+        pad = stem * 0.3
+        b = letter.bounds
+        self.rect = skia.Rect.MakeLTRB(b.left() - pad, b.top() - pad, b.right() + pad, b.bottom() + pad)
+        w = max(2, int(math.ceil(self.rect.width() * px_per_unit)))
+        h = max(2, int(math.ceil(self.rect.height() * px_per_unit)))
+        xs = self.rect.left() + (np.arange(w) + 0.5) * self.rect.width() / w
+        ys = self.rect.top() + (np.arange(h) + 0.5) * self.rect.height() / h
+        gx, gy = np.meshgrid(xs, ys)
+        pts = np.stack([gx.ravel(), gy.ravel()], axis=1)
+        tip = stem * 0.5            # pen tip radius
+        self.aa = 1.4 / px_per_unit
+        self.lengths = letter.lengths
+        self.tip = tip
+        dist, along = [], []
+        for g, length in zip(letter.strokes, letter.lengths):
+            pm = skia.PathMeasure(g, False)
+            n = max(8, int(length / 1.5))
+            s = np.linspace(0, length, n)
+            xy = np.array([tuple(pm.getPosTan(float(v))[0]) for v in s])
+            d, idx = cKDTree(xy).query(pts)
+            dist.append(d)
+            along.append(s[idx])
+        dist, along = np.array(dist), np.array(along)
+        owner = dist.argmin(axis=0)
+        # Joins between strokes lie outside every stroke body. They arrive
+        # with the later stroke, the one that makes the join.
+        web = dist.min(axis=0) > tip * 1.06
+        for i in range(len(letter.strokes)):
+            owner = np.where(web & (dist[i] <= tip * 1.6), i, owner)
+        self.first = []
+        for i in range(len(letter.strokes)):
+            d = dist[i]
+            touch = along[i] - np.sqrt(np.clip(tip * tip - d * d, 0, None))
+            # A pixel is drawn by the stroke whose centre line is nearest, and
+            # also by any stroke whose own body (tip radius) passes over it.
+            mine = (d <= tip * 1.03) | (owner == i)
+            self.first.append(np.where(mine, touch, np.inf).reshape(h, w).astype(np.float32))
+        total = sum(letter.lengths)
+        self.spans, acc = [], 0.0
+        for length in letter.lengths:
+            a, b2 = acc / total, (acc + length) / total
+            acc += length
+            self.spans.append((a * 0.93, b2 * 0.93 + 0.07))
+
+    def image(self, prog):
+        alpha = None
+        for first, length, (s, e) in zip(self.first, self.lengths, self.spans):
+            local = clamp((prog - s) / (e - s))
+            if local <= 0:
+                continue
+            front = -self.tip + local * (length + self.tip + self.aa)
+            a = np.clip((front - first) / self.aa + 0.5, 0, 1)
+            alpha = a if alpha is None else np.maximum(alpha, a)
+        if alpha is None:
+            alpha = np.zeros_like(self.first[0])
+        arr = np.ascontiguousarray((alpha * 255).astype(np.uint8))
+        self._keep = arr
+        return skia.Image.fromarray(arr, colorType=skia.kAlpha_8_ColorType)
 
 
 def frame_array(rv, surface, t):

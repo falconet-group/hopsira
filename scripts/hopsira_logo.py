@@ -143,13 +143,13 @@ class Logo:
         P = lambda u, v: (L + u * W, T + v * H)
         h = st / 2
         if ch == "o":
-            strokes = [oval(L + h, T + h * 0.9, L + W - h, T + H - h * 0.9, -90, -372)]
+            strokes = [oval(L + h, T + h * 0.9, L + W - h, T + H - h * 0.9, -90, -360)]
             width = [st * 1.75]
         elif ch == "p":
             xh_bottom = 0.0  # baseline
             strokes = [
                 line((L + h, T + h * 0.2), (L + h, T + H)),
-                oval(L + h * 1.1, T + h * 0.9, L + W - h, xh_bottom + 15 - h * 0.9, 180, 372),
+                oval(L + h * 1.1, T + h * 0.9, L + W - h, xh_bottom + 15 - h * 0.9, 180, 360),
             ]
             width = [st * 1.12, st * 1.75]
         elif ch == "s":
@@ -163,15 +163,18 @@ class Logo:
         elif ch == "r":
             strokes = [
                 line((L + h, T), (L + h, T + H)),
-                spline([(L + h, T + H * 0.62), (L + h + W * 0.10, T + H * 0.26), P(0.62, 0.095), P(1.02, 0.10)]),
+                spline([(L + h, T + H * 0.40), (L + h + W * 0.12, T + H * 0.24), P(0.62, 0.095), P(1.02, 0.10)]),
             ]
             width = [st * 1.12, st * 1.9]
         elif ch == "a":
+            xs = L + W * 0.8575     # measured centre of the stem
             strokes = [
-                spline([P(0.10, 0.30), P(0.26, 0.135), P(0.50, 0.085), P(0.74, 0.16), P(0.845, 0.36),
-                        P(0.86, 0.70), P(0.86, 1.02)]),
-                spline([P(0.80, 0.47), P(0.52, 0.50), P(0.24, 0.57), P(0.115, 0.73), P(0.22, 0.89),
-                        P(0.46, 0.925), P(0.70, 0.85), P(0.82, 0.68)]),
+                # top arc, then straight down the stem
+                spline([P(0.09, 0.31), P(0.27, 0.15), P(0.50, 0.09), P(0.72, 0.15), (xs, T + H * 0.36),
+                        (xs, T + H * 0.50), (xs, T + H * 0.75), (xs, T + H * 1.02)]),
+                # bowl: leaves the stem, loops round and returns into it
+                spline([(xs, T + H * 0.455), P(0.52, 0.50), P(0.24, 0.57), P(0.115, 0.73), P(0.22, 0.89),
+                        P(0.46, 0.925), P(0.68, 0.85), (xs, T + H * 0.70)]),
             ]
             width = [st * 1.5, st * 1.5]
         return Letter(ch, out, strokes, width)
