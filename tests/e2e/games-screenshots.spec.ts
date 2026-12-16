@@ -165,3 +165,20 @@ test('memory match shot', async ({ page, request }) => {
   await page.waitForTimeout(450);
   await page.screenshot({ path: `${dir}/20-memory-playing.png`, fullPage: true });
 });
+test('minesweeper shots', async ({ page, request }) => {
+  const a = await order(request);
+  await page.goto(`/demo/o/${a.guestToken}/games/minesweeper`);
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: `${dir}/21-minesweeper-start.png`, fullPage: true });
+  // A game under way: an area open and two mines flagged.
+  const cell = (i: number) => page.locator(`[data-testid="ms-cell"][data-index="${i}"]`);
+  await cell(27).click();
+  const mines = (await page.getByTestId('ms').getAttribute('data-mines'))!.split(',').map(Number);
+  await cell(mines[0]!).click({ button: 'right' });
+  await cell(mines[1]!).click({ button: 'right' });
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: `${dir}/22-minesweeper-playing.png`, fullPage: true });
+  await cell(mines[2]!).click();
+  await page.waitForTimeout(900);
+  await page.screenshot({ path: `${dir}/23-minesweeper-lost.png`, fullPage: true });
+});

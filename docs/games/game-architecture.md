@@ -34,6 +34,7 @@ Status of each game: `game-development-status.md`. Live play between two phones:
 | `src/rules/snake-and-ladders.ts` | Snake and Ladders rules: the board (ladders, snakes, zig-zag numbering) and a roll. The die is rolled inside `apply` with the server's random source, so a phone only says "roll". |
 | `src/rules/snake.ts` | Snake rules: step, turn, eat, crash, speed for a score, board size for a screen width. Pure functions; the phone runs them, the server never sees a Snake game. |
 | `src/rules/memory-match.ts` | Memory Match rules: three levels (6, 8 or 10 pairs on 3 × 4, 4 × 4 or 4 × 5 cards), a fair shuffle, turning cards, pair or miss, a third tap hiding a missed pair at once, the end, and reading a saved game back safely. |
+| `src/rules/minesweeper.ts` | Minesweeper rules: three levels (8 × 8 with 10 mines, 9 × 11 with 18, 9 × 14 with 28; never more than 9 columns, so a square stays near 40 px on a phone), mines laid on the first open away from it and its neighbours, the numbers, an empty square opening its area, flags (a flagged square does not open), tapping a number whose flags match to open the rest, win and loss, and reading a saved game back safely. |
 | `src/rules/game-2048.ts` | 2048 rules: slide, merge (each tile once a move, the pair nearest the wall first), score, the new 2 or 4, no moves left, reaching 2048, and reading a saved game back safely. Every tile keeps an id while it slides, and a move reports which tiles merged, which slid into a merge and which was added, so the screen can animate it. |
 | `src/ai/four-in-a-row-ai.ts` | The computer opponent: minimax with alpha-beta pruning; Kolay, Orta, Zor look 2, 4, 6 moves ahead, Kolay also plays a random column 30 % of the time. Pure, so it is unit-tested. |
 | `src/rules/dots-and-boxes.ts` | Dots and Boxes rules: 4 × 4 boxes; the player who closes a box moves again (the engine just asks the rules whose turn it is). |
@@ -57,7 +58,7 @@ A 1v1 turn-based game is five pure functions and a move schema:
 
 Adding a 1v1 game means writing these, adding the key to `VERSUS_RULES`, and marking it `playable` in the registry. The server engine needs no change.
 
-Solo games (Snake, 2048, Memory, Minesweeper) run fully on the phone. They will share a `SoloHost` component (phase 3) and send a finished score to `POST /scores`.
+Solo games (Snake, 2048, Memory, Minesweeper) run fully on the phone, inside the shared `SoloHost` component. Bests are kept on the phone. The server can store a finished score (`POST /scores`), but no solo game sends one yet.
 
 ## 3. Server: `apps/api/src/modules/games`
 
@@ -99,6 +100,9 @@ Both are kept 30 days. They are enough for a "today in this venue" leaderboard l
 | `snake-and-ladders/SnakeAndLadders.svelte` | The board for Snake and Ladders: squares, ladders and snakes drawn in SVG, the die, and the piece hopping square by square before it climbs or slides. |
 | `memory-match/MemoryMatch.svelte` | Memory Match: cards are buttons that turn with a CSS 3D flip; a missed pair turns back after 0.9 s (or at once on the next tap); the clock starts with the first card and stops while the Ready alert shows or the page is hidden; best (fewest moves) kept per level; the game in progress and its time are kept on the phone. Every card says its number and shape to screen readers. |
 | `memory-match/MemoryFace.svelte` | The ten card pictures: brand shapes in Hop Orange and navy that differ in outline, not only colour. Spec 11 §5 wants the venue's own product photos when it has some; venues cannot upload photos yet, so the shapes are used everywhere for now. |
+| `minesweeper/Minesweeper.svelte` | Minesweeper: the game, the mode switch (Aç / Bayrak), the clock (starts with the first square, stops while the Ready alert shows or the page is hidden), best time per level, the result panel, and the game in progress kept on the phone. |
+| `minesweeper/MinesField.svelte` | The field: one set of pointer handlers for all squares. A tap opens (or flags in Bayrak mode); holding 0.38 s flags and the lift does not open; a right click flags; arrows move and F flags. Squares redraw only when they change, their content sits in its own fixed box, and animations change colour only, so a tap stays within a frame on a slow phone. Every square says its row, column and state to screen readers. |
+| `minesweeper/MinesIcon.svelte` | The flag and the mine, drawn to match the game's card art. |
 | `2048/Game2048.svelte` | 2048: swipe, arrow keys or WASD; tiles slide with a CSS transform (110 ms), merged tiles pop in where the pair met, a new tile grows in. The game in progress is kept on the phone (`hopsira.games.2048.game`), so leaving for the order screen loses nothing. "New game" asks once more when points would be lost. Starts the sound system on the first touch so the first merge sound does not hold up the move. |
 | `snake/Snake.svelte` | Snake: times the steps with `requestAnimationFrame`, draws on one canvas every frame so the snake glides between squares (also through the walls with wrap on), swipe, keys and the optional arrow pad. The checkerboard is drawn once and copied. |
 | `four-in-a-row/computer.ts`, `ai.worker.ts` | Runs the computer's search in a Web Worker; falls back to the main thread if the phone cannot start one. |
