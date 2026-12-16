@@ -14,7 +14,7 @@
   const START = 4 * 60 + 32;
   let left = $state(START);
   onMount(() => {
-    if (!live || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!live) return;
     const t = setInterval(() => (left = left > 1 ? left - 1 : START), 1000);
     return () => clearInterval(t);
   });
@@ -308,11 +308,6 @@
       opacity: 0;
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .plain .ring::after {
-      animation: none;
-    }
-  }
   /* Hopsira's own look: sentence case in the page font, and a soft orange wash instead of stripes. */
   .plain:not([data-state='ready'])::before {
     content: '';
@@ -486,12 +481,5 @@
   .rh {
     font-size: 3.4cqw;
     font-weight: 600;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .dash,
-    .dots i,
-    .caret {
-      animation: none;
-    }
   }
 </style>

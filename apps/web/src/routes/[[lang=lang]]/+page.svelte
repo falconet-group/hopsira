@@ -386,11 +386,4 @@
       grid-template-columns: 1fr;
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .pager,
-    .hop {
-      translate: none;
-      rotate: none;
-    }
-  }
 </style>

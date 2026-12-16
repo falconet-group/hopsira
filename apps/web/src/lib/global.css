@@ -123,11 +123,6 @@ html[lang='ar'] .label {
     outline-offset: 12px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .btn:hover {
-    animation: none !important;
-  }
-}
 
 .btn:active {
   transform: scale(0.98);
@@ -199,15 +194,3 @@ bdi.num {
   font-variant-numeric: tabular-nums;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}

@@ -184,10 +184,4 @@
       margin-inline-start: 0;
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .tile {
-      translate: none;
-      animation: none;
-    }
-  }
 </style>

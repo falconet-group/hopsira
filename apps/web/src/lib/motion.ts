@@ -1,6 +1,8 @@
 // Scroll-triggered motion for the landing page. Without JavaScript nothing is hidden.
 
-const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+// The founders decided (16 Dec 2026) that the site animates for everyone, including visitors whose
+// device asks for reduced motion. To honour that setting again, return the media query here.
+const reduced = () => false;
 
 /** Holds an element back (class `pre`) until it scrolls into view, then adds `in`. */
 export function reveal(node: HTMLElement, opts: { delay?: number } = {}) {
@@ -53,7 +55,7 @@ export function count(node: HTMLElement, opts: { from: number; ms?: number }) {
 const finePointer = () => typeof matchMedia === 'function' && matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 /** Sets --mx / --my (-1…1) on the element from where the pointer is over it, eased, so children
- *  can drift a little with the mouse. Does nothing on touch screens or with reduced motion. */
+ *  can drift a little with the mouse. Does nothing on touch screens. */
 export function pointerShift(node: HTMLElement) {
   if (reduced() || !finePointer()) return;
   let x = 0, y = 0, tx = 0, ty = 0, raf = 0;

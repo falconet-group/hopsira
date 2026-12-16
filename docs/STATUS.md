@@ -52,7 +52,8 @@ Last updated: 16 December 2026.
   - Headline: the word Hopsira is the real logo file; the text stays for screen readers.
   - The page fills the screen (content up to 1760 px wide) and the navy frame is fixed to the window, so all four corners stay curved while scrolling. A thin orange line along the top shows scroll progress.
   - A soft round cursor replaces the arrow on mouse devices, as in the reference; it swells over links and buttons and steps aside in form fields. Touch screens are unchanged.
-  - More motion: rings spreading from the hero phone, phone and tiles drifting with the pointer, a moving band of the three promises, feature cards leaning towards the pointer, a ring on button hover, a breathing ring on the phone badge. All of it is off for visitors who ask for reduced motion.
+  - More motion: rings spreading from the hero phone, phone and tiles drifting with the pointer, a moving band of the three promises, feature cards leaning towards the pointer, a ring on button hover, a breathing ring on the phone badge.
+  - Reduced motion: on 16 December 2026 the founders decided the site animates for everyone, so it no longer calms down when a device asks for reduced motion (Windows "Show animations" off, for example). The Ready takeover on the order page keeps its own calm version. To reverse it: `reduced()` in `apps/web/src/lib/motion.ts` and `scroll.ts`, and the `prefers-reduced-motion` blocks removed in that commit. This is an accessibility trade-off to review before launch.
   - Footer: "Powered by TheFalconetGroup" and an Instagram icon. The icon links to https://www.instagram.com/hopsira.tr/ and opens in a new tab.
   - Hover feedback on buttons, cards and footer links. Footer has page navigation. No social icons: Hopsira has no social accounts to link to yet.
   - Lighthouse after this change: landing pages 92 to 94 performance, 100 accessibility.

@@ -15,9 +15,8 @@
   let { m, locale }: { m: Messages; locale: Locale } = $props();
   let view = $state<ShowState>('waiting');
 
-  // The phone waits, rings, waits again. Still for visitors who ask for reduced motion.
+  // The phone waits, rings, waits again.
   onMount(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let t: ReturnType<typeof setTimeout>;
     const loop = () => {
       view = view === 'waiting' ? 'ready' : 'waiting';
@@ -366,26 +365,6 @@
     }
     .t4 {
       right: -20%;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hero,
-    .phone,
-    .tile {
-      translate: none;
-      scale: none;
-      opacity: 1;
-      transform: none;
-    }
-    .circles,
-    .phone,
-    .tile {
-      animation: none;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .pulses {
-      display: none;
     }
   }
 </style>

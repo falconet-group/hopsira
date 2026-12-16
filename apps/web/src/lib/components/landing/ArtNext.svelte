@@ -256,9 +256,4 @@
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .art :is(*, *::before) {
-      animation: none !important;
-    }
-  }
 </style>

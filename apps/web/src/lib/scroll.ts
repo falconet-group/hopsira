@@ -1,9 +1,11 @@
 // Scroll feel for the landing page: a gliding wheel scroll (Lenis) and scroll-linked values
-// that CSS turns into movement. Without JavaScript, or with reduced motion, nothing here runs
+// that CSS turns into movement. Without JavaScript nothing here runs
 // and every element sits in its finished place.
 import type Lenis from 'lenis';
 
-const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+// The founders decided (16 Dec 2026) that the site animates for everyone, including visitors whose
+// device asks for reduced motion. To honour that setting again, return the media query here.
+const reduced = () => false;
 const clamp = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
 let lenis: Lenis | null = null;

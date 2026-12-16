@@ -409,12 +409,4 @@
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .art :is(*, *::before) {
-      animation: none !important;
-    }
-    .st .s1 {
-      opacity: 0;
-    }
-  }
 </style>

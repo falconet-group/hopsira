@@ -64,9 +64,4 @@
       translate: 0 0;
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .hole[data-v='3'] {
-      animation: none;
-    }
-  }
 </style>

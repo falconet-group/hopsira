@@ -5,7 +5,7 @@
 <script lang="ts">
   // Small moving pictures for the platform cards. They are drawings of how each part works or
   // will work, not screenshots: the card they sit in says whether the part exists today.
-  // Each loop is six seconds, uses only transform and opacity, and stops for reduced motion.
+  // Each loop is six seconds and uses only transform and opacity.
   import type { Messages } from '@hopsira/i18n';
   import ArtNext from './ArtNext.svelte';
   import ArtToday from './ArtToday.svelte';

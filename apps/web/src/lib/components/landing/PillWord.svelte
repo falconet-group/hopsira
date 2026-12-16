@@ -83,18 +83,4 @@
       opacity: 0;
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .word {
-      animation: none;
-    }
-    .ring {
-      animation: none;
-      scale: 1.3;
-      opacity: 0.5;
-    }
-    .r2,
-    .r3 {
-      display: none;
-    }
-  }
 </style>

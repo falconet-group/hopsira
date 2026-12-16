@@ -11,12 +11,11 @@
 
   onMount(() => {
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const root = document.documentElement;
     root.classList.add('soft-cursor');
     let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
     const tick = () => {
-      const k = calm ? 1 : 0.22;
+      const k = 0.22;
       x += (tx - x) * k;
       y += (ty - y) * k;
       dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;

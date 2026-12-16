@@ -81,7 +81,7 @@
 :root {
   --intro: 0s;
 }
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   :root:not(.intro-done) {
     --intro: 2.35s;
   }
@@ -159,25 +159,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pre,
-  .pre.in {
-    opacity: 1;
-    transform: none;
-  }
-  .draw,
-  .draw::after,
-  .float,
-  .rise-in,
-  .pop-in {
-    animation: none !important;
-  }
-  .rise {
-    translate: none;
-    scale: none;
-    opacity: 1;
-  }
-  .draw::after {
-    display: none;
-  }
-}

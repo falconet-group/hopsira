@@ -1,7 +1,7 @@
 <script lang="ts">
   // The example scenario: one order at the showcase venue, step by step. The scene pins to the
   // screen and scrolling walks through the four steps while the phone changes; tapping a step
-  // scrolls to it. With reduced motion, or without JavaScript, it is a plain list where a tap
+  // scrolls to it. Without JavaScript it is a plain list where a tap
   // changes the phone.
   import { onMount } from 'svelte';
   import type { Locale, Messages } from '@hopsira/i18n';
@@ -23,7 +23,7 @@
   let scene = $state<HTMLElement>();
 
   onMount(() => {
-    pinned = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    pinned = true;
   });
 
   function onProgress(p: number) {

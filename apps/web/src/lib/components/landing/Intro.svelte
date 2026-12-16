@@ -21,7 +21,7 @@
       played = true;
       document.documentElement.classList.add('intro-done');
     };
-    if (played || matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+    if (played) return done();
     const fly = setTimeout(() => {
       const target = document.querySelector('header .brand svg');
       if (!target || !logo || !root) return;
@@ -195,11 +195,6 @@
     }
     to {
       translate: 0 0;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .intro {
-      display: none;
     }
   }
 </style>
