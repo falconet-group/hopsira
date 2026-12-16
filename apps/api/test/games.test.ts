@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import type { AddressInfo } from 'node:net';
 import { gameMatch, gameScore } from '@hopsira/db';
-import type { DotsAndBoxesState, RoomView, TicTacToeState } from '@hopsira/games';
+import type { DotsAndBoxesState, FourInARowState, RoomView, TicTacToeState } from '@hopsira/games';
 import type { GuestIdentity, GuestResolver } from '../src/modules/games/identity.ts';
 import { testApp } from './helpers.ts';
 
@@ -105,7 +105,7 @@ describe('matchmaking', () => {
     const s = setup();
     const a = s.v.guest('b1');
     await s.start();
-    expect((await post(a, '/match', { game: 'four-in-a-row' })).json()).toEqual({ error: 'not_playable' });
+    expect((await post(a, '/match', { game: 'snake-and-ladders' })).json()).toEqual({ error: 'not_playable' });
     expect((await post(a, '/match', { game: 'chess' })).statusCode).toBe(400);
     expect((await post('x'.repeat(32), '/match', { game: 'tic-tac-toe' })).statusCode).toBe(404);
   });
@@ -216,6 +216,32 @@ describe('moves', () => {
     await s.start();
     const id = await pair(a, b);
     expect((await post(a, '/match', { game: 'tic-tac-toe' })).json()).toMatchObject({ error: 'in_game', roomId: id });
+  });
+
+  it('four in a row: discs fall, a full column is refused, four across wins', async () => {
+    const s = setup();
+    const a = s.v.guest('b1');
+    const b = s.v.guest('b1');
+    await s.start();
+    await room(a, '/match', { game: 'four-in-a-row' });
+    const id = (await room(b, '/match', { game: 'four-in-a-row' })).roomId;
+    type C4 = RoomView<FourInARowState>;
+    const tokens: [string, string] = [a, b];
+    const drop = async (col: number) => {
+      const now = (await view(a, id)) as unknown as C4;
+      return (await room(tokens[now.turn!]!, `/rooms/${id}/moves`, { seq: now.seq, move: { col } })) as unknown as C4;
+    };
+    const opener = ((await view(a, id)) as unknown as C4).turn!;
+    // Fill column 6 (six discs), then the next drop there is refused.
+    for (let i = 0; i < 6; i++) await drop(6);
+    const now = await view(a, id);
+    const res = await post(tokens[now.turn!]!, `/rooms/${id}/moves`, { seq: now.seq, move: { col: 6 } });
+    expect(res.json()).toMatchObject({ error: 'invalid_move', reason: 'column_full' });
+    // The opener goes across the bottom row (0..3) while the other stacks on top of it.
+    let end!: C4;
+    for (const col of [0, 0, 1, 1, 2, 2, 3]) end = await drop(col);
+    expect(end).toMatchObject({ status: 'finished', result: { winner: opener, reason: 'win' } });
+    expect(end.state!.line).toEqual([35, 36, 37, 38]);
   });
 
   it('dots and boxes: closing a box keeps the turn; the round ends when all 16 boxes are taken', async () => {
