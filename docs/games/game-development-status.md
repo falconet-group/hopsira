@@ -29,7 +29,7 @@ Last updated: 16 December 2026. Branch `claude/games-platform-cb1ae2`, not pushe
 
 ## Tests
 
-55 automatic game tests pass: 31 rules and computer-opponent tests (`packages/games`), 17 API tests (`apps/api/test/games.test.ts`), 7 browser tests (`tests/e2e/games.spec.ts`, `dots-and-boxes.spec.ts`, `four-in-a-row.spec.ts`). The existing demo and landing browser tests still pass with the guest page rebuilt as a layout. Details and the real-phone checklist: `game-testing.md`. Screenshots: `screenshots/`.
+54 automatic game tests pass: 31 rules and computer-opponent tests (`packages/games`), 16 API tests (`apps/api/test/games.test.ts`), 7 browser tests (`tests/e2e/games.spec.ts`, `dots-and-boxes.spec.ts`, `four-in-a-row.spec.ts`). The existing demo and landing browser tests still pass with the guest page rebuilt as a layout. Details and the real-phone checklist: `game-testing.md`. Screenshots: `screenshots/`.
 
 ## Known bugs
 
