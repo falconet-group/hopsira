@@ -66,8 +66,6 @@ export const tr = {
     items: [
       { title: 'QR ile sipariş takibi', text: 'Misafir QR’ı okutur, numarasını girer; durum ve tahmini süre telefonunda.' },
       { title: 'Hazır bildirimi', text: 'Personel Hazır’a basar; telefon çalar, titrer, ekran turuncu olur.' },
-      { title: 'Hopsira Kasa', text: 'Sipariş ve ödeme tek ekranda; yasal yazar kasanızla (ÖKC) entegre.' },
-      { title: 'Mutfak ekranı', text: 'Siparişler mutfağa anında düşer; hazır olan tek dokunuşla çağrılır.' },
       { title: 'Dijital sadakat kartı', text: 'Damga kartı telefonda ve Apple Wallet’ta. Her siparişe otomatik damga.' },
       { title: 'Ödüller ve geri dönüş', text: 'Dolan karta ödül, uzun süredir gelmeyene hatırlatma.' },
       { title: 'İşletme raporları', text: 'Bekleme süresi, yoğun saatler, günlük sipariş: tek bakışta.' },
@@ -80,7 +78,7 @@ export const tr = {
     before: 'Tek',
     pill: 'akıllı',
     after: 'sistem.',
-    lead: 'Bugün çağrı. Sırada kasa, mutfak ekranı ve sadakat. İlk pilot işletmeler arasında yer almak için demo iste.',
+    lead: 'Bugün çağrı. Sırada sadakat, ödüller ve raporlar. İlk pilot işletmeler arasında yer almak için demo iste.',
   },
   voices: {
     title: 'İşletmeler ne diyor',
@@ -94,7 +92,7 @@ export const tr = {
     title: 'Tek bir QR kod.',
     titleMuted: 'Bir sürü fayda.',
     lead: 'Çağrı cihazının yaptığını misafirin kendi telefonu yapar. Üstüne birkaç şey daha.',
-    zeroLabel: 'çağrı cihazı',
+    zeroLabel: 'çağrı cihazı gerekli',
     zeroText: 'Satın alınacak, şarj edilecek, kaybolacak cihaz yok.',
     trackTitle: 'Kasada okut.',
     trackMuted: 'Masanda takip et.',

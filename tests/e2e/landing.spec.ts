@@ -9,10 +9,14 @@ test('Turkish landing shows the promise, lira prices and honest labels', async (
   await expect(page.getByTestId('plan-pro')).toContainText('2.699');
   await expect(page.getByTestId('plan-free')).toContainText('Ücretsiz');
   await expect(page.getByTestId('plan-enterprise')).toContainText('Teklif ile');
-  // Two platform parts exist today; the other six, and the game step in the story, say "soon".
-  await expect(page.getByText('Yakında', { exact: true })).toHaveCount(8);
+  // Order tracking, the Ready alert and the games are built; the three planned parts say "soon".
+  await expect(page.getByText('Yakında', { exact: true })).toHaveCount(3);
   await expect(page.getByTestId('feature-track')).toContainText('Bugün hazır');
-  await expect(page.getByTestId('feature-pos')).toContainText('Yakında');
+  await expect(page.getByTestId('feature-loyalty')).toContainText('Yakında');
+  await expect(page.getByTestId('feature-games')).toContainText('Bugün hazır');
+  await expect(page.getByTestId('feature-pos')).toHaveCount(0);
+  await expect(page.getByTestId('feature-kds')).toHaveCount(0);
+  await expect(page.getByTestId('bento-games')).not.toContainText('Yakında');
   // No invented reviews: the three cards are marked as placeholders.
   await expect(page.getByTestId('voice-placeholder')).toHaveCount(3);
   await expect(page.getByTestId('voice-placeholder').first()).toContainText('Yer tutucu');
@@ -29,7 +33,6 @@ test('the example story changes the phone when a step is tapped', async ({ page 
   await page.getByTestId('story-step-2').click();
   await expect(phone).toHaveAttribute('data-view', 'playing');
   await expect(phone.locator('.mini')).toContainText('112');
-  await expect(page.getByTestId('story-step-2')).toContainText('Yakında');
   await page.getByTestId('story-step-3').click();
   await expect(phone).toContainText('Hop! Sıran geldi.');
   // The scene is pinned: scrolling back up walks the steps backwards.
@@ -69,4 +72,14 @@ test('hero phone wears Hopsira branding; footer credits the group and links to I
   await expect(page.locator('.hero img[src*="kfc"]')).toHaveCount(0);
   await expect(page.locator('footer')).toContainText('Powered by TheFalconetGroup');
   await expect(page.getByTestId('instagram-link')).toHaveAttribute('href', 'https://www.instagram.com/hopsira.tr/');
+});
+
+test('questions live on their own page, linked from the header', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#faq')).toHaveCount(0);
+  await page.goto('/en/faq');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Questions');
+  await expect(page.getByTestId('faq-item')).toHaveCount(6);
+  await page.goto('/faq');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
 });

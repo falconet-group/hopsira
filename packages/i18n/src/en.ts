@@ -67,8 +67,6 @@ export const en: Messages = {
     items: [
       { title: 'QR order tracking', text: 'The guest scans the QR and types the order number; status and estimated time are on the phone.' },
       { title: 'Ready alert', text: 'Staff press Ready; the phone rings, vibrates and the screen turns orange.' },
-      { title: 'Hopsira Kasa (POS)', text: 'Orders and payment on one screen, integrated with your legal cash register (ÖKC).' },
-      { title: 'Kitchen display', text: 'Orders reach the kitchen at once; one tap calls the guest when it is ready.' },
       { title: 'Digital loyalty card', text: 'A stamp card on the phone and in Apple Wallet. A stamp for every order, automatically.' },
       { title: 'Rewards and return visits', text: 'A reward for a full card, a reminder for guests who have not been back.' },
       { title: 'Reports', text: 'Waiting time, busy hours, orders per day: at a glance.' },
@@ -81,7 +79,7 @@ export const en: Messages = {
     before: 'One',
     pill: 'smarter',
     after: 'system.',
-    lead: 'Today, the call. Next, the till, the kitchen display and loyalty. Ask for a demo to be among the first pilot venues.',
+    lead: 'Today, the call. Next, loyalty, rewards and reports. Ask for a demo to be among the first pilot venues.',
   },
   voices: {
     title: 'What venues say',
@@ -95,7 +93,7 @@ export const en: Messages = {
     title: 'One QR code.',
     titleMuted: 'Plenty of benefits.',
     lead: 'The guest’s own phone does what a pager does. And a few things more.',
-    zeroLabel: 'pagers',
+    zeroLabel: 'buzzers needed',
     zeroText: 'Nothing to buy, charge or lose.',
     trackTitle: 'Scan at the counter.',
     trackMuted: 'Follow from your table.',

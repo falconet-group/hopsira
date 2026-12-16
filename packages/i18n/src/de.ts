@@ -66,8 +66,6 @@ export const de: Messages = {
     items: [
       { title: 'Bestellverfolgung per QR', text: 'Der Gast scannt den QR-Code und gibt die Bestellnummer ein; Status und geschätzte Zeit stehen auf dem Handy.' },
       { title: 'Fertig-Meldung', text: 'Das Personal tippt auf Fertig; das Handy klingelt, vibriert, der Bildschirm wird orange.' },
-      { title: 'Hopsira Kasa (Kasse)', text: 'Bestellung und Zahlung auf einem Bildschirm, angebunden an Ihre gesetzliche Registrierkasse (ÖKC).' },
-      { title: 'Küchenbildschirm', text: 'Bestellungen erscheinen sofort in der Küche; ein Tipp ruft den Gast auf.' },
       { title: 'Digitale Stempelkarte', text: 'Stempelkarte auf dem Handy und in Apple Wallet. Bei jeder Bestellung automatisch ein Stempel.' },
       { title: 'Prämien und Wiederkehr', text: 'Eine Prämie für die volle Karte, eine Erinnerung für Gäste, die lange nicht da waren.' },
       { title: 'Auswertungen', text: 'Wartezeit, Stoßzeiten, Bestellungen pro Tag: auf einen Blick.' },
@@ -80,7 +78,7 @@ export const de: Messages = {
     before: 'Ein',
     pill: 'smarteres',
     after: 'System.',
-    lead: 'Heute der Aufruf. Danach Kasse, Küchenbildschirm und Stempelkarte. Fragen Sie eine Demo an und seien Sie unter den ersten Pilotbetrieben.',
+    lead: 'Heute der Aufruf. Danach Stempelkarte, Prämien und Berichte. Fragen Sie eine Demo an und seien Sie unter den ersten Pilotbetrieben.',
   },
   voices: {
     title: 'Was Betriebe sagen',
@@ -94,7 +92,7 @@ export const de: Messages = {
     title: 'Ein QR-Code.',
     titleMuted: 'Viele Vorteile.',
     lead: 'Das Handy des Gastes macht, was ein Pager macht. Und noch etwas mehr.',
-    zeroLabel: 'Pager',
+    zeroLabel: 'Pager nötig',
     zeroText: 'Nichts zu kaufen, zu laden oder zu verlieren.',
     trackTitle: 'An der Kasse scannen.',
     trackMuted: 'Am Tisch verfolgen.',

@@ -14,7 +14,6 @@
 
   let { m, locale }: { m: Messages; locale: Locale } = $props();
   const views: ShowState[] = ['enter', 'waiting', 'playing', 'ready'];
-  const GAME_STEP = 2; // games are not built yet: this step carries the "soon" badge
 
   let step = $state(1);
   const view = $derived(views[step] ?? 'waiting');
@@ -45,7 +44,6 @@
 <section class="story card wrap" style:--brand={brand.color} style:--on-brand={brand.onColor} style:--venue-font={brand.font}>
   <header use:reveal>
     <span class="stripes pop-in" aria-hidden="true"></span>
-    <p class="label eyebrow">{m.kfc.eyebrow}</p>
     <h2>
       <span class="a"><span class="draw">{m.kfc.before}</span></span>
       <span class="b"><PillWord text={brand.name} tone="brand" venue />{#if m.kfc.after}<span class="draw" style:--d="0.25s">&nbsp;{m.kfc.after}</span>{/if}</span>
@@ -68,7 +66,7 @@
               <button type="button" class:active={step === i} class:past={step > i} aria-pressed={step === i} onclick={() => pick(i)} data-testid="story-step-{i}">
                 <span class="no" aria-hidden="true">{i + 1}</span>
                 <span class="t">
-                  <b>{s.title}{#if i === GAME_STEP}<span class="pill soon">{m.soon.badge}</span>{/if}</b>
+                  <b>{s.title}</b>
                   <span class="d">{s.text}</span>
                 </span>
               </button>
@@ -82,7 +80,7 @@
 
         {#key step}
           <p class="cap" aria-hidden="true">
-            <b>{m.kfc.steps[step]?.title}{#if step === GAME_STEP}<span class="pill soon">{m.soon.badge}</span>{/if}</b>
+            <b>{m.kfc.steps[step]?.title}</b>
             {m.kfc.steps[step]?.text}
           </p>
         {/key}
@@ -111,9 +109,6 @@
     border-radius: 4px;
     background: repeating-linear-gradient(90deg, var(--brand) 0 8px, var(--white) 8px 16px);
     box-shadow: 0 0 0 1px var(--line);
-  }
-  .eyebrow {
-    color: var(--orange-dark);
   }
   .photo {
     overflow: hidden;
@@ -238,11 +233,6 @@
   .d {
     color: var(--grey);
     font-size: 15px;
-  }
-  .soon {
-    background: var(--orange-tint);
-    font-size: 12px;
-    padding: 3px 10px;
   }
   .phone {
     justify-self: center;

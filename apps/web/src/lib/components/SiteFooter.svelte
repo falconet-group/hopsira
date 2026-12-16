@@ -32,6 +32,7 @@
       <li><a href="{homeHref(locale)}#platform">{m.platform.eyebrow}</a></li>
       <li><a href="{homeHref(locale)}#demo">{m.nav.demo}</a></li>
       <li><a href="{homeHref(locale)}#pricing">{m.nav.pricing}</a></li>
+      <li><a href={docHref(locale, 'faq')}>{m.nav.faq}</a></li>
       <li><a href="{homeHref(locale)}#contact">{m.nav.cta}</a></li>
     </ul>
     <ul>

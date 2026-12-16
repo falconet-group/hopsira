@@ -92,7 +92,7 @@
     {/if}
   </main>
 
-  <footer>{m.guest.with}</footer>
+  <footer data-testid="guest-powered"><img src="/brands/hopsira-logo.svg" alt="Hopsira" height="18" /><span>Powered by <b>TheFalconetGroup</b></span></footer>
 </div>
 
 <style>
@@ -245,6 +245,7 @@
   }
   footer {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: var(--s2);

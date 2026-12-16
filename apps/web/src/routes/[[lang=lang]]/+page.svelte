@@ -121,18 +121,6 @@
       <Pricing {m} {locale} />
     </section>
 
-    <section id="faq" class="wrap section plain">
-      <h2 use:reveal><span class="draw">{m.faq.title}</span></h2>
-      <div class="faq">
-        {#each m.faq.items as f, i (f.q)}
-          <details use:reveal={{ delay: i * 70 }}>
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
-          </details>
-        {/each}
-      </div>
-    </section>
-
     <Closing {m} />
 
     <Voices {m} />
@@ -301,25 +289,19 @@
     font-weight: var(--w-display);
   }
   /* Text-led sections sit in the middle of the wide page instead of hugging the left edge. */
-  .demo,
-  #faq {
+  .demo {
     justify-items: center;
     text-align: center;
   }
-  .demo > :global(*),
-  #faq > :global(*) {
+  .demo > :global(*) {
     width: min(100%, 980px);
   }
-  .demo h2,
-  #faq h2 {
+  .demo h2 {
     justify-self: center;
     width: auto;
   }
   .demo .lead {
     width: auto;
-  }
-  #faq .faq {
-    text-align: start;
   }
   .demo :global(.launcher) {
     justify-items: center;
@@ -366,28 +348,6 @@
     padding-inline-start: 20px;
     display: grid;
     gap: var(--s2);
-  }
-  .faq {
-    display: grid;
-    gap: var(--s2);
-    max-width: 820px;
-  }
-  details {
-    background: var(--white);
-    border-radius: 18px;
-    box-shadow: var(--shadow-card);
-    padding: 0 var(--s5);
-  }
-  summary {
-    cursor: pointer;
-    min-height: 56px;
-    display: flex;
-    align-items: center;
-    font-weight: var(--w-headline);
-  }
-  details p {
-    padding-bottom: var(--s4);
-    color: var(--grey);
   }
   .contact {
     grid-template-columns: 1fr 1.6fr;

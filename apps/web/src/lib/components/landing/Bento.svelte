@@ -1,7 +1,7 @@
 <script lang="ts">
   // "One simple idea, many benefits": a grid of tiles with a counting number, a phone
   // peeking in and small animated details. Every number here is a real property of the product.
-  import { LANGUAGE_NAMES, LOCALES, type Locale, type Messages } from '@hopsira/i18n';
+  import type { Locale, Messages } from '@hopsira/i18n';
   import { SHOWCASE_BRAND as brand } from '$lib/showcase';
   import { count, reveal } from '$lib/motion';
   import { scrub } from '$lib/scroll';
@@ -12,7 +12,7 @@
   // Real screenshots of the games built for the guest page (static/img/games/README.md). The
   // wording is the platform section's games card, so the two never disagree.
   const games = ['four', 'ladders', 'dots', '2048', 'snake', 'xox'];
-  const gamesCopy = $derived(m.platform.items[7]);
+  const gamesCopy = $derived(m.platform.items[5]);
 </script>
 
 <section class="bento card wrap rise" use:scrub>
@@ -25,6 +25,20 @@
   </header>
 
   <div class="grid">
+    {#if gamesCopy}
+      <article class="lift tile play" use:reveal data-testid="bento-games">
+        <div class="txt">
+          <h3>{gamesCopy.title}</h3>
+          <p>{gamesCopy.text}</p>
+        </div>
+        <div class="shots" aria-hidden="true">
+          {#each games as g, i (g)}
+            <img src="/img/games/{g}.webp" alt="" width="420" height="420" loading="lazy" decoding="async" style:--i={i} />
+          {/each}
+        </div>
+      </article>
+    {/if}
+
     <article class="lift tile zero" use:reveal>
       <p class="big"><bdi use:count={{ from: 24 }}>0</bdi></p>
       <h3>{m.bento.zeroLabel}</h3>
@@ -41,7 +55,7 @@
       </div>
     </article>
 
-    <article class="lift tile" use:reveal>
+    <article class="lift tile half" use:reveal>
       <div class="stars" aria-hidden="true">
         {#each [0, 1, 2, 3, 4] as i (i)}
           <svg viewBox="0 0 24 24" style:--i={i}><path d="m12 2.6 2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9Z" /></svg>
@@ -51,15 +65,7 @@
       <p>{m.bento.reviewText}</p>
     </article>
 
-    <article class="lift tile" use:reveal={{ delay: 80 }}>
-      <p class="big small"><bdi use:count={{ from: 1, ms: 900 }}>5</bdi> <span>{m.bento.langsLabel}</span></p>
-      <ul class="langs" aria-hidden="true">
-        {#each LOCALES as l (l)}<li>{LANGUAGE_NAMES[l]}</li>{/each}
-      </ul>
-      <p>{m.bento.langsText}</p>
-    </article>
-
-    <article class="lift tile" use:reveal={{ delay: 160 }}>
+    <article class="lift tile half" use:reveal={{ delay: 80 }}>
       <div class="noapp" aria-hidden="true">
         <span class="x">App</span>
         <span class="qr"></span>
@@ -67,21 +73,6 @@
       <h3>{m.bento.noAppTitle}</h3>
       <p>{m.bento.noAppText}</p>
     </article>
-
-    {#if gamesCopy}
-      <article class="lift tile play" use:reveal data-testid="bento-games">
-        <div class="txt">
-          <span class="pill soon">{m.soon.badge}</span>
-          <h3>{gamesCopy.title}</h3>
-          <p>{gamesCopy.text}</p>
-        </div>
-        <div class="shots" aria-hidden="true">
-          {#each games as g, i (g)}
-            <img src="/img/games/{g}.webp" alt="" width="420" height="420" loading="lazy" decoding="async" style:--i={i} />
-          {/each}
-        </div>
-      </article>
-    {/if}
   </div>
 </section>
 
@@ -145,14 +136,8 @@
     color: var(--orange-dark) !important;
     font-variant-numeric: tabular-nums;
   }
-  .tile .big.small {
-    font-size: clamp(48px, 5vw, 64px);
-  }
-  .tile .big span {
-    font-size: 0.4em;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    font-weight: var(--w-headline);
+  .half {
+    grid-column: span 3;
   }
   .zero {
     align-content: end;
@@ -203,22 +188,6 @@
       scale: 0;
     }
   }
-  .langs {
-    list-style: none;
-    margin: 0 0 var(--s2);
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .langs li {
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--white);
-    border: 1px solid var(--line);
-    font-size: 13px;
-    font-weight: var(--w-label);
-  }
   .noapp {
     display: flex;
     align-items: center;
@@ -268,12 +237,6 @@
     font-weight: 600;
     letter-spacing: -0.03em;
   }
-  .soon {
-    justify-self: start;
-    background: var(--orange-tint);
-    font-size: 12px;
-    padding: 3px 10px;
-  }
   .shots {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -299,6 +262,7 @@
       grid-template-columns: 1fr;
     }
     .tile,
+    .half,
     .track,
     .play {
       grid-column: auto;

@@ -1,14 +1,14 @@
 <script lang="ts">
-  // The whole platform in eight cards, each with a small moving picture. Two parts exist today;
-  // the other six are planned and carry the "soon" badge, so nothing unbuilt reads as built.
+  // The platform in six cards, each with a small moving picture. Order tracking, the Ready alert
+  // and the games are built; the other three are planned and carry the "soon" badge.
   import type { Messages } from '@hopsira/i18n';
   import { reveal, tilt } from '$lib/motion';
   import { scrub } from '$lib/scroll';
   import FeatureArt, { type ArtKind } from './FeatureArt.svelte';
 
   let { m }: { m: Messages } = $props();
-  const kinds: ArtKind[] = ['track', 'notify', 'pos', 'kds', 'loyalty', 'rewards', 'reports', 'games'];
-  const LIVE = 2; // the first two cards are what works today
+  const kinds: ArtKind[] = ['track', 'notify', 'loyalty', 'rewards', 'reports', 'games'];
+  const live = (k?: ArtKind) => k === 'track' || k === 'notify' || k === 'games';
 </script>
 
 <section id="platform" class="platform card wrap rise" use:scrub>
@@ -18,15 +18,14 @@
       <span class="draw">{m.platform.title}</span>
       <span class="draw muted" style:--d="0.25s">{m.platform.titleMuted}</span>
     </h2>
-    <p class="lead rise-in" style:--d="0.45s">{m.platform.lead}</p>
   </header>
 
   <ul class="grid">
     {#each m.platform.items as f, i (f.title)}
-      <li class="tile lift" class:live={i < LIVE} use:reveal={{ delay: (i % 3) * 90 }} use:tilt data-testid="feature-{kinds[i]}">
+      <li class="tile lift" class:live={live(kinds[i])} use:reveal={{ delay: (i % 3) * 90 }} use:tilt data-testid="feature-{kinds[i]}">
         <div class="pic"><FeatureArt kind={kinds[i] ?? 'track'} {m} /></div>
         <div class="txt">
-          <span class="pill state" class:on={i < LIVE}>{i < LIVE ? m.platform.live : m.soon.badge}</span>
+          <span class="pill state" class:on={live(kinds[i])}>{live(kinds[i]) ? m.platform.live : m.soon.badge}</span>
           <h3>{f.title}</h3>
           <p>{f.text}</p>
         </div>
@@ -62,10 +61,6 @@
   .muted {
     color: #8e8fa8;
   }
-  .lead {
-    max-width: 58ch;
-    color: var(--grey);
-  }
   .grid {
     list-style: none;
     margin: 0;
@@ -84,8 +79,9 @@
     border: 1px solid var(--line);
     background: var(--white);
   }
+  /* What is built comes first, as one row of three; what is planned follows. */
   .tile.live {
-    grid-column: span 3;
+    order: -1;
     grid-template-rows: 190px 1fr;
   }
   .txt {

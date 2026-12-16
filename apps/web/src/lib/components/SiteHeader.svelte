@@ -16,7 +16,7 @@
       <a href="{home}#how">{m.nav.how}</a>
       <a href="{home}#demo">{m.nav.demo}</a>
       <a href="{home}#pricing">{m.nav.pricing}</a>
-      <a href="{home}#faq">{m.nav.faq}</a>
+      <a href="{prefix(locale)}/faq">{m.nav.faq}</a>
     </nav>
     <div class="end">
       <LangSwitcher {locale} label={m.langLabel} hrefFor={(l) => `${prefix(l)}${path}` || '/'} />
