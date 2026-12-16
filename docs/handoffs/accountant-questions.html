@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Hopsira · Mali müşavir için sorular</title>
+<style>
+  @font-face { font-family: Manrope; src: url("../../brand/fonts/Manrope[wght].ttf") format("truetype"); font-weight: 200 800; }
+  @page { size: A4; margin: 14mm 16mm 14mm 16mm; }
+  :root { --ink:#111111; --orange:#FF5A20; --od:#C93C0B; --paper:#F7F6F2; --stone:#E9E6DF; --grey:#6B6B66; }
+  * { box-sizing: border-box; }
+  body { font: 500 10.2pt/1.5 Manrope, system-ui, sans-serif; color: var(--ink); margin: 0; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 16px; }
+  header img { height: 30px; }
+  header .meta { text-align: right; font-size: 8.5pt; color: var(--grey); }
+  h1 { font-size: 20pt; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 4px; }
+  h2 { break-after: avoid; page-break-after: avoid; font-size: 12.5pt; font-weight: 800; margin: 14px 0 6px; padding-top: 6px; border-top: 1px solid var(--stone); }
+  .lede { font-size: 10.5pt; margin: 0 0 6px; }
+  .en { color: var(--grey); font-size: 9pt; }
+  .box { background: var(--paper); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+  .box p { margin: 4px 0; }
+  ol.q { list-style: none; padding: 0; margin: 0; counter-reset: q; }
+  ol.q > li { counter-increment: q; position: relative; padding: 6px 0 6px 34px; border-bottom: 1px solid var(--stone); break-inside: avoid; }
+  ol.q > li::before { content: counter(q); position: absolute; left: 0; top: 8px; width: 24px; height: 24px; border-radius: 50%; background: var(--orange); color: var(--ink); font-weight: 800; font-size: 9.5pt; display: grid; place-items: center; }
+  ol.q > li.key::before { background: var(--ink); color: #fff; }
+  .tr { font-weight: 700; }
+  .why { font-size: 8.8pt; color: var(--grey); margin-top: 3px; }
+  .tag { display: inline-block; font-size: 7.5pt; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--od); margin-left: 6px; }
+  .answer { margin-top: 4px; height: 30px; border: 1px dashed #c9c5bb; border-radius: 6px; font-size: 7.5pt; color: #a9a59b; padding: 3px 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 6px 0; }
+  th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--stone); vertical-align: top; }
+  th { font-size: 7.8pt; text-transform: uppercase; letter-spacing: .08em; color: var(--grey); }
+  footer { margin-top: 18px; font-size: 8pt; color: var(--grey); }
+  a { color: var(--od); }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="../../brand/logo/hopsira-logo-color.svg" alt="hopsira">
+  <div class="meta">Hazırlanma: 16 Aralık 2026<br>Taslak · yasal görüş değildir</div>
+</header>
+
+<h1>Mali müşavirimize sorular</h1>
+<p class="lede">Hopsira, kafe ve restoranlar için bir yazılım girişimidir. Aşağıdaki sorulara <strong>yazılı görüşünüzü</strong> rica ediyoruz. Kaynaklar araştırmamızdan alınmıştır ve doğrulanması gerekir.</p>
+<p class="en">Questions for our accountant (mali müşavir). Turkish first; a short English line under each for the founders. Our research is not legal advice; we need the accountant's written opinion.</p>
+
+<div class="box">
+  <p><strong>Hopsira nedir?</strong> Üç ürün:</p>
+  <p>1. <strong>Hopsira Çağrı:</strong> Misafir kasada her zamanki gibi sipariş verip öder. Kasiyer bir tablete yalnızca <em>sipariş numarasını</em> girer. Misafir QR okutur, sipariş hazır olunca telefonu çalar. <strong>Ürün, fiyat veya ödeme bilgisi işlenmez.</strong> İlk satılacak ürün budur.</p>
+  <p>2. <strong>Sadakat kartı:</strong> Teslim edilen siparişe bir damga. Kişisel veri yok (ad, telefon yok).</p>
+  <p>3. <strong>Hopsira Kasa (sonra):</strong> Ürün, fiyat, mutfak ekranı olan sipariş yazılımı. İşletmenin <strong>YN ÖKC</strong>'sine üretici SDK'sı ile entegre olacak; ödemeyi ve mali fişi ÖKC yapacak. <strong>Hopsira hiçbir ödeme almaz.</strong></p>
+  <p class="en">What Hopsira is: an order-ready alert product that handles only order numbers (sold first), a stamp card, and later a POS that connects to the venue's legal cash register. Hopsira never takes payments.</p>
+</div>
+
+<h2>A. En acil: ilk ürünü satabilir miyiz?</h2>
+<ol class="q">
+  <li class="key">
+    <div class="tr">Hopsira Çağrı yalnızca sipariş numarası ve durum (hazırlanıyor, hazır, teslim edildi) tutuyor; ürün, tutar, ödeme yok. Bu yazılım VUK 483 Sıra No'lu Tebliğ md. 8 anlamında ÖKC ile bağlantılı çalışması gereken "sipariş/satış programı" sayılır mı?<span class="tag">Kritik</span></div>
+    <div class="why">Is the number-only product outside the rule that order/sales software must connect to the cash register? If not, we cannot sell it as planned.</div>
+    <div class="answer">Görüş:</div>
+  </li>
+  <li class="key">
+    <div class="tr">Sayılırsa: yazılım sağlayıcısı olarak Hopsira'nın VUK mükerrer 355/12 kapsamındaki cezai riski nedir? 2026 ve 2027 yılı güncel tutarları nelerdir?</div>
+    <div class="why">If it does count, what fine could Hopsira itself face as the software supplier, at current amounts? (Our research: about 200,000 TL per finding at 2024 rates, capped at 20 million TL a year.)</div>
+    <div class="answer">Görüş:</div>
+  </li>
+</ol>
+
+<h2>B. Kasa (POS) ürünü için</h2>
+<ol class="q" style="counter-reset: q 2">
+  <li>
+    <div class="tr">Hedef işletmelerimiz (kafe ve restoran; alkollü/alkolsüz; bilanço, işletme veya basit usul) için bugün hangi belgeler zorunlu: ÖKC fişi, matbu adisyon, e-Adisyon, e-Arşiv fatura? GİB e-Adisyon bildirimi alan işletme olabilir mi?</div>
+    <div class="why">Which documents are mandatory for our typical venues today?</div>
+    <div class="answer">Görüş:</div>
+  </li>
+  <li>
+    <div class="tr">Android EFT-POS ÖKC'ye (Pavo, Beko/Token, Hugin, PAX, Ingenico vb.) üretici SDK'sı ile entegrasyon için GİB, üretici veya TSM onayı gerekir mi? Yazılımımız yanlış KDV grubu gönderirse sorumluluk kimdedir?</div>
+    <div class="why">Does our cash-register integration need any approval, and who is liable for wrong VAT groups?</div>
+    <div class="answer">Görüş:</div>
+  </li>
+  <li>
+    <div class="tr">Entegrasyon hazır olmadan, birkaç pilot işletmede kasiyerin tutarı ÖKC'ye elle girmesi (entegrasyonsuz kullanım) savunulabilir mi? Hangi koşulla?</div>
+    <div class="why">Could a short pilot with staff typing totals into the register by hand be acceptable? We will not do it without your written yes.</div>
+    <div class="answer">Görüş:</div>
+  </li>
+  <li>
+    <div class="tr">Hopsira'nın kendi yazıcısından bastığı mutfak ve sipariş fişleri mali değeri olmayan belgelerdir. VUK 598 ile "bilgi fişi" kaldırıldıktan sonra (1.1.2027) bu fişlerde hangi ibare yer almalı? Bu fiş matbu adisyonun (VUK 298) yerine geçebilir mi?</div>
+    <div class="why">What exact wording must our non-fiscal kitchen tickets carry after 2027, and can they replace the printed adisyon?</div>
+    <div class="answer">Görüş:</div>
+  </li>
+  <li>
+    <div class="tr">Müşteri fatura istediğinde (2027 sonrası) e-Arşiv faturanın ÖKC'den düzenlenmesi yeterli mi? Bizim ayrıca bir özel entegratörle çalışmamız gerekir mi?</div>
+    <div class="why">When a guest asks for an invoice, is issuing it from the cash register enough, or do we also need an e-invoice provider?</div>
+    <div class="answer">Görüş:</div>
+  </li>
+  <li>
+    <div class="tr">e-Adisyon ve e-Arşiv için çok kiracılı (çok işletmeli) yazılıma API sunan hangi özel entegratörleri önerirsiniz? Sözleşmeyi işletme mi doğrudan yapmalı, yoksa Hopsira bayi olarak mı?</div>
+    <div class="why">Which licensed e-document providers fit a multi-venue platform, and who signs the contract?</div>
+    <div class="answer">Görüş:</div>
+  </li>
+  <li>
+    <div class="tr">Kasa'da tutulan sipariş ve satış kayıtları için Hopsira'nın saklama yükümlülüğü var mı? Varsa süre nedir (ör. VUK'taki saklama süreleri)? Yükümlülük işletmede mi, bizde mi?</div>
+    <div class="why">How long must order and sales records be kept, and is that the venue's duty or ours? We currently plan 2 years for order-number data.</div>
+    <div class="answer">Görüş:</div>
+  </li>
+  <li>
+    <div class="tr">Hopsira hiçbir ödeme almıyor; kart ve nakit ödemeyi işletmenin ÖKC'si alıyor, biz yalnızca ÖKC'nin döndürdüğü fiş numarasını kaydediyoruz. Bu yapı 6493 sayılı Kanun açısından herhangi bir lisans gerektirir mi?</div>
+    <div class="why">Confirm that never touching money keeps us outside payment-services licensing.</div>
+    <div class="answer">Görüş:</div>
+  </li>
+</ol>
+
+<h2 style="break-before: page">C. Hopsira'nın kendi şirketi</h2>
+<ol class="q" style="counter-reset: q 10">
+  <li>
+    <div class="tr">Şirket türü: şahıs şirketi mi limited şirket mi? Ne zaman kurmalıyız (ilk ücretli müşteriden önce faturaya ihtiyaç var)?</div>
+    <div class="why">Sole proprietorship or limited company, and by when?</div>
+    <div class="answer">Görüş:</div>
+  </li>
+  <li>
+    <div class="tr">İşletmelere kestiğimiz aylık abonelik faturaları: ilk günden e-Fatura / e-Arşiv mükellefi olmamız gerekir mi? Yazılım aboneliğinin KDV oranı nedir?</div>
+    <div class="why">How do we invoice our monthly subscriptions, and at what VAT rate?</div>
+    <div class="answer">Görüş:</div>
+  </li>
+  <li>
+    <div class="tr">Yurt dışından alınan hizmetler (Apple Developer üyeliği 99 USD/yıl, AB'de barındırma/sunucu, yazılım araçları) için sorumlu sıfatıyla KDV (2 No'lu KDV beyannamesi) ve gider kaydı nasıl yapılır?</div>
+    <div class="why">How do we handle VAT and expenses for foreign services (Apple, hosting abroad)?</div>
+    <div class="answer">Görüş:</div>
+  </li>
+  <li>
+    <div class="tr">Fiyatlarımız avro karşılığı TL olarak belirleniyor ve her çeyrek güncelleniyor (Başlangıç 1.049 TL, Pro 2.699 TL / ay + KDV). Sözleşmede TL fiyat ve çeyreklik güncelleme maddesi sorun yaratır mı?</div>
+    <div class="why">Is a lira price with a quarterly update clause fine in our contracts?</div>
+    <div class="answer">Görüş:</div>
+  </li>
+  <li>
+    <div class="tr">Yıllık peşin ödeme (12 ay için 10 ay) gelir olarak nasıl kaydedilir; fatura bir kerede mi kesilir?</div>
+    <div class="why">How do we book and invoice annual prepaid plans?</div>
+    <div class="answer">Görüş:</div>
+  </li>
+</ol>
+
+<h2>Avukata sorulacaklar (mali müşavire değil)</h2>
+<p class="en">Not for the accountant. Bring these to a lawyer; listed here so nothing is forgotten.</p>
+<table>
+  <tr><th>Konu</th><th>Soru</th></tr>
+  <tr><td>KVKK</td><td>İşletme veri sorumlusu, Hopsira veri işleyen: veri işleme sözleşmesi şablonu; sunucular yurt dışındaysa md. 9 aktarım şartları; Hopsira'nın VERBİS kaydı gerekir mi?</td></tr>
+  <tr><td>Apple Wallet</td><td>Her işletmenin kendi Apple hesabı ile Hopsira'nın "Service Provider" olarak kart imzalaması için sözleşme metni.</td></tr>
+  <tr><td>İYS</td><td>İleride işletmeler adına kampanya SMS'i gönderilirse İYS kaydı ve onay yönetimi nasıl olmalı?</td></tr>
+  <tr><td>Metinler</td><td>KVKK aydınlatma metni, gizlilik, çerez politikası ve kullanım koşulları taslaklarının incelenmesi.</td></tr>
+  <tr><td>Marka</td><td>"Hopsira" adının TÜRKPATENT'te yazılım ve reklam sınıflarında tescili.</td></tr>
+</table>
+
+<footer>
+  Araştırmamızda geçen başlıca düzenlemeler: VUK 483 md. 8, VUK mük. 355/12, GİB'in 14.11.2024 tarihli yazısı, VUK 593 (RG 8.5.2026), VUK 598 (RG 24.11.2026, yürürlük 1.1.2027), VUK 509 (e-Adisyon), 6493 sayılı Kanun md. 12–13.<br>
+  Bu belge bilgi amaçlıdır; hukuki veya mali görüş değildir.
+</footer>
+
+</body>
+</html>
