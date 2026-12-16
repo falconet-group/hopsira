@@ -34,6 +34,14 @@ Last updated: 16 December 2026.
   - The example venue is set in one file, `apps/web/src/lib/showcase.ts`. Its red, white, black and stripes follow the KFC brand board the founders supplied. KFC appears as a name in red text only; no logo artwork.
   - Screenshots: `docs/testing/redesign-screenshots/`. Lighthouse on the three landing pages after the redesign: performance 96 to 97, accessibility 100.
   - Games on the page are an illustration and carry a "Yakında" badge. The playable game is phase 3.
+- **Landing page motion** (16 December 2026), after the founders said the page felt static:
+  - Opening: the Hopsira logo writes itself on (same order as `brand/motion`, about twice as fast), then flies to the header. Built from the logo SVG by `scripts/split_logo_letters.py`; no video file is loaded.
+  - The hero is now "Hopsira'ya hoş geldin"; the promise sits under it. Its parts arrive one after another.
+  - Gliding wheel scroll (the `lenis` package), sections that grow into place as you scroll, the next section sliding over the hero.
+  - The KFC story pins to the screen: scrolling walks through the four steps and the phone changes.
+  - Phone screens use a heavy condensed face (Barlow Condensed, open licence) in KFC's style. KFC's own typeface is licensed, so it is not used. A logo slot sits top left of every screen; it shows "KFC" as text until the official file is set in `apps/web/src/lib/showcase.ts`.
+  - With "reduce motion" switched on in the device, all of this is off and the page is still.
+  - Lighthouse after this change: landing pages 92 to 94 performance, 100 accessibility.
 
 ## In progress
 
