@@ -66,9 +66,10 @@
   opacity: 1;
   transform: none;
   transition:
-    opacity 0.7s ease,
-    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: var(--d, 0s);
+    opacity 0.7s ease var(--d, 0s),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s),
+    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease;
 }
 .pre:not(.in) .draw,
 .pre:not(.in) .draw::after {
@@ -127,6 +128,20 @@
   background: var(--white);
   border-radius: var(--r-card);
   box-shadow: var(--shadow-card);
+}
+
+/* Cards that answer the cursor: a small lift and a deeper shadow. Uses `translate`, so it
+   does not fight the reveal transform. */
+.lift {
+  transition:
+    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease;
+}
+@media (hover: hover) {
+  .lift:hover {
+    translate: 0 -6px;
+    box-shadow: 0 18px 44px rgb(20 20 60 / 0.13);
+  }
 }
 
 /* Small rounded tile that floats gently. */

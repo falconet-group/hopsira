@@ -21,13 +21,13 @@
   </header>
 
   <div class="grid">
-    <article class="tile zero" use:reveal>
+    <article class="lift tile zero" use:reveal>
       <p class="big"><bdi use:count={{ from: 24 }}>0</bdi></p>
       <h3>{m.bento.zeroLabel}</h3>
       <p>{m.bento.zeroText}</p>
     </article>
 
-    <article class="tile track" use:reveal={{ delay: 80 }}>
+    <article class="lift tile track" use:reveal={{ delay: 80 }}>
       <div class="txt">
         <h3>{m.bento.trackTitle} <span class="muted">{m.bento.trackMuted}</span></h3>
         <p>{m.bento.trackText}</p>
@@ -37,7 +37,7 @@
       </div>
     </article>
 
-    <article class="tile" use:reveal>
+    <article class="lift tile" use:reveal>
       <div class="stars" aria-hidden="true">
         {#each [0, 1, 2, 3, 4] as i (i)}
           <svg viewBox="0 0 24 24" style:--i={i}><path d="m12 2.6 2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9Z" /></svg>
@@ -47,7 +47,7 @@
       <p>{m.bento.reviewText}</p>
     </article>
 
-    <article class="tile" use:reveal={{ delay: 80 }}>
+    <article class="lift tile" use:reveal={{ delay: 80 }}>
       <p class="big small"><bdi use:count={{ from: 1, ms: 900 }}>5</bdi> <span>{m.bento.langsLabel}</span></p>
       <ul class="langs" aria-hidden="true">
         {#each LOCALES as l (l)}<li>{LANGUAGE_NAMES[l]}</li>{/each}
@@ -55,7 +55,7 @@
       <p>{m.bento.langsText}</p>
     </article>
 
-    <article class="tile" use:reveal={{ delay: 160 }}>
+    <article class="lift tile" use:reveal={{ delay: 160 }}>
       <div class="noapp" aria-hidden="true">
         <span class="x">App</span>
         <span class="qr"></span>

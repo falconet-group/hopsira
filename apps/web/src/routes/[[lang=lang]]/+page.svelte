@@ -8,6 +8,9 @@
   import Pricing from '$lib/components/Pricing.svelte';
   import SiteFooter from '$lib/components/SiteFooter.svelte';
   import SiteHeader from '$lib/components/SiteHeader.svelte';
+  import Closing from '$lib/components/landing/Closing.svelte';
+  import Platform from '$lib/components/landing/Platform.svelte';
+  import Voices from '$lib/components/landing/Voices.svelte';
   import Bento from '$lib/components/landing/Bento.svelte';
   import Hero from '$lib/components/landing/Hero.svelte';
   import Intro from '$lib/components/landing/Intro.svelte';
@@ -53,6 +56,8 @@
 </svelte:head>
 
 <Intro />
+<!-- The page is a light canvas with rounded corners, set in a dark navy frame. -->
+<div class="frame">
 <SiteHeader {m} {locale} />
 
 <main id="main">
@@ -68,7 +73,7 @@
       </h2>
       <ol class="steps">
         {#each m.how.steps as s, i (s.title)}
-          <li use:reveal={{ delay: i * 130 }}>
+          <li class="lift" use:reveal={{ delay: i * 130 }}>
             <span class="step-no" aria-hidden="true">{i + 1}</span>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
@@ -80,6 +85,8 @@
     <Bento {m} {locale} />
 
     <Story {m} {locale} />
+
+    <Platform {m} />
 
     <section id="demo" class="card wrap section demo rise" use:scrub>
       <h2 use:reveal><span class="draw">{m.demo.title}</span></h2>
@@ -102,20 +109,6 @@
       </div>
     </section>
 
-    <section class="wrap section plain">
-      <h2 use:reveal><span class="draw">{m.soon.title}</span></h2>
-      <p class="lead">{m.soon.lead}</p>
-      <div class="soon">
-        {#each m.soon.items as s, i (s.title)}
-          <article use:reveal={{ delay: i * 130 }}>
-            <span class="pill soon-badge">{m.soon.badge}</span>
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
-          </article>
-        {/each}
-      </div>
-    </section>
-
     <section id="pricing" class="card wrap section rise" use:scrub>
       <h2 use:reveal><span class="draw">{m.pricing.title}</span></h2>
       <p class="lead">{m.pricing.lead}</p>
@@ -134,6 +127,10 @@
       </div>
     </section>
 
+    <Closing {m} />
+
+    <Voices {m} />
+
     <section id="contact" class="card wrap section contact rise" use:scrub>
       <div>
         <h2 use:reveal><span class="draw">{m.form.title}</span></h2>
@@ -150,8 +147,17 @@
 </main>
 
 <SiteFooter {m} {locale} />
+</div>
 
 <style>
+  :global(body:has(.frame)) {
+    background: var(--ink);
+  }
+  .frame {
+    margin: var(--frame);
+    border-radius: clamp(22px, 3vw, 44px);
+    background: var(--paper);
+  }
   main {
     display: grid;
     gap: var(--s5);
@@ -287,28 +293,6 @@
     padding-inline-start: 20px;
     display: grid;
     gap: var(--s2);
-  }
-  .soon {
-    display: grid;
-    gap: var(--s4);
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  }
-  .soon article {
-    display: grid;
-    gap: var(--s2);
-    align-content: start;
-    justify-items: start;
-    background: var(--white);
-    border-radius: 24px;
-    box-shadow: var(--shadow-card);
-    padding: var(--s5);
-  }
-  .soon article p {
-    color: var(--grey);
-  }
-  .soon-badge {
-    background: var(--orange-tint);
-    font-size: 13px;
   }
   .faq {
     display: grid;

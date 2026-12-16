@@ -9,7 +9,13 @@ test('Turkish landing shows the promise, lira prices and honest labels', async (
   await expect(page.getByTestId('plan-pro')).toContainText('2.699');
   await expect(page.getByTestId('plan-free')).toContainText('Ücretsiz');
   await expect(page.getByTestId('plan-enterprise')).toContainText('Teklif ile');
-  await expect(page.getByText('Yakında', { exact: true })).toHaveCount(4);
+  // Two platform parts exist today; the other six, and the game step in the story, say "soon".
+  await expect(page.getByText('Yakında', { exact: true })).toHaveCount(7);
+  await expect(page.getByTestId('feature-track')).toContainText('Bugün hazır');
+  await expect(page.getByTestId('feature-pos')).toContainText('Yakında');
+  // No invented reviews: the three cards are marked as placeholders.
+  await expect(page.getByTestId('voice-placeholder')).toHaveCount(3);
+  await expect(page.getByTestId('voice-placeholder').first()).toContainText('Yer tutucu');
   await expect(page.getByTestId('whatsapp-placeholder')).toHaveAttribute('aria-disabled', 'true');
 });
 
