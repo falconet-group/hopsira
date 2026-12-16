@@ -1,0 +1,38 @@
+/* Design tokens from brand/kit/tokens.json and spec 13 §2. */
+:root {
+  --ink: #111111;
+  --orange: #ff5a20;
+  --orange-dark: #c93c0b; /* orange text on white or paper */
+  --orange-tint: #ffe8de;
+  --white: #ffffff;
+  --paper: #f7f6f2;
+  --stone: #e9e6df;
+  --grey: #6b6b66;
+  --success: #1f7a4d;
+  --warning: #b26a00;
+  --danger: #b42318;
+
+  --font: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-ar: 'Noto Sans Arabic', 'Segoe UI', Tahoma, 'Geeza Pro', system-ui, sans-serif;
+  --w-body: 500;
+  --w-label: 600;
+  --w-headline: 700;
+  --w-display: 800;
+  --track-display: -0.03em;
+  --track-headline: -0.02em;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+
+  --r-tile: 20px;
+  --r-input: 14px;
+  --r-pill: 999px;
+  --shadow-sheet: 0 8px 32px rgb(17 17 17 / 0.12);
+  --focus: 0 0 0 2px var(--white), 0 0 0 4px var(--orange-dark);
+}
