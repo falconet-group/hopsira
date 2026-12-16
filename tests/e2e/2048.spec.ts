@@ -48,13 +48,15 @@ test('2048: opens from the library, slides by keys and swipes, keeps the game on
   expect(b.filter(Boolean)).toHaveLength(2);
   await expect(page.getByTestId('g2048-best')).toHaveText('4');
 
-  // A swipe down moves the 4 to the bottom row.
+  // A swipe down moves the 4 to the bottom row. The board is set first: the tile added after
+  // the last move lands at random and could sit under the 4.
+  await seed(page, [[4, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 2]], 4, 4);
   const box = (await page.locator('.board').boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 3);
   await page.mouse.down();
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 3 + 80, { steps: 4 });
   await page.mouse.up();
-  await expect.poll(async () => (await boardOf(page))[12]).toBeGreaterThanOrEqual(4);
+  await expect.poll(async () => (await boardOf(page))[12]).toBe(4);
 
   // Back to the order and in again: the same board and score.
   b = await boardOf(page);
