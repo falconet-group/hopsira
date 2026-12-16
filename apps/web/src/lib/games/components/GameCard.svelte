@@ -53,7 +53,7 @@
     grid-area: art;
     align-self: start;
   }
-  .art :global(svg) {
+  .art :global(.art) {
     border-radius: 18px;
   }
   .soon .art {

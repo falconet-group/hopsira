@@ -47,7 +47,7 @@
   <div class="hero" class:live={phase === 'searching' || phase === 'private'}>
     <span class="pulse" aria-hidden="true"></span>
     <span class="pulse two" aria-hidden="true"></span>
-    <div class="art"><GameArt {game} /></div>
+    <div class="art"><GameArt {game} sizes="112px" /></div>
   </div>
   <h2>{g.games[game].title}</h2>
 
@@ -125,7 +125,7 @@
     position: relative;
     width: 112px;
   }
-  .art :global(svg) {
+  .art :global(.art) {
     border-radius: 28px;
   }
   .pulse {

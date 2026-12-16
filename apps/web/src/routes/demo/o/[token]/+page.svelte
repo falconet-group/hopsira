@@ -63,9 +63,9 @@
     {#if showGames}
       <a class="games" href={s.href('/games')} data-testid="open-games">
         <span class="arts" aria-hidden="true">
-          <GameArt game="tic-tac-toe" />
-          <GameArt game="four-in-a-row" />
-          <GameArt game="2048" />
+          <GameArt game="tic-tac-toe" sizes="40px" />
+          <GameArt game="four-in-a-row" sizes="40px" />
+          <GameArt game="2048" sizes="40px" />
         </span>
         <span class="copy">
           <strong>{s.g.library.entryTitle}</strong>
@@ -162,13 +162,13 @@
   .arts {
     display: flex;
   }
-  .arts :global(svg) {
+  .arts :global(.art) {
     width: 40px;
     height: 40px;
     border-radius: 12px;
     box-shadow: 0 0 0 2px var(--ink);
   }
-  .arts :global(svg + svg) {
+  .arts :global(.art + .art) {
     margin-inline-start: -12px;
   }
   .copy {
