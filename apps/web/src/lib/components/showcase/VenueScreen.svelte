@@ -96,9 +96,9 @@
     position: absolute;
     inset: auto 0 0;
     height: 34%;
-    background: repeating-linear-gradient(90deg, var(--brand) 0 7cqw, var(--white) 7cqw 14cqw);
-    mask-image: linear-gradient(transparent, #000 55%);
-    opacity: 0.9;
+    background:
+      linear-gradient(var(--white), rgb(255 255 255 / 0) 60%),
+      repeating-linear-gradient(90deg, var(--brand) 0 7cqw, var(--white) 7cqw 14cqw);
   }
   .vs > * {
     position: relative;
@@ -263,7 +263,6 @@
     stroke: var(--orange);
     stroke-width: 5;
     stroke-linecap: round;
-    transition: stroke-dasharray 1s linear;
   }
   .disc {
     position: absolute;
