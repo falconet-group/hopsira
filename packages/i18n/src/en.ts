@@ -145,6 +145,7 @@ export const en: Messages = {
     review: 'Review us on Google',
     reviewHint: 'Opens our Google review page',
     reviewDemo: 'At a real venue, “On my way” takes the guest straight to the venue’s Google review page.',
+    reviewDemoThanks: 'At a real venue, a “Review us on Google” button appears here and opens the venue’s Google review page.',
     thanks: 'Enjoy!',
     thanksSub: 'The test is done. Would you like to try Hopsira at your venue?',
     tryAgain: 'New test',

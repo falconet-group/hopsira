@@ -144,6 +144,7 @@ export const tr = {
     review: 'Google’da değerlendir',
     reviewHint: 'Google yorum sayfası açılır',
     reviewDemo: 'Gerçek işletmede “Geliyorum” misafiri doğrudan işletmenin Google yorum sayfasına götürür.',
+    reviewDemoThanks: 'Gerçek işletmede burada “Google’da değerlendir” butonu çıkar ve işletmenin Google yorum sayfasını açar.',
     thanks: 'Afiyet olsun!',
     thanksSub: 'Deneme bitti. Hopsira’yı işletmende denemek ister misin?',
     tryAgain: 'Yeni deneme',

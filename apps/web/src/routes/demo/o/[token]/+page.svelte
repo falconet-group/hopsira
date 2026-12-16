@@ -152,6 +152,8 @@
           <a class="btn btn-primary" href={order.reviewUrl} target="_blank" rel="noopener noreferrer" data-testid="review"
             >{m.guest.review}</a
           >
+        {:else}
+          <p class="tip" data-testid="review-demo">{m.guest.reviewDemoThanks}</p>
         {/if}
         <p>{m.guest.thanksSub}</p>
         <a class="btn btn-secondary" href="{homeHref(locale)}#contact">{m.nav.cta}</a>

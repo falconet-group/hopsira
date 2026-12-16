@@ -143,6 +143,7 @@ export const ar: Messages = {
     review: 'قيّمنا على Google',
     reviewHint: 'تُفتح صفحة التقييم على Google',
     reviewDemo: 'في منشأة حقيقية، يأخذ زر «أنا قادم» الضيف مباشرة إلى صفحة تقييم المنشأة على Google.',
+    reviewDemoThanks: 'في منشأة حقيقية، يظهر هنا زر «قيّمنا على Google» ويفتح صفحة تقييم المنشأة على Google.',
     thanks: 'بالهناء والشفاء!',
     thanksSub: 'انتهت التجربة. هل تود تجربة Hopsira في منشأتك؟',
     tryAgain: 'تجربة جديدة',
