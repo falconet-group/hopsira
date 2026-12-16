@@ -65,7 +65,7 @@ Last updated: 16 December 2026.
   - KFC's written permission to use its name and logo (normally a clause in the contract).
   - The official logo file from KFC's brand kit, to replace the red text.
   - Until both exist, keep the site private, or change the example venue in `apps/web/src/lib/showcase.ts`.
-- Approve two Higgsfield images (about 2 credits each for 2 variants): a hand holding an iPhone for the hero, and a restaurant scene. Prompts are written; nothing has been generated.
+- Approve the second Higgsfield image, a logo-free restaurant scene (about 2 credits for 2 variants). The hero hand photo was approved and generated on 16 December 2026.
 - Decide whether the brand kit moves to dark navy too, or only the website.
 - Phase 0 inputs:
   - The WhatsApp Business number for the contact button.
