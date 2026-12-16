@@ -55,12 +55,17 @@
 
   // Before the first game the board shows a snake waiting under the start panel.
   $effect(() => {
-    if (width > 0 && phase === 'ready') untrack(() => (game = snakeInitial(snakeSizeFor(width), Math.random, wrap)));
+    if (width > 0 && phase === 'ready')
+      untrack(() => {
+        game = snakeInitial(snakeSizeFor(width), Math.random, wrap);
+        prev = game.body;
+      });
   });
+  // While playing, the frame loop draws; otherwise draw whenever the board or its size changes.
   $effect(() => {
     void width;
     void game;
-    untrack(draw);
+    if (phase !== 'playing') untrack(() => draw(shownF));
   });
   // The Ready alert or a hidden page pauses the game; the guest resumes it themself.
   $effect(() => {
@@ -70,6 +75,10 @@
   let raf = 0;
   let last = 0;
   let acc = 0;
+  /** The body one step ago: the snake glides from there to `game` between steps. */
+  let prev: readonly number[] = [];
+  /** How far between `prev` and `game` the last frame drew it, 0 to 1. */
+  let shownF = 1;
 
   function run() {
     if (raf) return;
@@ -90,6 +99,11 @@
     while (acc >= snakeStepMs(s.score)) {
       acc -= snakeStepMs(s.score);
       const r = snakeStep(s, Math.random);
+      if (r.crashed) {
+        // Stop where it is: the head stays in the last cell it fully reached.
+        prev = r.state.body;
+        acc = 0;
+      } else prev = s.body;
       s = r.state;
       moved = true;
       if (r.ate) sound.play('snake/eat');
@@ -99,10 +113,14 @@
       }
     }
     if (moved) game = s;
+    shownF = s.over ? 1 : Math.min(acc / snakeStepMs(s.score), 1);
+    draw(shownF);
   }
 
   function start() {
     game = snakeInitial(snakeSizeFor(width || 300), Math.random, wrap);
+    prev = game.body;
+    shownF = 1;
     newBest = false;
     acc = 0;
     phase = 'playing';
@@ -176,60 +194,104 @@
     sy = e.clientY;
   }
 
-  function draw() {
+  // The checkerboard and colours change only with the board size, so they are drawn once
+  // into a spare canvas and copied each frame.
+  let bg: HTMLCanvasElement | undefined;
+  let bgKey = '';
+  let colors: Record<'white' | 'paper' | 'ink' | 'orange' | 'orangeDark', string> | undefined;
+
+  function background(px: number, n: number) {
+    const key = `${px}/${n}`;
+    if (bg && bgKey === key && colors) return bg;
+    const css = getComputedStyle(canvas!);
+    const c = (v: string) => css.getPropertyValue(v).trim() || '#000';
+    colors = { white: c('--white'), paper: c('--paper'), ink: c('--ink'), orange: c('--orange'), orangeDark: c('--orange-dark') };
+    bg = document.createElement('canvas');
+    bg.width = bg.height = px;
+    const ctx = bg.getContext('2d')!;
+    const cell = px / n;
+    ctx.fillStyle = colors.white;
+    ctx.fillRect(0, 0, px, px);
+    ctx.fillStyle = colors.paper;
+    for (let i = 0; i < n * n; i++) if ((Math.floor(i / n) + (i % n)) % 2) ctx.fillRect((i % n) * cell, Math.floor(i / n) * cell, cell, cell);
+    bgKey = key;
+    return bg;
+  }
+
+  /** One cell to the next, as a row and column step of -1, 0 or 1, also across a wrapped wall. */
+  function delta(a: number, b: number, n: number): [number, number] {
+    let dr = Math.floor(b / n) - Math.floor(a / n);
+    let dc = (b % n) - (a % n);
+    if (dr > 1) dr -= n;
+    if (dr < -1) dr += n;
+    if (dc > 1) dc -= n;
+    if (dc < -1) dc += n;
+    return [dr, dc];
+  }
+
+  /** Draws the snake `f` of the way from `prev` to `game`, so it glides instead of jumping. */
+  function draw(f = 1) {
     if (!canvas || !game || width === 0) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     const px = Math.round(width * (window.devicePixelRatio || 1));
     if (canvas.width !== px) canvas.width = canvas.height = px;
-    const css = getComputedStyle(canvas);
-    const color = (v: string) => css.getPropertyValue(v).trim() || '#000';
     const n = game.size;
     const cell = px / n;
-    const cx = (i: number) => ((i % n) + 0.5) * cell;
-    const cy = (i: number) => (Math.floor(i / n) + 0.5) * cell;
-
-    ctx.fillStyle = color('--white');
-    ctx.fillRect(0, 0, px, px);
-    ctx.fillStyle = color('--paper');
-    for (let i = 0; i < n * n; i++) if ((Math.floor(i / n) + (i % n)) % 2) ctx.fillRect((i % n) * cell, Math.floor(i / n) * cell, cell, cell);
+    ctx.drawImage(background(px, n), 0, 0);
+    const col = colors!;
 
     // Food: a hollow ring, so it differs from the solid head by shape, not only colour.
     if (game.food >= 0) {
-      ctx.strokeStyle = color('--orange-dark');
+      ctx.strokeStyle = col.orangeDark;
       ctx.lineWidth = cell * 0.16;
       ctx.beginPath();
-      ctx.arc(cx(game.food), cy(game.food), cell * 0.27, 0, Math.PI * 2);
+      ctx.arc(((game.food % n) + 0.5) * cell, (Math.floor(game.food / n) + 0.5) * cell, cell * 0.27, 0, Math.PI * 2);
       ctx.stroke();
     }
 
-    // Body: one thick navy line through the cell centres, rounded at the bends and the tail.
-    // Where the snake wraps through a wall the line breaks and starts again on the other side.
+    // The body as one line in board units, walked from the head back; across a wrapped wall it
+    // simply runs on past the edge and is drawn again shifted by one board, so both halves show.
     const b = game.body;
-    ctx.strokeStyle = color('--ink');
-    ctx.lineWidth = cell * 0.7;
+    const before = prev.length && prev[0] !== undefined && game.body.length - prev.length <= 1 ? prev : b;
+    const [hr, hc] = [Math.floor(b[0]! / n) + 0.5, (b[0]! % n) + 0.5];
+    const [dr, dc] = delta(before[0]!, b[0]!, n);
+    const pts: [number, number][] = [[hc - (1 - f) * dc, hr - (1 - f) * dr]];
+    let [x, y] = [hc, hr];
+    for (let k = 1; k < b.length; k++) {
+      const [r, c] = delta(b[k - 1]!, b[k]!, n);
+      x += c;
+      y += r;
+      pts.push([x, y]);
+    }
+    // The tail end slides out of the cell it is leaving, unless the snake just grew.
+    if (before.length === b.length) {
+      const [r, c] = delta(b.at(-1)!, before.at(-1)!, n);
+      pts.push([x + (1 - f) * c, y + (1 - f) * r]);
+    }
+    const head = pts[0]!;
+    const look = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[game.dir];
+    const shifts = game.wrap ? [-n, 0, n] : [0];
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.beginPath();
-    ctx.moveTo(cx(b[0]!), cy(b[0]!));
-    for (let k = 1; k < b.length; k++) {
-      const [x, y, px, py] = [cx(b[k]!), cy(b[k]!), cx(b[k - 1]!), cy(b[k - 1]!)];
-      if (Math.abs(px - x) + Math.abs(py - y) > cell * 1.01) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-
-    // Head: the orange dot, with a small eye facing the way it goes.
-    const [hx, hy] = [cx(b[0]!), cy(b[0]!)];
-    ctx.fillStyle = color('--orange');
-    ctx.beginPath();
-    ctx.arc(hx, hy, cell * 0.47, 0, Math.PI * 2);
-    ctx.fill();
-    const look = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[game.dir];
-    ctx.fillStyle = color('--white');
-    ctx.beginPath();
-    ctx.arc(hx + look[0]! * cell * 0.18, hy + look[1]! * cell * 0.18, cell * 0.11, 0, Math.PI * 2);
-    ctx.fill();
+    for (const ox of shifts)
+      for (const oy of shifts) {
+        ctx.strokeStyle = col.ink;
+        ctx.lineWidth = cell * 0.7;
+        ctx.beginPath();
+        pts.forEach(([px2, py2], i) => (i ? ctx.lineTo : ctx.moveTo).call(ctx, (px2 + ox) * cell, (py2 + oy) * cell));
+        ctx.stroke();
+        // Head: the orange dot, with a small eye facing the way it goes.
+        const [hx, hy] = [(head[0] + ox) * cell, (head[1] + oy) * cell];
+        ctx.fillStyle = col.orange;
+        ctx.beginPath();
+        ctx.arc(hx, hy, cell * 0.47, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = col.white;
+        ctx.beginPath();
+        ctx.arc(hx + look[0]! * cell * 0.18, hy + look[1]! * cell * 0.18, cell * 0.11, 0, Math.PI * 2);
+        ctx.fill();
+      }
   }
 
   onMount(() => {
