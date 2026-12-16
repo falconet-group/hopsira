@@ -20,6 +20,14 @@
   const secs = $derived(Math.min(rulesFor(game)?.turnSeconds ?? Infinity, Math.ceil(turnMs / 1000)));
   const myTurn = $derived(v.status === 'playing' && v.turn === v.you);
 
+  // A soft tick in the last five seconds of your own turn, once per second.
+  let lastTick = 0;
+  $effect(() => {
+    const live = myTurn && v.pausedUntil === null && secs > 0 && secs <= 5;
+    if (live && secs !== lastTick) s.sound.play('tick');
+    lastTick = live ? secs : 0;
+  });
+
   const note = $derived(me.orderReady ? g.youReady : opp?.orderReady ? g.opponentReady : null);
   // "Opponent away" only after a few seconds, so a phone that is just connecting is not flagged.
   // `v.now` is the server time of the last change, which includes the disconnect itself.
