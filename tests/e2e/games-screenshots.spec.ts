@@ -84,3 +84,26 @@ test('four in a row shots', async ({ page, request }) => {
   await page.waitForTimeout(700);
   await page.screenshot({ path: `${dir}/14-four-in-a-row-computer.png`, fullPage: true });
 });
+test('snake shots', async ({ page, request }) => {
+  const a = await order(request);
+  await page.goto(`/demo/o/${a.guestToken}/games/snake`);
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: `${dir}/15-snake-start.png`, fullPage: true });
+  await page.getByTestId('snake-pad-option').check();
+  await page.getByTestId('snake-start').click();
+  // Steer towards the food for a few points, then take the picture mid-game.
+  await page.evaluate(() => {
+    const opp: Record<string, string> = { up: 'down', down: 'up', left: 'right', right: 'left' };
+    const key: Record<string, string> = { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' };
+    setInterval(() => {
+      const el = document.querySelector<HTMLElement>('[data-testid="snake"]')!;
+      const n = Number(el.dataset.size);
+      const [h, f, dir] = [Number(el.dataset.head), Number(el.dataset.food), el.dataset.dir!];
+      const want = [f % n > h % n && 'right', f % n < h % n && 'left', Math.floor(f / n) > Math.floor(h / n) && 'down', Math.floor(f / n) < Math.floor(h / n) && 'up'].filter(Boolean) as string[];
+      const next = want.find((d) => d !== opp[dir]) ?? (dir === 'left' || dir === 'right' ? 'up' : 'left');
+      if (next !== dir) window.dispatchEvent(new KeyboardEvent('keydown', { key: key[next] }));
+    }, 25);
+  });
+  await expect.poll(async () => Number(await page.getByTestId('snake').getAttribute('data-score')), { timeout: 30_000 }).toBeGreaterThanOrEqual(6);
+  await page.screenshot({ path: `${dir}/16-snake-playing.png`, fullPage: true });
+});
