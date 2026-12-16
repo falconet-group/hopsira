@@ -41,7 +41,7 @@ test('the order page opens a game library with all eight games and the order on 
   await page.getByTestId('open-games').click();
   await expect(page.getByTestId('game-library')).toBeVisible();
   await expect(page.getByTestId('game-card')).toHaveCount(8);
-  await expect(page.getByTestId('play')).toHaveCount(1);
+  await expect(page.getByTestId('play')).toHaveCount(2);
   await expect(page.locator('article[data-game="four-in-a-row"]')).toContainText('Yakında');
   await expect(page.getByTestId('order-bar')).toContainText(String(o.number));
   await expect(page.getByTestId('bar-status')).toHaveText('Bekliyor');

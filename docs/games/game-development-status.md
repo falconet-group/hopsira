@@ -10,7 +10,7 @@ Last updated: 16 December 2026. Branch `claude/games-platform-cb1ae2`, not pushe
 | 2 | Shared game platform: library, launcher, shell, registry, multiplayer engine | Done, tested. Tic-Tac-Toe built early as the reference game that proves the platform end to end |
 | 3 | Snake and Ladders, Four in a Row, Snake | Not started. None of the three existed (see §1.2): they are new builds |
 | 4 | 2048, Memory Match, Minesweeper | Not started |
-| 5 | Tic-Tac-Toe polish, Dots and Boxes | Tic-Tac-Toe playable with ElevenLabs sounds and Higgsfield card art. Dots and Boxes not started |
+| 5 | Tic-Tac-Toe polish, Dots and Boxes | Done. Both playable 1v1 with ElevenLabs sounds and Higgsfield card art |
 | 6 | Integration with order tracking | Core done in phase 2 (order bar, Ready takeover over games, back to order). Real-venue sessions wait for phase 1 of the main roadmap |
 | 7 | QA on real phones | Not started |
 
@@ -25,11 +25,11 @@ Last updated: 16 December 2026. Branch `claude/games-platform-cb1ae2`, not pushe
 | 2048 | Solo | Planned, phase 4 |
 | Memory Match | Solo | Planned, phase 4 |
 | Minesweeper | Solo | Planned, phase 4 |
-| Dots and Boxes | 1v1 | Planned, phase 5 |
+| Dots and Boxes | 1v1 | **Playable.** 4 × 4 boxes, 20 s a move, closing a box gives another turn; same matchmaking, codes, rematch and Ready handling as Tic-Tac-Toe |
 
 ## Tests
 
-29 automatic game tests pass: 11 rules tests (`packages/games`), 14 API tests (`apps/api/test/games.test.ts`), 4 browser tests (`tests/e2e/games.spec.ts`). The existing demo and landing browser tests still pass with the guest page rebuilt as a layout. Details and the real-phone checklist: `game-testing.md`. Screenshots: `screenshots/`.
+41 automatic game tests pass: 19 rules tests (`packages/games`), 15 API tests (`apps/api/test/games.test.ts`), 5 browser tests (`tests/e2e/games.spec.ts`, `tests/e2e/dots-and-boxes.spec.ts`). The existing demo and landing browser tests still pass with the guest page rebuilt as a layout. Details and the real-phone checklist: `game-testing.md`. Screenshots: `screenshots/`.
 
 ## Known bugs
 
@@ -56,7 +56,7 @@ None open. Not yet tested on real phones.
 
 1. Phase 3: Four in a Row (computer opponent in a Web Worker, plus 1v1 on the shared engine), Snake, Snake and Ladders.
 2. Phase 4: 2048, Memory Match, Minesweeper.
-3. Phase 5: Dots and Boxes. Sounds and card art for every game already exist.
+3. Sounds and card art for every game already exist.
 
 ---
 

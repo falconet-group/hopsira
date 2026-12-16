@@ -48,3 +48,24 @@ test('shots', async ({ context, request }) => {
   await pb.waitForTimeout(800);
   await pb.screenshot({ path: `${dir}/11-arabic.png`, fullPage: true });
 });
+test('dots and boxes shots', async ({ context, request }) => {
+  const [a, b] = [await order(request), await order(request)];
+  const [pa, pb] = [await context.newPage(), await context.newPage()];
+  await pa.goto(`/demo/o/${a.guestToken}/games/dots-and-boxes`);
+  await pa.getByTestId('find-opponent').click();
+  await pb.goto(`/demo/o/${b.guestToken}/games/dots-and-boxes`);
+  await pb.getByTestId('find-opponent').click();
+  await expect(pa.getByTestId('dab-board')).toBeVisible();
+  await pa.waitForTimeout(1500);
+  const line = (p: Page, k: string, i: number) => p.locator(`[data-testid="dab-line"][data-kind="${k}"][data-index="${i}"]`);
+  // Lines in turn order; whoever's turn it is draws. Two boxes get closed along the way.
+  const moves: [string, number][] = [['h', 0], ['h', 4], ['v', 0], ['v', 1], ['h', 8], ['v', 5], ['v', 6], ['h', 2], ['v', 13], ['h', 15], ['v', 9], ['h', 18]];
+  for (const [k, i] of moves) {
+    const p = (await pa.getByTestId('turn').getAttribute('data-mine')) === 'true' ? pa : pb;
+    await line(p, k, i).click();
+    await expect(line(p, k, i)).not.toHaveAttribute('data-owner', '');
+  }
+  await pa.waitForTimeout(700);
+  const mover = (await pa.getByTestId('turn').getAttribute('data-mine')) === 'true' ? pa : pb;
+  await mover.screenshot({ path: `${dir}/12-dots-and-boxes.png`, fullPage: true });
+});

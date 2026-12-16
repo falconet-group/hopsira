@@ -6,7 +6,7 @@ Screenshots of the current build: `docs/games/screenshots/` (Pixel 7 size, Turki
 ## 1. Principles
 
 - **The order is the main thing.** A sticky order bar sits on top of every game: back to order, order number, status, ready time with a small progress ring, sound on/off. The Ready card always wins over a game.
-- **Calm, quick, one hand.** Big touch targets (a Tic-Tac-Toe cell is about a third of the screen width), no tiny controls, nothing that needs two hands or a landscape phone.
+- **Calm, quick, one hand.** Big touch targets (a Tic-Tac-Toe cell is about a third of the screen width; a Dots and Boxes line is thin to look at but has a tap area at least 42 px deep), no tiny controls, nothing that needs two hands or a landscape phone.
 - **Hopsira colours, not arcade colours.** Hop Orange for "you" and for the main action; navy ink for the opponent and for text; white cards on the paper-grey page.
 - **Honest.** Unbuilt games say "Yakında" (Coming soon) and cannot be opened into a fake game.
 - **Strangers stay strangers.** No names, avatars, chat or emoji between guests. The other player is "Rakip".
@@ -24,7 +24,9 @@ All from `packages/ui/src/tokens.css`; games add no new colours.
 | Grid lines, disabled | stone greys |
 | Font | Manrope 600–800; numbers use tabular figures |
 
-Arabic is right to left: the order bar, the player bar and the lobby mirror; the board itself does not (a 3×3 grid has no reading direction).
+Arabic is right to left: the order bar, the player bar and the lobby mirror; the boards themselves do not (a grid has no reading direction).
+
+Dots and Boxes marks each player twice: by colour (orange, navy) and by shape (a round mark for the first seat, a square one for the second), on the lines they draw, the boxes they win and in the player bar. Closing a box shows "Kutu senin, bir daha!" because getting another turn is the heart of the game.
 
 ## 3. Shared components
 

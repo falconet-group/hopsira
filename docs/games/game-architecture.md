@@ -30,6 +30,7 @@ Status of each game: `game-development-status.md`. Live play between two phones:
 | `src/registry.ts` | The list of all eight games: key, solo or 1v1, `playable` or `planned`, build phase. Only games marked `playable` can be started; the server refuses the others (`not_playable`). |
 | `src/rules/types.ts` | The `TurnRules` contract every 1v1 game implements (below). |
 | `src/rules/tic-tac-toe.ts` | Tic-Tac-Toe rules. |
+| `src/rules/dots-and-boxes.ts` | Dots and Boxes rules: 4 × 4 boxes; the player who closes a box moves again (the engine just asks the rules whose turn it is). |
 | `src/rules/index.ts` | `rulesFor(game)`: which rules belong to which key. |
 | `src/protocol.ts` | The shapes the phone and the server exchange: `RoomView`, requests, error codes, end reasons. Checked with zod on the server. |
 | `src/util.ts` | Seeded random numbers (for fair, repeatable dice and decks), a stopwatch, the local best-score store, clock formatting. |
@@ -86,6 +87,7 @@ Both are kept 30 days. They are enough for a "today in this venue" leaderboard l
 | `registry.ts` | Which game component to lazy-load for which key, and each seat's mark and colour. |
 | `components/` | Shared pieces: `OrderBar`, `GameCard`, `GameArt`, `Lobby`, `VersusBar`, `ResultPanel`, `VersusHost`. |
 | `tic-tac-toe/TicTacToe.svelte` | The board for Tic-Tac-Toe. |
+| `dots-and-boxes/DotsAndBoxes.svelte` | The board for Dots and Boxes, with the box score and the "go again" note. |
 
 `VersusHost` runs the whole 1v1 flow for any game: lobby → searching or code → match found → the game's own board → result → rematch or new opponent. A game's component only draws the board and sends moves.
 
