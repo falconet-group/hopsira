@@ -1,0 +1,18 @@
+# Local Postgres and Redis for development.
+# Docker is not installed on the development PC yet (see docs/STATUS.md);
+# until it is, the API uses PGlite (Postgres compiled to WebAssembly, data in .data/pglite)
+# and an in-memory event bus. Data volumes live under D:\hopsira\.data.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: hopsira
+      POSTGRES_USER: hopsira
+      POSTGRES_PASSWORD: hopsira-local-only
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["./.data/postgres:/var/lib/postgresql/data"]
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports: ["127.0.0.1:6379:6379"]
+    volumes: ["./.data/redis:/data"]

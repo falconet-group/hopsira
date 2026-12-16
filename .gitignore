@@ -6,3 +6,11 @@ __pycache__/
 .env.*
 node_modules/
 .venv/
+.data/
+.svelte-kit/
+apps/web/build/
+test-results/
+playwright-report/
+.lighthouse/
+*.tsbuildinfo
+!.env.example

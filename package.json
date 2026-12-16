@@ -1,0 +1,21 @@
+{
+  "name": "hopsira",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @hopsira/api --filter @hopsira/web dev",
+    "build": "pnpm --filter @hopsira/web build",
+    "start": "pnpm --parallel --filter @hopsira/api --filter @hopsira/web start",
+    "test": "pnpm -r --if-present test",
+    "check": "pnpm -r --if-present check",
+    "e2e": "pnpm build && playwright test",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "db:generate": "pnpm --filter @hopsira/db generate"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "lighthouse": "^12.2.0",
+    "typescript": "^5.7.2"
+  }
+}
