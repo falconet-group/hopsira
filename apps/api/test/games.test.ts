@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import type { AddressInfo } from 'node:net';
 import { gameMatch, gameScore } from '@hopsira/db';
-import type { DotsAndBoxesState, FourInARowState, RoomView, TicTacToeState } from '@hopsira/games';
+import type { DotsAndBoxesState, FourInARowState, RoomView, SnakeAndLaddersState, TicTacToeState } from '@hopsira/games';
 import type { GuestIdentity, GuestResolver } from '../src/modules/games/identity.ts';
 import { testApp } from './helpers.ts';
 
@@ -101,11 +101,12 @@ describe('matchmaking', () => {
     expect((await t.app.inject({ url: `${api(b)}/rooms/${ra.roomId}` })).statusCode).toBe(404);
   });
 
-  it('refuses games that are not playable yet and unknown guests', async () => {
+  it('refuses games that are not playable here (solo games run on the phone) and unknown guests', async () => {
     const s = setup();
     const a = s.v.guest('b1');
     await s.start();
-    expect((await post(a, '/match', { game: 'snake-and-ladders' })).json()).toEqual({ error: 'not_playable' });
+    expect((await post(a, '/match', { game: 'snake' })).json()).toEqual({ error: 'not_playable' });
+    expect((await post(a, '/match', { game: 'minesweeper' })).json()).toEqual({ error: 'not_playable' });
     expect((await post(a, '/match', { game: 'chess' })).statusCode).toBe(400);
     expect((await post('x'.repeat(32), '/match', { game: 'tic-tac-toe' })).statusCode).toBe(404);
   });
@@ -242,6 +243,45 @@ describe('moves', () => {
     for (const col of [0, 0, 1, 1, 2, 2, 3]) end = await drop(col);
     expect(end).toMatchObject({ status: 'finished', result: { winner: opener, reason: 'win' } });
     expect(end.state!.line).toEqual([35, 36, 37, 38]);
+  });
+
+  it('snake and ladders: the server rolls the die, turns alternate, the first to 100 wins', async () => {
+    const s = setup();
+    const a = s.v.guest('b1');
+    const b = s.v.guest('b1');
+    await s.start();
+    await room(a, '/match', { game: 'snake-and-ladders' });
+    const id = (await room(b, '/match', { game: 'snake-and-ladders' })).roomId;
+    type SL = RoomView<SnakeAndLaddersState>;
+    const tokens: [string, string] = [a, b];
+    let now = (await view(a, id)) as unknown as SL;
+    expect(now.state!.pos).toEqual([0, 0]);
+    // Out of turn, and a phone trying to choose its own number, are both refused.
+    const other = now.turn === 0 ? 1 : 0;
+    expect((await post(tokens[other]!, `/rooms/${id}/moves`, { seq: now.seq, move: { roll: true } })).json())
+      .toMatchObject({ error: 'not_your_turn' });
+    expect((await post(tokens[now.turn!]!, `/rooms/${id}/moves`, { seq: now.seq, move: { roll: true, die: 6 } })).statusCode).toBe(400);
+
+    let rolls = 0;
+    while (now.status === 'playing' && rolls < 2000) {
+      const seat = now.turn!;
+      const before = now.state!.pos[seat];
+      now = (await room(tokens[seat]!, `/rooms/${id}/moves`, { seq: now.seq, move: { roll: true } })) as unknown as SL;
+      rolls++;
+      const last = now.state!.last!;
+      expect(last).toMatchObject({ seat, from: before });
+      expect(last.die).toBeGreaterThanOrEqual(1);
+      expect(last.die).toBeLessThanOrEqual(6);
+      expect(now.state!.pos[seat]).toBe(last.to);
+      if (now.status === 'playing') expect(now.turn).toBe(seat === 0 ? 1 : 0);
+    }
+    expect(now.status).toBe('finished');
+    const winner = now.state!.pos.indexOf(100);
+    expect(now.result).toEqual({ winner, draw: false, reason: 'win' });
+
+    await new Promise((r) => setTimeout(r, 50));
+    const rows = await t.db.select().from(gameMatch);
+    expect(rows[0]).toMatchObject({ gameKey: 'snake-and-ladders', moves: rolls });
   });
 
   it('dots and boxes: closing a box keeps the turn; the round ends when all 16 boxes are taken', async () => {
