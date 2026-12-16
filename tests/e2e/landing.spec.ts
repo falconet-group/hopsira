@@ -3,12 +3,19 @@ import { expect, test } from '@playwright/test';
 test('Turkish landing shows the promise, lira prices and honest labels', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sen otur, telefonun seni çağırsın.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hopsira’ya hoş geldin.');
+  await expect(page.getByText('Sen otur, telefonun seni çağırsın.')).toBeVisible();
   await expect(page.getByTestId('plan-starter')).toContainText('1.049');
   await expect(page.getByTestId('plan-pro')).toContainText('2.699');
   await expect(page.getByTestId('plan-free')).toContainText('Ücretsiz');
   await expect(page.getByTestId('plan-enterprise')).toContainText('Teklif ile');
-  await expect(page.getByText('Yakında', { exact: true })).toHaveCount(4);
+  // Two platform parts exist today; the other six, and the game step in the story, say "soon".
+  await expect(page.getByText('Yakında', { exact: true })).toHaveCount(8);
+  await expect(page.getByTestId('feature-track')).toContainText('Bugün hazır');
+  await expect(page.getByTestId('feature-pos')).toContainText('Yakında');
+  // No invented reviews: the three cards are marked as placeholders.
+  await expect(page.getByTestId('voice-placeholder')).toHaveCount(3);
+  await expect(page.getByTestId('voice-placeholder').first()).toContainText('Yer tutucu');
   await expect(page.getByTestId('whatsapp-placeholder')).toHaveAttribute('aria-disabled', 'true');
 });
 
@@ -25,20 +32,20 @@ test('the example story changes the phone when a step is tapped', async ({ page 
   await expect(page.getByTestId('story-step-2')).toContainText('Yakında');
   await page.getByTestId('story-step-3').click();
   await expect(phone).toContainText('Hop! Sıran geldi.');
-  // Picking a step stops the automatic advance.
-  await page.waitForTimeout(5500);
-  await expect(phone).toHaveAttribute('data-view', 'ready');
+  // The scene is pinned: scrolling back up walks the steps backwards.
+  await page.getByTestId('story-step-1').click();
+  await expect(phone).toHaveAttribute('data-view', 'waiting');
 });
 
 test('Arabic is right-to-left and other languages have their own URL', async ({ page }) => {
   await page.goto('/ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('اجلس، وهاتفك سيناديك.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('مرحبًا بك في Hopsira');
   for (const [path, title] of [
-    ['/en', 'Sit down. Your phone will call you.'],
-    ['/ru', 'Садитесь. Телефон вас позовёт.'],
-    ['/de', 'Setz dich. Dein Handy ruft dich.'],
+    ['/en', 'Welcome to Hopsira'],
+    ['/ru', 'Добро пожаловать в Hopsira'],
+    ['/de', 'Willkommen bei Hopsira'],
   ]) {
     await page.goto(path);
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
@@ -51,4 +58,15 @@ test('legal pages are marked as drafts', async ({ page }) => {
     await page.goto(path);
     await expect(page.getByTestId('legal-draft')).toBeVisible();
   }
+});
+
+test('hero phone wears Hopsira branding; footer credits the group and links to Instagram', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.hero .stage img[src="/brands/hopsira-logo.svg"]')).toHaveCount(1);
+  // The word Hopsira in the headline is the real logo, with the text kept for screen readers.
+  await expect(page.locator('.hero h1 img[src="/brands/hopsira-logo.svg"]')).toHaveCount(1);
+  await expect(page.locator('.rim:has(.progress)')).toHaveCSS('position', 'fixed');
+  await expect(page.locator('.hero img[src*="kfc"]')).toHaveCount(0);
+  await expect(page.locator('footer')).toContainText('Powered by TheFalconetGroup');
+  await expect(page.getByTestId('instagram-link')).toHaveAttribute('href', 'https://www.instagram.com/hopsira.tr/');
 });

@@ -4,14 +4,19 @@
   import { LANGUAGE_NAMES, LOCALES, type Locale, type Messages } from '@hopsira/i18n';
   import { SHOWCASE_BRAND as brand } from '$lib/showcase';
   import { count, reveal } from '$lib/motion';
+  import { scrub } from '$lib/scroll';
   import IPhone from '../showcase/IPhone.svelte';
   import VenueScreen from '../showcase/VenueScreen.svelte';
 
   let { m, locale }: { m: Messages; locale: Locale } = $props();
+  // Real screenshots of the games built for the guest page (static/img/games/README.md). The
+  // wording is the platform section's games card, so the two never disagree.
+  const games = ['four', 'ladders', 'dots', '2048', 'snake', 'xox'];
+  const gamesCopy = $derived(m.platform.items[7]);
 </script>
 
-<section class="bento card wrap" use:reveal>
-  <header>
+<section class="bento card wrap rise" use:scrub>
+  <header use:reveal>
     <h2>
       <span class="draw">{m.bento.title}</span>
       <span class="draw muted" style:--d="0.25s">{m.bento.titleMuted}</span>
@@ -20,13 +25,13 @@
   </header>
 
   <div class="grid">
-    <article class="tile zero" use:reveal>
+    <article class="lift tile zero" use:reveal>
       <p class="big"><bdi use:count={{ from: 24 }}>0</bdi></p>
       <h3>{m.bento.zeroLabel}</h3>
       <p>{m.bento.zeroText}</p>
     </article>
 
-    <article class="tile track" use:reveal={{ delay: 80 }}>
+    <article class="lift tile track" use:reveal={{ delay: 80 }}>
       <div class="txt">
         <h3>{m.bento.trackTitle} <span class="muted">{m.bento.trackMuted}</span></h3>
         <p>{m.bento.trackText}</p>
@@ -36,7 +41,7 @@
       </div>
     </article>
 
-    <article class="tile" use:reveal>
+    <article class="lift tile" use:reveal>
       <div class="stars" aria-hidden="true">
         {#each [0, 1, 2, 3, 4] as i (i)}
           <svg viewBox="0 0 24 24" style:--i={i}><path d="m12 2.6 2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9Z" /></svg>
@@ -46,7 +51,7 @@
       <p>{m.bento.reviewText}</p>
     </article>
 
-    <article class="tile" use:reveal={{ delay: 80 }}>
+    <article class="lift tile" use:reveal={{ delay: 80 }}>
       <p class="big small"><bdi use:count={{ from: 1, ms: 900 }}>5</bdi> <span>{m.bento.langsLabel}</span></p>
       <ul class="langs" aria-hidden="true">
         {#each LOCALES as l (l)}<li>{LANGUAGE_NAMES[l]}</li>{/each}
@@ -54,7 +59,7 @@
       <p>{m.bento.langsText}</p>
     </article>
 
-    <article class="tile" use:reveal={{ delay: 160 }}>
+    <article class="lift tile" use:reveal={{ delay: 160 }}>
       <div class="noapp" aria-hidden="true">
         <span class="x">App</span>
         <span class="qr"></span>
@@ -62,6 +67,21 @@
       <h3>{m.bento.noAppTitle}</h3>
       <p>{m.bento.noAppText}</p>
     </article>
+
+    {#if gamesCopy}
+      <article class="lift tile play" use:reveal data-testid="bento-games">
+        <div class="txt">
+          <span class="pill soon">{m.soon.badge}</span>
+          <h3>{gamesCopy.title}</h3>
+          <p>{gamesCopy.text}</p>
+        </div>
+        <div class="shots" aria-hidden="true">
+          {#each games as g, i (g)}
+            <img src="/img/games/{g}.webp" alt="" width="420" height="420" loading="lazy" decoding="async" style:--i={i} />
+          {/each}
+        </div>
+      </article>
+    {/if}
   </div>
 </section>
 
@@ -236,6 +256,41 @@
     border: 5px solid var(--white);
     outline: 1px solid var(--line);
   }
+  /* The wide games tile: wording on one side, the six real boards in a row on the other. */
+  .play {
+    grid-column: span 6;
+    grid-template-columns: minmax(220px, 1fr) 2.4fr;
+    align-items: center;
+    gap: var(--s5);
+  }
+  .play h3 {
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .soon {
+    justify-self: start;
+    background: var(--orange-tint);
+    font-size: 12px;
+    padding: 3px 10px;
+  }
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--s3);
+  }
+  .shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 18%;
+    box-shadow: 0 8px 20px rgb(20 20 60 / 0.12);
+    rotate: calc((var(--i) - 2.5) * 1.5deg);
+    transition: transform 0.3s ease;
+  }
+  .shots img:hover {
+    transform: translateY(-6px) scale(1.04);
+  }
   @media (max-width: 900px) {
     .bento {
       padding: var(--s6) var(--s4) var(--s4);
@@ -244,8 +299,16 @@
       grid-template-columns: 1fr;
     }
     .tile,
-    .track {
+    .track,
+    .play {
       grid-column: auto;
+    }
+    .play {
+      grid-template-columns: 1fr;
+    }
+    .shots {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--s3);
     }
     .zero {
       min-height: 0;

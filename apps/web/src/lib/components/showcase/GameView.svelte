@@ -1,15 +1,16 @@
 <script lang="ts">
-  // The game view of the phone illustration. The buzzer shrinks to a chip in the top right
+  // The game view of the phone illustration. The board is a real screenshot of the Four in a Row
+  // game built for the guest page (static/img/games/README.md). The buzzer shrinks to a chip in the top right
   // corner and keeps counting, so the guest never loses sight of the order.
   import type { Messages } from '@hopsira/i18n';
-  import MiniBoard from './MiniBoard.svelte';
+  import BrandMark from './BrandMark.svelte';
 
-  let { m, number, clock, progress }: { m: Messages; number: number; clock: string; progress: number } = $props();
+  let { m, number, clock, progress, brand }: { m: Messages; number: number; clock: string; progress: number; brand?: import('$lib/showcase').ShowcaseBrand } = $props();
 </script>
 
 <div class="pane playing">
   <div class="top">
-    <span class="gname">{m.screen.fourInARow}</span>
+    <BrandMark {brand} />
     <span class="mini">
       <svg viewBox="0 0 100 100">
         <circle class="track" cx="50" cy="50" r="40" />
@@ -18,7 +19,8 @@
       <span><bdi>{number}</bdi><small dir="ltr">{clock}</small></span>
     </span>
   </div>
-  <div class="boardwrap"><MiniBoard /></div>
+  <p class="gname">{m.screen.fourInARow}</p>
+  <div class="boardwrap"><img src="/img/games/four.webp" alt="" width="420" height="420" loading="lazy" decoding="async" /></div>
   <p class="turn"><i></i>{m.screen.yourTurn}</p>
 </div>
 
@@ -60,8 +62,13 @@
     stroke-linecap: round;
   }
   .gname {
-    font-size: 5.6cqw;
+    align-self: flex-start;
+    margin-top: 3cqw;
+    font-family: var(--venue-font);
+    font-size: 8cqw;
     font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
   }
   .mini {
     display: flex;
@@ -103,7 +110,16 @@
   }
   .boardwrap {
     width: 100%;
-    margin-top: 8cqw;
+  }
+  /* The picture is square with a margin above and below; the frame crops it to the board. */
+  .boardwrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1007 / 871;
+    object-fit: cover;
+    border-radius: 7cqw;
+    box-shadow: 0 2cqw 6cqw rgb(20 20 60 / 0.18);
   }
   .turn {
     display: flex;

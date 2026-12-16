@@ -34,6 +34,32 @@ Last updated: 16 December 2026.
   - The example venue is set in one file, `apps/web/src/lib/showcase.ts`. Its red, white, black and stripes follow the KFC brand board the founders supplied. KFC appears as a name in red text only; no logo artwork.
   - Screenshots: `docs/testing/redesign-screenshots/`. Lighthouse on the three landing pages after the redesign: performance 96 to 97, accessibility 100.
   - Games on the page are an illustration and carry a "Yakında" badge. The playable game is phase 3.
+- **Landing page motion** (16 December 2026), after the founders said the page felt static:
+  - Opening: the Hopsira logo writes itself on (same order as `brand/motion`, about twice as fast), then flies to the header. Built from the logo SVG by `scripts/split_logo_letters.py`; no video file is loaded.
+  - The hero is now "Hopsira'ya hoş geldin"; the promise sits under it. Its parts arrive one after another.
+  - Gliding wheel scroll (the `lenis` package), sections that grow into place as you scroll, the next section sliding over the hero.
+  - The KFC story pins to the screen: scrolling walks through the four steps and the phone changes.
+  - Phone screens use a heavy condensed face (Barlow Condensed, open licence) in KFC's style. KFC's own typeface is licensed, so it is not used. The KFC wordmark sits top left of every phone screen. The file was downloaded from Wikimedia Commons at the founders' request (`apps/web/static/brands/README.md`); replace it with KFC's own file when they supply it.
+  - With "reduce motion" switched on in the device, all motion is off and the page is still.
+- **Landing page, platform story** (16 December 2026), from the founders' motion brief (`docs/design/landing-motion.md`):
+  - Dark navy frame around the page; fluid layout checked from 320 px to 1920 px with no sideways scroll.
+  - Eight platform cards with moving pictures. Order tracking and the Ready alert say "Bugün hazır"; till, kitchen display, loyalty card, rewards, reports and games say "Yakında". This replaces the old "Sırada ne var" list.
+  - Closing statement "Restoranın. Tek akıllı sistem." with a call to action.
+  - Testimonials section with three marked placeholders. There are no customers yet, so no reviews are shown.
+  - Hero: a photo of a hand holding a phone, with the live guest screen laid over the phone's display. The photo was generated with Higgsfield after the founders approved it (`apps/web/static/img/README.md`). It is cut out of its backdrop (`scripts/prep_hand_photo.py`), with a glass reflection and a light line on the metal edge drawn over it. No shadow behind the hand (founders' request).
+  - The hero phone shows Hopsira's own logo and colours (`HOPSIRA_BRAND` in `apps/web/src/lib/showcase.ts`). KFC stays as the example in the story section and the feature cards.
+  - Example story: a generated, brand-free restaurant photo above the steps (`story-scene.webp`, Higgsfield, approved 16 December 2026).
+  - Headline: the word Hopsira is the real logo file; the text stays for screen readers.
+  - The page fills the screen (content up to 1760 px wide) and the navy frame is fixed to the window, so all four corners stay curved while scrolling. A thin orange line along the top shows scroll progress.
+  - A soft round cursor replaces the arrow on mouse devices, as in the reference; it swells over links and buttons and steps aside in form fields. Touch screens are unchanged.
+  - More motion: rings spreading from the hero phone, phone and tiles drifting with the pointer, a moving band of the three promises, feature cards leaning towards the pointer, a ring on button hover, a breathing ring on the phone badge.
+  - Reduced motion: on 16 December 2026 the founders decided the site animates for everyone, so it no longer calms down when a device asks for reduced motion (Windows "Show animations" off, for example). The Ready takeover on the order page keeps its own calm version. To reverse it: `reduced()` in `apps/web/src/lib/motion.ts` and `scroll.ts`, and the `prefers-reduced-motion` blocks removed in that commit. This is an accessibility trade-off to review before launch.
+  - Speed with motion on for everyone (Lighthouse phone, 16 December 2026): landing pages 73 to 79, accessibility 100 (81 to 87 after the orange heading lines were removed; single runs vary by 10 points or more). The opening logo animation and the size of the first render cost the most. Lazy rendering of lower sections (`content-visibility`) raised it to 83 to 87 but broke clicks in the browser tests, so it was removed.
+  - Page review (16 December 2026): the orange line that led every heading now appears only on the hero headline, and the footer logo just rises in. The demo and questions sections are centred, since they sat half-empty once the page went full width.
+  - The games card in the platform section shows real screenshots of the six games built (2048 included) on the games branch (`apps/web/static/img/games/README.md`). The games themselves are not in `main` yet, so the card still says "Yakında". Step 3 of the KFC story shows the real Four in a Row screenshot too (17 December 2026); the board is in Hopsira colours, not KFC red, because that is how the game looks today. The benefits grid has a sixth, wide tile with the six real game screenshots (2048 included), marked "Yakında" and reusing the platform card's wording.
+  - Footer: "Powered by TheFalconetGroup" and an Instagram icon. The icon links to https://www.instagram.com/hopsira.tr/ and opens in a new tab.
+  - Hover feedback on buttons, cards and footer links. Footer has page navigation. No social icons: Hopsira has no social accounts to link to yet.
+  - Lighthouse after this change: landing pages 92 to 94 performance, 100 accessibility.
 
 ## In progress
 
@@ -50,7 +76,7 @@ Last updated: 16 December 2026.
   - KFC's written permission to use its name and logo (normally a clause in the contract).
   - The official logo file from KFC's brand kit, to replace the red text.
   - Until both exist, keep the site private, or change the example venue in `apps/web/src/lib/showcase.ts`.
-- Approve two Higgsfield images (about 2 credits each for 2 variants): a hand holding an iPhone for the hero, and a restaurant scene. Prompts are written; nothing has been generated.
+- Confirm the exact spelling and any link for "TheFalconetGroup" in the footer.
 - Decide whether the brand kit moves to dark navy too, or only the website.
 - Phase 0 inputs:
   - The WhatsApp Business number for the contact button.
