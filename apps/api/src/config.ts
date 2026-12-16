@@ -1,0 +1,59 @@
+import { existsSync } from 'node:fs';
+import { networkInterfaces } from 'node:os';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
+
+/** Load D:\hopsira\.env if present (Node's built-in loader, no dependency). */
+export function loadRootEnv() {
+  const file = resolve(repoRoot, '.env');
+  if (existsSync(file)) process.loadEnvFile(file);
+}
+
+const int = (v: string | undefined, d: number) => {
+  const n = Number.parseInt(v ?? '', 10);
+  return Number.isFinite(n) && n > 0 ? n : d;
+};
+
+export interface Config {
+  port: number;
+  host: string;
+  databaseUrl?: string;
+  pgliteDir: string;
+  demoOrderLimitPerHour: number;
+  leadLimitPerHour: number;
+  demoTtlMinutes: number;
+  demoPublicOrigin: string | null;
+  lanHint: boolean;
+  webPort: number;
+  logLevel: string;
+}
+
+export function readConfig(env = process.env): Config {
+  const pglite = env.PGLITE_DIR || './.data/pglite';
+  return {
+    port: int(env.API_PORT, 3001),
+    host: env.API_HOST || '127.0.0.1',
+    databaseUrl: env.DATABASE_URL || undefined,
+    pgliteDir: pglite.startsWith('memory://') ? pglite : resolve(repoRoot, pglite),
+    demoOrderLimitPerHour: int(env.DEMO_ORDER_LIMIT_PER_HOUR, 5),
+    leadLimitPerHour: int(env.LEAD_LIMIT_PER_HOUR, 5),
+    demoTtlMinutes: int(env.DEMO_TTL_MINUTES, 30),
+    demoPublicOrigin: env.DEMO_PUBLIC_ORIGIN?.replace(/\/$/, '') || null,
+    lanHint: env.NODE_ENV !== 'production' && env.DEMO_LAN_HINT !== '0',
+    webPort: int(env.WEB_PORT, 3000),
+    logLevel: env.LOG_LEVEL || 'info',
+  };
+}
+
+/** First private IPv4 address of this PC, so a phone on the same Wi-Fi can open the demo. */
+export function lanAddress(): string | null {
+  for (const list of Object.values(networkInterfaces())) {
+    for (const a of list ?? []) {
+      if (a.family !== 'IPv4' || a.internal) continue;
+      if (/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(a.address)) return a.address;
+    }
+  }
+  return null;
+}
