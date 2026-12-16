@@ -7,7 +7,7 @@
   import type { Locale, Messages } from '@hopsira/i18n';
   import { SHOWCASE_BRAND as brand, type ShowState } from '$lib/showcase';
   import { scrub } from '$lib/scroll';
-  import IPhone from '../showcase/IPhone.svelte';
+  import HandPhone from '../showcase/HandPhone.svelte';
   import VenueScreen from '../showcase/VenueScreen.svelte';
 
   let { m, locale }: { m: Messages; locale: Locale } = $props();
@@ -35,7 +35,7 @@
   </h1>
 
   <div class="stage" aria-hidden="true" style:--brand={brand.color} style:--on-brand={brand.onColor}>
-    <div class="phone"><IPhone><VenueScreen {m} {locale} {view} live /></IPhone></div>
+    <div class="phone"><HandPhone><VenueScreen {m} {locale} {view} live /></HandPhone></div>
     <span class="tile t1" style:--n="0" style:--k="-150px">
       <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.3 16a1 1 0 0 0 .9 1.5h13.6a1 1 0 0 0 .9-1.5L18 12.6V9a6 6 0 0 0-6-6Zm-2.2 16a2.3 2.3 0 0 0 4.4 0Z" /></svg>
     </span>
@@ -97,6 +97,8 @@
     }
   }
   .phone {
+    /* Room under the phone for the hand; the wrist runs off the bottom of the card. */
+    margin-bottom: 36%;
     transform: translateY(calc(var(--out, 0) * -90px));
     animation: phone-up 1.15s cubic-bezier(0.2, 0.9, 0.25, 1) both;
     animation-delay: calc(var(--intro) + 0.35s);
@@ -139,6 +141,7 @@
     z-index: 2;
     width: clamp(210px, 19vw, 262px);
     margin-top: var(--s5);
+    margin-bottom: calc(-1 * var(--s6));
   }
   .tile {
     position: absolute;
@@ -177,20 +180,20 @@
   }
   .t1 {
     left: -34%;
-    top: 12%;
+    top: 1%;
   }
   .t2 {
     right: -40%;
     top: 12%;
   }
   .t3 {
-    left: -28%;
-    bottom: 22%;
+    right: -30%;
+    bottom: 30%;
     rotate: -8deg;
   }
   .t4 {
-    right: -34%;
-    bottom: 38%;
+    right: -36%;
+    bottom: 52%;
     background: #000;
     color: var(--white);
     rotate: 6deg;
@@ -255,8 +258,14 @@
       margin-inline: 0;
     }
     .stage {
-      width: min(60vw, 262px);
+      width: min(56vw, 262px);
       margin-top: 0;
+      margin-bottom: 0;
+    }
+    /* The text follows the phone here, so the wrist fades out instead of running off the card. */
+    .phone {
+      margin-bottom: 30%;
+      --hand-mask: linear-gradient(#000 86%, transparent 98%);
     }
     .tile {
       width: 42px;
@@ -279,7 +288,7 @@
       right: -21%;
     }
     .t3 {
-      left: -20%;
+      right: -20%;
     }
     .t4 {
       right: -20%;
