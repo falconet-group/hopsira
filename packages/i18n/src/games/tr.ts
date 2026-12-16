@@ -166,6 +166,26 @@ export const tr = {
     row: '{r}. satır: {v}',
     empty: 'boş',
   },
+  mm: {
+    board: 'Hafıza kartları. {found}/{pairs} eş bulundu.',
+    moves: 'Hamle',
+    time: 'Süre',
+    best: 'En iyi',
+    newGame: 'Yeni oyun',
+    confirmNew: 'Emin misin?',
+    level: 'Zorluk',
+    hint: 'Kartlara dokunup çevir, aynı iki şekli bul. Ne kadar az hamle, o kadar iyi.',
+    done: 'Hepsini buldun!',
+    final: '{moves} hamle, {time}',
+    newBest: 'Yeni rekor!',
+    again: 'Yeniden oyna',
+    card: 'Kart {n}: {v}',
+    hidden: 'kapalı',
+    found: '{shape}, bulundu',
+    pair: 'Eşini buldun: {shape}',
+    miss: 'Eş değil: {a} ve {b}',
+    shapes: ['daire', 'kare', 'üçgen', 'karo', 'yıldız', 'kalp', 'altıgen', 'halka', 'artı', 'hilal'],
+  },
 };
 
 export type GameMessages = typeof tr;
