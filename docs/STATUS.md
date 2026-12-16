@@ -40,7 +40,13 @@ Last updated: 16 December 2026.
   - Gliding wheel scroll (the `lenis` package), sections that grow into place as you scroll, the next section sliding over the hero.
   - The KFC story pins to the screen: scrolling walks through the four steps and the phone changes.
   - Phone screens use a heavy condensed face (Barlow Condensed, open licence) in KFC's style. KFC's own typeface is licensed, so it is not used. The KFC wordmark sits top left of every phone screen. The file was downloaded from Wikimedia Commons at the founders' request (`apps/web/static/brands/README.md`); replace it with KFC's own file when they supply it.
-  - With "reduce motion" switched on in the device, all of this is off and the page is still.
+  - With "reduce motion" switched on in the device, all motion is off and the page is still.
+- **Landing page, platform story** (16 December 2026), from the founders' motion brief (`docs/design/landing-motion.md`):
+  - Dark navy frame around the page; fluid layout checked from 320 px to 1920 px with no sideways scroll.
+  - Eight platform cards with moving pictures. Order tracking and the Ready alert say "Bugün hazır"; till, kitchen display, loyalty card, rewards, reports and games say "Yakında". This replaces the old "Sırada ne var" list.
+  - Closing statement "Restoranın. Tek akıllı sistem." with a call to action.
+  - Testimonials section with three marked placeholders. There are no customers yet, so no reviews are shown.
+  - Hover feedback on buttons, cards and footer links. Footer has page navigation. No social icons: Hopsira has no social accounts to link to yet.
   - Lighthouse after this change: landing pages 92 to 94 performance, 100 accessibility.
 
 ## In progress
