@@ -54,6 +54,15 @@ export const de: Messages = {
     hopsira: ['Das eigene Handy des Gastes: nichts zu verlieren', 'Reicht für jeden Gast', 'Status und geschätzte Zeit auf dem Bildschirm', 'Keine App, keine Anmeldung'],
   },
   soon: { badge: 'Bald' },
+  loyalty: {
+    title: 'Deine Stempelkarte',
+    sub: 'Ein Stempel pro Bestellung. Ist die Karte voll, gehört die Prämie dir.',
+    card: 'Stempelkarte',
+    stamps: 'Stempel',
+    left: 'Noch 3 Stempel',
+    reward: 'Beim 8. Stempel geht dein Getränk aufs Haus',
+    sample: 'Designbeispiel: So sähe die Karte aus, wenn Hopsira ein Restaurant wäre, das sein eigenes Produkt nutzt.',
+  },
   platform: {
     eyebrow: 'Plattform',
     title: 'Es beginnt mit dem Aufruf.',

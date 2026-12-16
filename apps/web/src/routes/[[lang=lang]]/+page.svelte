@@ -10,6 +10,7 @@
   import SiteHeader from '$lib/components/SiteHeader.svelte';
   import Closing from '$lib/components/landing/Closing.svelte';
   import Platform from '$lib/components/landing/Platform.svelte';
+  import Loyalty from '$lib/components/landing/Loyalty.svelte';
   import Voices from '$lib/components/landing/Voices.svelte';
   import Bento from '$lib/components/landing/Bento.svelte';
   import Hero from '$lib/components/landing/Hero.svelte';
@@ -93,6 +94,8 @@
     <Story {m} {locale} />
 
     <Platform {m} />
+
+    <Loyalty {m} />
 
     <section id="demo" class="card wrap section demo rise" use:scrub>
       <h2 use:reveal><span class="draw">{m.demo.title}</span></h2>

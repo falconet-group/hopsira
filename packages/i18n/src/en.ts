@@ -55,6 +55,15 @@ export const en: Messages = {
     hopsira: ['The guest’s own phone: nothing to lose', 'Enough for every guest', 'Status and estimated time on screen', 'No app, no sign-up'],
   },
   soon: { badge: 'Coming soon' },
+  loyalty: {
+    title: 'Your loyalty card',
+    sub: 'A stamp with every order. Fill the card and the reward is yours.',
+    card: 'Loyalty card',
+    stamps: 'stamps',
+    left: '3 stamps to go',
+    reward: 'Your drink is on us at the 8th stamp',
+    sample: 'Design example: how the card would look if Hopsira were a restaurant using its own product.',
+  },
   platform: {
     eyebrow: 'Platform',
     title: 'It starts with the call.',

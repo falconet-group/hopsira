@@ -54,6 +54,15 @@ export const tr = {
     hopsira: ['Misafirin kendi telefonu: kaybolacak cihaz yok', 'Her misafire yeter', 'Durum ve tahmini süre ekranda', 'Uygulama ve kayıt gerekmez'],
   },
   soon: { badge: 'Yakında' },
+  loyalty: {
+    title: 'Sadakat kartın',
+    sub: 'Her siparişte bir damga. Kart dolunca ödül senin.',
+    card: 'Sadakat kartı',
+    stamps: 'damga',
+    left: '3 damga kaldı',
+    reward: '8. damgada içeceğin bizden',
+    sample: 'Tasarım örneği: Hopsira kendi ürününü kullanan bir restoran olsaydı kartı böyle görünürdü.',
+  },
   platform: {
     eyebrow: 'Platform',
     title: 'Çağrıyla başlıyor.',
