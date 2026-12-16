@@ -46,6 +46,7 @@ Last updated: 16 December 2026.
   - Eight platform cards with moving pictures. Order tracking and the Ready alert say "Bugün hazır"; till, kitchen display, loyalty card, rewards, reports and games say "Yakında". This replaces the old "Sırada ne var" list.
   - Closing statement "Restoranın. Tek akıllı sistem." with a call to action.
   - Testimonials section with three marked placeholders. There are no customers yet, so no reviews are shown.
+  - Hero: a photo of a hand holding a phone, with the live guest screen laid over the phone's display. The photo was generated with Higgsfield after the founders approved it (`apps/web/static/img/README.md`).
   - Hover feedback on buttons, cards and footer links. Footer has page navigation. No social icons: Hopsira has no social accounts to link to yet.
   - Lighthouse after this change: landing pages 92 to 94 performance, 100 accessibility.
 
