@@ -3,7 +3,7 @@
 import type { Component } from 'svelte';
 import { GAMES, type AiLevel, type GameKey, type GameMeta } from '@hopsira/games';
 import type { Thinker } from './local-room.svelte';
-import type { VersusGameProps } from './types';
+import type { SoloGameProps, VersusGameProps } from './types';
 
 type Loader<P extends Record<string, unknown>> = () => Promise<{ default: Component<P> }>;
 
@@ -19,7 +19,9 @@ export const COMPUTER_LOADERS: Partial<Record<GameKey, () => Promise<ComputerFac
   'four-in-a-row': () => import('./four-in-a-row/computer').then((m) => m.fourInARowComputer),
 };
 
-export const SOLO_LOADERS: Partial<Record<GameKey, Loader<Record<string, unknown>>>> = {};
+export const SOLO_LOADERS: Partial<Record<GameKey, Loader<SoloGameProps>>> = {
+  snake: () => import('./snake/Snake.svelte'),
+};
 
 export const isPlayable = (meta: GameMeta) =>
   meta.availability === 'playable' &&

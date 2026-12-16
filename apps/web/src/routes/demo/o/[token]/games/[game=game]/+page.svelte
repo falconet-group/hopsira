@@ -1,9 +1,10 @@
 <script lang="ts">
   // Game launcher: the order bar on top, then the game. Two-player games go through the shared
-  // lobby and room host; solo games get their host with the first solo game (games phase 3).
+  // lobby and room host; solo games run on the phone in the solo host.
   import { page } from '$app/state';
   import { gameMeta, type GameKey } from '@hopsira/games';
   import OrderBar from '$lib/games/components/OrderBar.svelte';
+  import SoloHost from '$lib/games/components/SoloHost.svelte';
   import VersusHost from '$lib/games/components/VersusHost.svelte';
   import { isPlayable } from '$lib/games/registry';
   import { getSession } from '$lib/games/session.svelte';
@@ -27,6 +28,8 @@
     </div>
   {:else if meta.mode === 'versus'}
     {#key key}<VersusHost game={key} />{/key}
+  {:else}
+    {#key key}<SoloHost game={key} />{/key}
   {/if}
 </main>
 

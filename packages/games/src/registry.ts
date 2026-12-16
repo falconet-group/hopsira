@@ -35,7 +35,7 @@ export const GAMES: readonly GameMeta[] = [
   { key: 'four-in-a-row', mode: 'versus', availability: 'playable', phase: 3 },
   { key: 'tic-tac-toe', mode: 'versus', availability: 'playable', phase: 2 },
   { key: 'dots-and-boxes', mode: 'versus', availability: 'playable', phase: 5 },
-  { key: 'snake', mode: 'solo', availability: 'planned', phase: 3 },
+  { key: 'snake', mode: 'solo', availability: 'playable', phase: 3 },
   { key: '2048', mode: 'solo', availability: 'planned', phase: 4 },
   { key: 'memory-match', mode: 'solo', availability: 'planned', phase: 4 },
   { key: 'minesweeper', mode: 'solo', availability: 'planned', phase: 4 },

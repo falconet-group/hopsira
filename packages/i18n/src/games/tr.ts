@@ -119,6 +119,25 @@ export const tr = {
     column: 'Sütun {c}, {n} boş yer',
     full: 'Sütun {c} dolu',
   },
+  snake: {
+    board: 'Yılan oyun alanı. Puan: {score}.',
+    score: 'Puan',
+    best: 'En iyi',
+    start: 'Başla',
+    again: 'Yeniden oyna',
+    restart: 'Baştan başla',
+    pause: 'Duraklat',
+    over: 'Oyun bitti',
+    final: '{score} puan',
+    newBest: 'Yeni rekor!',
+    hint: 'Yön değiştirmek için ekranda kaydır ya da ok tuşlarını kullan. Yemleri topla, duvara ve kendine çarpma.',
+    wrap: 'Duvarlardan geç',
+    pad: 'Yön tuşlarını göster',
+    up: 'Yukarı',
+    down: 'Aşağı',
+    left: 'Sola',
+    right: 'Sağa',
+  },
 };
 
 export type GameMessages = typeof tr;
