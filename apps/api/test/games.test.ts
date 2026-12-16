@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import type { AddressInfo } from 'node:net';
 import { gameMatch, gameScore } from '@hopsira/db';
-import type { RoomView, TicTacToeState } from '@hopsira/games';
+import type { DotsAndBoxesState, RoomView, TicTacToeState } from '@hopsira/games';
 import type { GuestIdentity, GuestResolver } from '../src/modules/games/identity.ts';
 import { testApp } from './helpers.ts';
 
@@ -216,6 +216,52 @@ describe('moves', () => {
     await s.start();
     const id = await pair(a, b);
     expect((await post(a, '/match', { game: 'tic-tac-toe' })).json()).toMatchObject({ error: 'in_game', roomId: id });
+  });
+
+  it('dots and boxes: closing a box keeps the turn; the round ends when all 16 boxes are taken', async () => {
+    const s = setup();
+    const a = s.v.guest('b1');
+    const b = s.v.guest('b1');
+    await s.start();
+    const tokens: [string, string] = [a, b];
+    const first = await room(a, '/match', { game: 'dots-and-boxes' });
+    const id = (await room(b, '/match', { game: 'dots-and-boxes' })).roomId;
+    expect(first.roomId).toBe(id);
+    type DB = RoomView<DotsAndBoxesState>;
+    const line = async (kind: 'h' | 'v', index: number) => {
+      const now = (await view(a, id)) as unknown as DB;
+      return (await room(tokens[now.turn!]!, `/rooms/${id}/moves`, { seq: now.seq, move: { kind, index } })) as unknown as DB;
+    };
+
+    const opener = ((await view(a, id)) as unknown as DB).turn!;
+    expect((await post(tokens[opener]!, `/rooms/${id}/moves`, { seq: (await view(a, id)).seq, move: { kind: 'h', index: 20 } })).json())
+      .toMatchObject({ error: 'invalid_move', reason: 'no_such_line' });
+    // Four sides of the top-left box; the fourth is drawn by the player who did not open.
+    await line('h', 0);
+    await line('h', 4);
+    await line('v', 0);
+    const closer = opener === 0 ? 1 : 0;
+    const boxed = await line('v', 1);
+    expect(boxed.state!.boxes[0]).toBe(closer);
+    expect(boxed.turn).toBe(closer);
+
+    let end = boxed;
+    while (end.status === 'playing') {
+      const st = end.state!;
+      const free = st.h.indexOf(null);
+      end = free >= 0 ? await line('h', free) : await line('v', st.v.indexOf(null));
+    }
+    const boxes = end.state!.boxes;
+    const [n0, n1] = [boxes.filter((x) => x === 0).length, boxes.filter((x) => x === 1).length];
+    expect(n0 + n1).toBe(16);
+    expect(end.status).toBe('finished');
+    expect(end.result).toEqual(
+      n0 === n1 ? { winner: null, draw: true, reason: 'draw' } : { winner: n0 > n1 ? 0 : 1, draw: false, reason: 'win' },
+    );
+
+    await new Promise((r) => setTimeout(r, 50));
+    const rows = await t.db.select().from(gameMatch);
+    expect(rows[0]).toMatchObject({ gameKey: 'dots-and-boxes', moves: 40 });
   });
 });
 
