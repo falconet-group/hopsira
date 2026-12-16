@@ -24,6 +24,7 @@
   let wakeOn = $state(false);
   let ringing = $state(false);
   let muted = $state(false);
+  let dismissed = $state(false); // closed by "Geliyorum", before the server confirms
   let now = $state(Date.now());
   let ios = $state(false);
 
@@ -68,10 +69,13 @@
     wakeOn = r.wake;
   }
 
+  // Closes the Ready card at once. keepalive lets the request finish while the review tab opens.
   async function coming() {
+    dismissed = true;
     stopRing();
-    const res = await fetch(`${base}/ack`, { method: 'POST' }).catch(() => null);
+    const res = await fetch(`${base}/ack`, { method: 'POST', keepalive: true }).catch(() => null);
     if (res?.ok) order = (await res.json()) as DemoOrderState;
+    else if (res?.status !== 409) dismissed = false; // not recorded: bring the card back to try again
   }
 
   function mute() {
@@ -105,6 +109,7 @@
     if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisible);
   });
 
+  const showTakeover = $derived(order?.status === 'ready' && !order.acknowledgedAt && !dismissed);
   const etaAt = $derived(order ? Date.parse(order.createdAt) + order.etaSeconds * 1000 : 0);
   const etaText = $derived(
     order && order.status !== 'ready' && order.status !== 'completed'
@@ -143,8 +148,13 @@
     {:else if order?.status === 'completed'}
       <div class="box thanks" data-testid="thanks">
         <h1>{m.guest.thanks}</h1>
+        {#if order.reviewUrl}
+          <a class="btn btn-primary" href={order.reviewUrl} target="_blank" rel="noopener noreferrer" data-testid="review"
+            >{m.guest.review}</a
+          >
+        {/if}
         <p>{m.guest.thanksSub}</p>
-        <a class="btn btn-primary" href="{homeHref(locale)}#contact">{m.nav.cta}</a>
+        <a class="btn btn-secondary" href="{homeHref(locale)}#contact">{m.nav.cta}</a>
       </div>
     {:else if order}
       <TrackingCard {m} number={order.number} status={order.status} {etaText} {fraction}>
@@ -157,6 +167,16 @@
           </button>
         {/if}
         {#if ios}<p class="tip">{m.guest.iphoneTip}</p>{/if}
+        {#if order.status === 'ready' && !showTakeover}
+          <p class="unlocked" role="status" data-testid="ack">✓ {m.guest.acknowledged}</p>
+          {#if order.reviewUrl}
+            <a class="btn btn-primary" href={order.reviewUrl} target="_blank" rel="noopener noreferrer" data-testid="review"
+              >{m.guest.review}</a
+            >
+          {:else}
+            <p class="tip" data-testid="review-demo">{m.guest.reviewDemo}</p>
+          {/if}
+        {/if}
       </TrackingCard>
     {/if}
     {#if conn === 'offline' && !notFound}
@@ -167,12 +187,12 @@
   <footer>{m.guest.with}</footer>
 </div>
 
-{#if order?.status === 'ready'}
+{#if order && showTakeover}
   <Takeover
     {m}
     number={order.number}
     pickupPoint={order.pickupPoint}
-    acknowledged={Boolean(order.acknowledgedAt)}
+    reviewUrl={order.reviewUrl}
     {ringing}
     onComing={coming}
     onMute={mute}

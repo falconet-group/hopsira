@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { REVIEW_URL } from '../../playwright.config';
 
 async function startDemo(page: Page) {
   await page.goto('/#demo');
@@ -7,7 +8,9 @@ async function startDemo(page: Page) {
   return (await page.getByTestId('open-guest').getAttribute('href'))!;
 }
 
-test('make your phone ring: unlock, Ready on the second screen, takeover, acknowledgement', async ({ page, context }) => {
+test('make your phone ring: unlock, Ready, takeover, Geliyorum opens the Google review page', async ({ page, context }) => {
+  // Answer the review link locally so the test never reaches Google.
+  await context.route('https://g.page/**', (r) => r.fulfill({ contentType: 'text/html', body: '<title>review</title>' }));
   const guestHref = await startDemo(page);
   const number = await page.getByTestId('staff-number').innerText();
   await expect(page.getByTestId('guest-presence')).toContainText('kapalı');
@@ -33,12 +36,28 @@ test('make your phone ring: unlock, Ready on the second screen, takeover, acknow
   await expect(takeover).toBeFocused();
   await expect(guest).toHaveTitle(`${number} HAZIR · Hopsira`);
 
-  await takeover.getByRole('button', { name: 'Geliyorum' }).click();
-  await expect(takeover).toContainText('Personel geldiğini gördü.');
+  await expect(takeover).toContainText('Google yorum sayfası açılır');
+
+  // Geliyorum: the card closes, the staff screen sees it, the review page opens in a new tab.
+  const [review] = await Promise.all([
+    context.waitForEvent('page'),
+    takeover.getByRole('link', { name: 'Geliyorum' }).click(),
+  ]);
+  await review.waitForLoadState();
+  expect(review.url()).toBe(REVIEW_URL);
+  await expect(takeover).toBeHidden();
+  await expect(guest.getByTestId('ack')).toContainText('Personel geldiğini gördü.');
+  await expect(guest.getByTestId('review')).toHaveAttribute('href', REVIEW_URL);
   await expect(page.getByTestId('ack-state')).toHaveAttribute('data-ack', 'true');
+
+  // Reloading does not bring the card back once the guest said Geliyorum.
+  await guest.reload();
+  await expect(guest.getByTestId('ack')).toBeVisible();
+  await expect(guest.getByRole('alertdialog')).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Teslim edildi' }).click();
   await expect(guest.getByTestId('thanks')).toBeVisible();
+  await expect(guest.getByTestId('thanks').getByTestId('review')).toHaveText('Google’da değerlendir');
 });
 
 test('a guest who opens the page after Ready sees the takeover at once', async ({ page, context }) => {

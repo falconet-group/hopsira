@@ -1,4 +1,5 @@
 import { existsSync } from 'node:fs';
+import { isGoogleReviewUrl } from '@hopsira/contracts';
 import { networkInterfaces } from 'node:os';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,6 +26,8 @@ export interface Config {
   leadLimitPerHour: number;
   demoTtlMinutes: number;
   demoPublicOrigin: string | null;
+  /** Google review link the demo opens after "Geliyorum"; null if unset or not a Google review link. */
+  demoReviewUrl: string | null;
   lanHint: boolean;
   webPort: number;
   logLevel: string;
@@ -41,6 +44,7 @@ export function readConfig(env = process.env): Config {
     leadLimitPerHour: int(env.LEAD_LIMIT_PER_HOUR, 5),
     demoTtlMinutes: int(env.DEMO_TTL_MINUTES, 30),
     demoPublicOrigin: env.DEMO_PUBLIC_ORIGIN?.replace(/\/$/, '') || null,
+    demoReviewUrl: env.DEMO_GOOGLE_REVIEW_URL && isGoogleReviewUrl(env.DEMO_GOOGLE_REVIEW_URL) ? env.DEMO_GOOGLE_REVIEW_URL : null,
     lanHint: env.NODE_ENV !== 'production' && env.DEMO_LAN_HINT !== '0',
     webPort: int(env.WEB_PORT, 3000),
     logLevel: env.LOG_LEVEL || 'info',

@@ -4,6 +4,8 @@ import { defineConfig, devices } from '@playwright/test';
 // Uses the Chrome already installed on this PC (no browser download to C:).
 const WEB = 3100;
 const API = 3101;
+/** Never fetched: the demo test answers it locally (tests/e2e/demo.spec.ts). */
+export const REVIEW_URL = 'https://g.page/r/hopsira-e2e/review';
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -32,6 +34,7 @@ export default defineConfig({
         DEMO_ORDER_LIMIT_PER_HOUR: '100',
         LEAD_LIMIT_PER_HOUR: '100',
         DEMO_LAN_HINT: '0',
+        DEMO_GOOGLE_REVIEW_URL: REVIEW_URL,
         LOG_LEVEL: 'warn',
       },
     },

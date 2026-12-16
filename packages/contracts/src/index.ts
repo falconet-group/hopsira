@@ -39,6 +39,8 @@ export const DemoOrderState = z.object({
   acknowledgedAt: z.string().nullable(),
   expiresAt: z.string(),
   pickupPoint: z.string(),
+  /** The venue's Google review page; null when none is set (the demo by default). */
+  reviewUrl: z.string().nullable(),
   /** Staff view only: number of open guest pages for this order. */
   guestsOnline: z.number().int().optional(),
 });
@@ -106,3 +108,16 @@ export const ApiError = z.object({
   fields: z.array(z.string()).optional(),
 });
 export type ApiError = z.infer<typeof ApiError>;
+
+/** Hosts a review link may point to (spec 05, branch.google_review_url). */
+export const GOOGLE_REVIEW_HOSTS = ['g.page', 'search.google.com', 'maps.app.goo.gl'] as const;
+
+/** True for an https link on one of Google's review hosts; anything else is refused. */
+export function isGoogleReviewUrl(value: string): boolean {
+  try {
+    const u = new URL(value);
+    return u.protocol === 'https:' && (GOOGLE_REVIEW_HOSTS as readonly string[]).includes(u.hostname);
+  } catch {
+    return false;
+  }
+}

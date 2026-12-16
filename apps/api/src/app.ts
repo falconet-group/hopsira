@@ -38,7 +38,7 @@ export async function buildApp({ db, config, bus = memoryBus(), logger = true }:
       : false,
   });
   const limiter = new RateLimiter();
-  const demo = new DemoService(db, bus, config.demoTtlMinutes);
+  const demo = new DemoService(db, bus, config.demoTtlMinutes, config.demoReviewUrl);
 
   app.setErrorHandler((err: FastifyError | Error, req, reply) => {
     if (err instanceof ZodError) {
