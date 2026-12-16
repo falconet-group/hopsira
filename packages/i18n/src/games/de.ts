@@ -98,4 +98,13 @@ export const de: GameMessages = {
     cell: 'Zeile {r}, Spalte {c}: {v}',
     empty: 'leer',
   },
+  dab: {
+    board: 'Käsekästchen-Feld',
+    hLine: 'Waagerechte Linie, Zeile {r}, Spalte {c}: {v}',
+    vLine: 'Senkrechte Linie, Zeile {r}, Spalte {c}: {v}',
+    free: 'frei',
+    yours: 'deine',
+    theirs: 'vom Gegner',
+    again: 'Dein Kästchen, noch einmal!',
+  },
 };

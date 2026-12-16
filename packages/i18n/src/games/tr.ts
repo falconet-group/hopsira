@@ -97,6 +97,15 @@ export const tr = {
     cell: 'Satır {r}, sütun {c}: {v}',
     empty: 'boş',
   },
+  dab: {
+    board: 'Kutu Kapmaca tahtası',
+    hLine: 'Yatay çizgi, satır {r}, sütun {c}: {v}',
+    vLine: 'Dikey çizgi, satır {r}, sütun {c}: {v}',
+    free: 'boş',
+    yours: 'senin',
+    theirs: 'rakibin',
+    again: 'Kutu senin, bir daha!',
+  },
 };
 
 export type GameMessages = typeof tr;

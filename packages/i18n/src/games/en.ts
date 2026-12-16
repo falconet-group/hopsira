@@ -97,4 +97,13 @@ export const en: GameMessages = {
     cell: 'Row {r}, column {c}: {v}',
     empty: 'empty',
   },
+  dab: {
+    board: 'Dots and Boxes board',
+    hLine: 'Horizontal line, row {r}, column {c}: {v}',
+    vLine: 'Vertical line, row {r}, column {c}: {v}',
+    free: 'empty',
+    yours: 'yours',
+    theirs: 'opponent’s',
+    again: 'Your box, go again!',
+  },
 };

@@ -8,6 +8,7 @@ type Loader<P extends Record<string, unknown>> = () => Promise<{ default: Compon
 
 export const VERSUS_LOADERS: Partial<Record<GameKey, Loader<VersusGameProps>>> = {
   'tic-tac-toe': () => import('./tic-tac-toe/TicTacToe.svelte'),
+  'dots-and-boxes': () => import('./dots-and-boxes/DotsAndBoxes.svelte'),
 };
 
 export const SOLO_LOADERS: Partial<Record<GameKey, Loader<Record<string, unknown>>>> = {};
@@ -28,5 +29,9 @@ export const SEAT_MARKS: Partial<Record<GameKey, [SeatMark, SeatMark]>> = {
   'tic-tac-toe': [
     { label: 'X', color: 'var(--orange)' },
     { label: 'O', color: 'var(--ink)' },
+  ],
+  'dots-and-boxes': [
+    { label: '●', color: 'var(--orange)' },
+    { label: '■', color: 'var(--ink)' },
   ],
 };
