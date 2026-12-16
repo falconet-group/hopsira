@@ -31,7 +31,7 @@ test('the form works in English too', async ({ page }) => {
   await page.goto('/en#contact');
   await page.getByLabel('Your name').fill('Test Person');
   await page.getByLabel('Venue name').fill('Test Cafe');
-  await page.getByLabel(/Phone/).fill('+90 555 000 00 00');
+  await page.getByRole('textbox', { name: /Phone/ }).fill('+90 555 000 00 00');
   await page.getByLabel('City').fill('Antalya');
   await page.getByLabel(/explicit consent/).check();
   await page.getByRole('button', { name: 'Send' }).click();

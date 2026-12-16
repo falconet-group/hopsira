@@ -20,7 +20,7 @@
     </nav>
     <div class="end">
       <LangSwitcher {locale} label={m.langLabel} hrefFor={(l) => `${prefix(l)}${path}` || '/'} />
-      <a class="btn btn-primary cta" href="{home}#contact">{m.nav.cta}</a>
+      <a class="btn btn-secondary cta" href="{home}#contact">{m.nav.cta}</a>
     </div>
   </div>
 </header>
@@ -43,9 +43,8 @@
     position: sticky;
     top: 0;
     z-index: 10;
-    background: rgb(247 246 242 / 0.94);
+    background: rgb(245 245 249 / 0.9);
     backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--stone);
   }
   .bar {
     display: flex;
@@ -59,17 +58,25 @@
   }
   nav {
     display: flex;
-    gap: var(--s5);
-    margin-inline-start: auto;
+    gap: var(--s2);
+    margin-inline: auto;
   }
   nav a {
+    padding: 8px 16px;
+    border-radius: var(--r-pill);
+    background: var(--white);
+    box-shadow: 0 0 0 1px var(--line);
     color: var(--ink);
     text-decoration: none;
     font-weight: var(--w-label);
-    font-size: 15px;
+    font-size: 14px;
+    transition:
+      background 0.2s,
+      color 0.2s;
   }
   nav a:hover {
-    text-decoration: underline;
+    background: var(--ink);
+    color: var(--white);
   }
   .end {
     display: flex;

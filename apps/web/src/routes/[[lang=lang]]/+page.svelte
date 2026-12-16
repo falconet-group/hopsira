@@ -5,8 +5,11 @@
   import Pricing from '$lib/components/Pricing.svelte';
   import SiteFooter from '$lib/components/SiteFooter.svelte';
   import SiteHeader from '$lib/components/SiteHeader.svelte';
-  import TrackingCard from '$lib/components/TrackingCard.svelte';
-  import { fmt } from '@hopsira/i18n';
+  import Bento from '$lib/components/landing/Bento.svelte';
+  import Hero from '$lib/components/landing/Hero.svelte';
+  import PillWord from '$lib/components/landing/PillWord.svelte';
+  import Story from '$lib/components/landing/Story.svelte';
+  import { reveal } from '$lib/motion';
   import { homeHref } from '$lib/i18n';
 
   let { data } = $props();
@@ -36,31 +39,16 @@
 <SiteHeader {m} {locale} />
 
 <main id="main">
-  <section class="hero wrap">
-    <div class="copy">
-      <p class="label eyebrow">{m.hero.eyebrow}</p>
-      <h1>{m.hero.title}</h1>
-      <p class="sub">{m.hero.sub}</p>
-      <div class="ctas">
-        <a class="btn btn-primary" href="#demo">{m.hero.ctaDemo}</a>
-        <a class="btn btn-secondary" href="#contact">{m.hero.ctaRequest}</a>
-      </div>
-      <p class="proof">{m.hero.proof}</p>
-      <p class="status">{m.hero.status}</p>
-    </div>
-    <div class="phone" aria-hidden="true">
-      <div class="screen">
-        <TrackingCard {m} number={57} status="preparing" fraction={0.62} etaText={fmt(m.guest.eta, { time: '09:41' })} />
-        <p class="with">{m.guest.with}</p>
-      </div>
-    </div>
-  </section>
+  <Hero {m} {locale} />
 
-  <section id="how" class="wrap section">
-    <h2>{m.how.title}</h2>
+  <section id="how" class="how card wrap" use:reveal>
+    <h2>
+      <span class="draw">{m.how.titleLead}</span>
+      <PillWord text={m.how.titlePill} />
+    </h2>
     <ol class="steps">
       {#each m.how.steps as s, i (s.title)}
-        <li>
+        <li use:reveal={{ delay: i * 90 }}>
           <span class="step-no" aria-hidden="true">{i + 1}</span>
           <h3>{s.title}</h3>
           <p>{s.text}</p>
@@ -69,14 +57,18 @@
     </ol>
   </section>
 
-  <section id="demo" class="wrap section demo">
-    <h2>{m.demo.title}</h2>
+  <Bento {m} {locale} />
+
+  <Story {m} {locale} />
+
+  <section id="demo" class="card wrap section demo" use:reveal>
+    <h2 class="draw">{m.demo.title}</h2>
     <p class="lead">{m.demo.lead}</p>
     <DemoLauncher {m} {locale} />
     <p class="honest">{m.demo.honest}</p>
   </section>
 
-  <section class="wrap section">
+  <section class="wrap section plain" use:reveal>
     <h2>{m.why.title}</h2>
     <div class="compare">
       <div class="col pager">
@@ -90,7 +82,7 @@
     </div>
   </section>
 
-  <section class="wrap section">
+  <section class="wrap section plain" use:reveal>
     <h2>{m.soon.title}</h2>
     <p class="lead">{m.soon.lead}</p>
     <div class="soon">
@@ -104,13 +96,13 @@
     </div>
   </section>
 
-  <section id="pricing" class="wrap section">
-    <h2>{m.pricing.title}</h2>
+  <section id="pricing" class="card wrap section" use:reveal>
+    <h2 class="draw">{m.pricing.title}</h2>
     <p class="lead">{m.pricing.lead}</p>
     <Pricing {m} {locale} />
   </section>
 
-  <section id="faq" class="wrap section">
+  <section id="faq" class="wrap section plain" use:reveal>
     <h2>{m.faq.title}</h2>
     <div class="faq">
       {#each m.faq.items as f (f.q)}
@@ -122,9 +114,9 @@
     </div>
   </section>
 
-  <section id="contact" class="wrap section contact">
+  <section id="contact" class="card wrap section contact" use:reveal>
     <div>
-      <h2>{m.form.title}</h2>
+      <h2 class="draw">{m.form.title}</h2>
       <p class="lead">{m.form.lead}</p>
       {#if waHref}
         <a class="btn btn-secondary wa" href={waHref} rel="noopener" target="_blank">{m.whatsapp.cta}</a>
@@ -139,79 +131,46 @@
 <SiteFooter {m} {locale} />
 
 <style>
-  .hero {
+  main {
     display: grid;
-    gap: var(--s7);
-    grid-template-columns: 1.2fr 1fr;
-    align-items: center;
-    padding-block: var(--s7) var(--s6);
-  }
-  .copy {
-    display: grid;
-    gap: var(--s4);
-    justify-items: start;
-  }
-  .eyebrow {
-    color: var(--orange-dark);
-  }
-  h1 {
-    font-size: clamp(38px, 6vw, 64px);
-    font-weight: var(--w-display);
-    letter-spacing: var(--track-display);
-    line-height: 1.05;
-  }
-  .sub {
-    font-size: 19px;
-    max-width: 56ch;
-  }
-  .ctas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s3);
-  }
-  .ctas .btn {
-    min-height: 56px;
-    font-size: 17px;
-  }
-  .proof {
-    font-weight: var(--w-headline);
-  }
-  .status {
-    font-size: 14px;
-    color: var(--grey);
-  }
-  .phone {
-    justify-self: center;
-    width: min(340px, 100%);
-    padding: 14px;
-    border-radius: 44px;
-    background: var(--ink);
-  }
-  .screen {
-    border-radius: 32px;
-    background: var(--paper);
-    padding: var(--s5) var(--s3) var(--s4);
-    display: grid;
-    gap: var(--s3);
-  }
-  .with {
-    text-align: center;
-    font-size: 13px;
-    color: var(--grey);
+    gap: var(--s5);
   }
   .section {
-    padding-block: var(--s7);
     display: grid;
     gap: var(--s4);
+    padding: var(--s7) var(--s6);
+  }
+  .plain {
+    padding-inline: 0;
   }
   h2 {
-    font-size: clamp(28px, 4vw, 40px);
-    font-weight: var(--w-display);
-    letter-spacing: var(--track-display);
+    font-size: clamp(30px, 4.4vw, 52px);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    justify-self: start;
+  }
+  h3 {
+    font-size: 20px;
   }
   .lead {
     font-size: 18px;
     max-width: 62ch;
+    color: var(--grey);
+  }
+  .how {
+    padding: var(--s8) var(--s6) var(--s6);
+    display: grid;
+    gap: var(--s8);
+  }
+  .how h2 {
+    justify-self: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.28em;
+    font-size: clamp(44px, 8vw, 112px);
+    letter-spacing: -0.045em;
   }
   .steps {
     list-style: none;
@@ -224,9 +183,14 @@
   .steps li {
     display: grid;
     gap: var(--s2);
-    background: var(--white);
-    border-radius: var(--r-tile);
+    align-content: start;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 24px;
     padding: var(--s5);
+  }
+  .steps p {
+    color: var(--grey);
   }
   .step-no {
     width: 40px;
@@ -237,18 +201,9 @@
     background: var(--orange);
     font-weight: var(--w-display);
   }
-  h3 {
-    font-size: 20px;
-  }
-  .demo {
-    background: var(--stone);
-    border-radius: 28px;
-    padding: var(--s6) var(--s5);
-    margin-block: var(--s5);
-  }
   .honest {
     font-size: 14px;
-    color: #4f4f4b;
+    color: var(--grey);
     max-width: 70ch;
   }
   .compare {
@@ -257,14 +212,15 @@
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   }
   .col {
-    border-radius: var(--r-tile);
-    padding: var(--s5);
+    border-radius: var(--r-card);
+    padding: var(--s6);
     display: grid;
     gap: var(--s3);
     align-content: start;
   }
   .pager {
     background: var(--white);
+    box-shadow: var(--shadow-card);
   }
   .hop {
     background: var(--ink);
@@ -287,8 +243,12 @@
     align-content: start;
     justify-items: start;
     background: var(--white);
-    border-radius: var(--r-tile);
+    border-radius: 24px;
+    box-shadow: var(--shadow-card);
     padding: var(--s5);
+  }
+  .soon article p {
+    color: var(--grey);
   }
   .soon-badge {
     background: var(--orange-tint);
@@ -301,7 +261,8 @@
   }
   details {
     background: var(--white);
-    border-radius: 16px;
+    border-radius: 18px;
+    box-shadow: var(--shadow-card);
     padding: 0 var(--s5);
   }
   summary {
@@ -313,6 +274,7 @@
   }
   details p {
     padding-bottom: var(--s4);
+    color: var(--grey);
   }
   .contact {
     grid-template-columns: 1fr 1.6fr;
@@ -324,13 +286,19 @@
     gap: var(--s4);
     justify-items: start;
   }
-  @media (max-width: 860px) {
-    .hero,
+  @media (max-width: 900px) {
+    .section,
+    .how {
+      padding: var(--s6) var(--s4);
+    }
+    .plain {
+      padding-inline: 0;
+    }
+    .how {
+      gap: var(--s6);
+    }
     .contact {
       grid-template-columns: 1fr;
-    }
-    .hero {
-      padding-top: var(--s6);
     }
   }
 </style>
