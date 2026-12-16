@@ -137,3 +137,15 @@ test('snake and ladders shots', async ({ context, request }) => {
   await p.waitForTimeout(2500);
   await p.screenshot({ path: `${dir}/17-snake-and-ladders.png`, fullPage: true });
 });
+test('2048 shot', async ({ page, request }) => {
+  const a = await order(request);
+  await page.goto(`/demo/o/${a.guestToken}/games/2048`);
+  await expect(page.getByTestId('g2048')).toHaveAttribute('data-state', 'playing');
+  // A real game: sixty moves round the corner, the way people often play it.
+  for (let i = 0; i < 60 && (await page.getByTestId('g2048').getAttribute('data-state')) === 'playing'; i++) {
+    await page.keyboard.press(['ArrowLeft', 'ArrowDown', 'ArrowLeft', 'ArrowDown', 'ArrowRight'][i % 5]!);
+    await page.waitForTimeout(40);
+  }
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: `${dir}/18-2048.png`, fullPage: true });
+});

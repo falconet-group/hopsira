@@ -33,6 +33,7 @@ Status of each game: `game-development-status.md`. Live play between two phones:
 | `src/rules/four-in-a-row.ts` | Four in a Row rules: 7 × 6, discs fall, four in any line wins. |
 | `src/rules/snake-and-ladders.ts` | Snake and Ladders rules: the board (ladders, snakes, zig-zag numbering) and a roll. The die is rolled inside `apply` with the server's random source, so a phone only says "roll". |
 | `src/rules/snake.ts` | Snake rules: step, turn, eat, crash, speed for a score, board size for a screen width. Pure functions; the phone runs them, the server never sees a Snake game. |
+| `src/rules/game-2048.ts` | 2048 rules: slide, merge (each tile once a move, the pair nearest the wall first), score, the new 2 or 4, no moves left, reaching 2048, and reading a saved game back safely. Every tile keeps an id while it slides, and a move reports which tiles merged, which slid into a merge and which was added, so the screen can animate it. |
 | `src/ai/four-in-a-row-ai.ts` | The computer opponent: minimax with alpha-beta pruning; Kolay, Orta, Zor look 2, 4, 6 moves ahead, Kolay also plays a random column 30 % of the time. Pure, so it is unit-tested. |
 | `src/rules/dots-and-boxes.ts` | Dots and Boxes rules: 4 × 4 boxes; the player who closes a box moves again (the engine just asks the rules whose turn it is). |
 | `src/rules/index.ts` | `rulesFor(game)`: which rules belong to which key. |
@@ -95,6 +96,7 @@ Both are kept 30 days. They are enough for a "today in this venue" leaderboard l
 | `four-in-a-row/FourInARow.svelte` | The board for Four in a Row: navy frame, falling discs, ghost disc where yours will land, winning four hop. |
 | `components/SoloHost.svelte` | Hosts any one-player game: loads it, tells it to stop while the Ready alert shows or the page is hidden, and passes the phone's storage for bests. |
 | `snake-and-ladders/SnakeAndLadders.svelte` | The board for Snake and Ladders: squares, ladders and snakes drawn in SVG, the die, and the piece hopping square by square before it climbs or slides. |
+| `2048/Game2048.svelte` | 2048: swipe, arrow keys or WASD; tiles slide with a CSS transform (110 ms), merged tiles pop in where the pair met, a new tile grows in. The game in progress is kept on the phone (`hopsira.games.2048.game`), so leaving for the order screen loses nothing. "New game" asks once more when points would be lost. Starts the sound system on the first touch so the first merge sound does not hold up the move. |
 | `snake/Snake.svelte` | Snake: times the steps with `requestAnimationFrame`, draws on one canvas every frame so the snake glides between squares (also through the walls with wrap on), swipe, keys and the optional arrow pad. The checkerboard is drawn once and copied. |
 | `four-in-a-row/computer.ts`, `ai.worker.ts` | Runs the computer's search in a Web Worker; falls back to the main thread if the phone cannot start one. |
 | `dots-and-boxes/DotsAndBoxes.svelte` | The board for Dots and Boxes, with the box score and the "go again" note. |
