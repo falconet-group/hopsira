@@ -1,7 +1,8 @@
 <script lang="ts">
   // Moving pictures for the loyalty, rewards, reports and games cards (see FeatureArt.svelte).
   let { kind }: { kind: 'loyalty' | 'rewards' | 'reports' | 'games' } = $props();
-  const board = [0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 2, 0, 1, 2, 1, 2];
+  // Real screenshots of the five games built for the guest page (static/img/games/README.md).
+  const games = ['four', 'ladders', 'dots', 'snake', 'xox'];
 </script>
 
 <div class="art {kind}" aria-hidden="true">
@@ -27,9 +28,10 @@
       {#each [38, 56, 44, 78, 62, 96] as h, i (i)}<i style:--h="{h}%" style:--i={i} class:top={i === 5}></i>{/each}
     </div>
   {:else}
-    <div class="grid4">
-      {#each board as c, i (i)}<i class:a={c === 1} class:b={c === 2}></i>{/each}
-      <span class="drop"></span>
+    <div class="shots">
+      {#each games as g, i (g)}
+        <img src="/img/games/{g}.webp" alt="" width="420" height="420" loading="lazy" decoding="async" style:--i={i} />
+      {/each}
     </div>
   {/if}
 </div>
@@ -189,54 +191,40 @@
   }
 
   /* Game board: one disc drops into place. */
-  .grid4 {
+  /* The five boards take turns: each is on top for two seconds of a ten second loop. */
+  .shots {
     position: relative;
-    display: grid;
-    grid-template-columns: repeat(4, 20px);
-    gap: 6px;
-    padding: 10px;
-    border-radius: 14px;
-    background: var(--ink);
-  }
-  .grid4 i {
+    width: 112px;
     aspect-ratio: 1;
-    border-radius: 50%;
-    background: rgb(255 255 255 / 0.14);
+    border-radius: 16%;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgb(20 20 60 / 0.16);
+    rotate: -4deg;
   }
-  .grid4 .a {
-    background: var(--orange);
-  }
-  .grid4 .b {
-    background: var(--white);
-  }
-  .drop {
+  .shots img {
     position: absolute;
-    left: 36px;
-    top: 36px;
-    width: 20px;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--orange);
-    animation: drop var(--t) infinite cubic-bezier(0.5, 0, 0.9, 0.6);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation: shot 10s infinite;
+    animation-delay: calc(var(--i) * 2s);
   }
-  @keyframes drop {
-    0%,
-    18% {
-      translate: 0 -70px;
+  @keyframes shot {
+    0% {
       opacity: 0;
+      scale: 1.08;
     }
-    22% {
-      translate: 0 -60px;
+    4%,
+    20% {
       opacity: 1;
+      scale: 1;
     }
-    38%,
-    92% {
-      translate: 0 0;
-      opacity: 1;
-    }
+    26%,
     100% {
-      translate: 0 0;
       opacity: 0;
+      scale: 1;
     }
   }
 

@@ -13,7 +13,7 @@
 </script>
 
 <footer>
-  <div class="wrap big" use:reveal><div class="draw"><Logo fluid /></div></div>
+  <div class="wrap big" use:reveal><div class="rise-in"><Logo fluid /></div></div>
   <div class="wrap grid">
     <div>
       <Logo height={24} />
@@ -60,14 +60,6 @@
     max-width: 780px;
     margin-inline: auto;
     padding-inline: var(--s4);
-  }
-  .big .draw {
-    display: block;
-    animation-duration: 1.3s;
-  }
-  .big .draw::after {
-    animation-duration: 1.3s;
-    height: 4px;
   }
   .grid {
     display: grid;

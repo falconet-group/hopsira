@@ -1,14 +1,15 @@
 /* Motion shared by the landing page. Everything is visible without JavaScript;
    `use:reveal` (lib/motion.ts) only holds an element back until it scrolls into view. */
 
-/* Text that draws itself in behind a thin orange line (right to left in RTL). */
+/* Text that wipes itself in (right to left in RTL). Add `line` for the thin orange line that
+   leads the wipe; only the hero headline uses it. */
 .draw {
   position: relative;
   display: inline-block;
   animation: draw-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   animation-delay: var(--d, 0s);
 }
-.draw::after {
+.draw.line::after {
   content: '';
   position: absolute;
   inset-inline: 0;
@@ -23,7 +24,7 @@
 [dir='rtl'] .draw {
   animation-name: draw-in-rtl;
 }
-[dir='rtl'] .draw::after {
+[dir='rtl'] .draw.line::after {
   transform-origin: right;
 }
 @keyframes draw-in {

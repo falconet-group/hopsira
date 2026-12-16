@@ -300,6 +300,34 @@
     background: var(--orange);
     font-weight: var(--w-display);
   }
+  /* Text-led sections sit in the middle of the wide page instead of hugging the left edge. */
+  .demo,
+  #faq {
+    justify-items: center;
+    text-align: center;
+  }
+  .demo > :global(*),
+  #faq > :global(*) {
+    width: min(100%, 980px);
+  }
+  .demo h2,
+  #faq h2 {
+    justify-self: center;
+    width: auto;
+  }
+  .demo .lead {
+    width: auto;
+  }
+  #faq .faq {
+    text-align: start;
+  }
+  .demo :global(.launcher) {
+    justify-items: center;
+  }
+  .demo :global(.launcher > .grid) {
+    width: 100%;
+    text-align: start;
+  }
   .honest {
     font-size: 14px;
     color: var(--grey);
