@@ -1,0 +1,127 @@
+<script lang="ts">
+  // Full-screen Ready card (spec 08 §1.4). Covers everything, takes focus, is announced.
+  import { fmt, type Messages } from '@hopsira/i18n';
+  import { onMount } from 'svelte';
+
+  let {
+    m,
+    number,
+    pickupPoint,
+    acknowledged,
+    ringing,
+    onComing,
+    onMute,
+  }: {
+    m: Messages;
+    number: number;
+    pickupPoint: string;
+    acknowledged: boolean;
+    ringing: boolean;
+    onComing: () => void;
+    onMute: () => void;
+  } = $props();
+
+  let dialog: HTMLDivElement;
+  onMount(() => dialog.focus());
+</script>
+
+<div
+  class="takeover"
+  role="alertdialog"
+  aria-modal="true"
+  aria-labelledby="ready-title"
+  aria-describedby="ready-number ready-pickup"
+  tabindex="-1"
+  bind:this={dialog}
+  data-testid="ready-takeover"
+  data-ringing={ringing}
+>
+  <div class="content">
+    <h1 id="ready-title">{m.guest.readyTitle}</h1>
+    <p id="ready-number" class="number"><bdi class="num">{number}</bdi></p>
+    <p id="ready-pickup" class="pickup">{fmt(m.guest.pickup, { point: pickupPoint })}</p>
+  </div>
+  <div class="actions">
+    {#if acknowledged}
+      <p class="ack" role="status">✓ {m.guest.acknowledged}</p>
+    {:else}
+      <button class="btn coming" onclick={onComing}>{m.guest.coming}</button>
+    {/if}
+    {#if ringing}
+      <button class="btn btn-quiet mute" onclick={onMute}>{m.guest.mute}</button>
+    {/if}
+  </div>
+</div>
+
+<style>
+  .takeover {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: max(var(--s6), env(safe-area-inset-top)) var(--s5) max(var(--s6), env(safe-area-inset-bottom));
+    background: var(--orange);
+    color: var(--ink);
+    text-align: center;
+    animation: flash 1.2s steps(1, end) 1;
+  }
+  .takeover:focus {
+    outline: none;
+  }
+  @keyframes flash {
+    0%,
+    50% {
+      background: var(--orange);
+    }
+    25%,
+    75% {
+      background: var(--white);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .takeover {
+      animation: none;
+    }
+  }
+  .content {
+    align-self: center;
+    display: grid;
+    gap: var(--s4);
+  }
+  h1 {
+    font-size: clamp(34px, 9vw, 48px);
+    font-weight: var(--w-display);
+    letter-spacing: var(--track-display);
+  }
+  .number {
+    font-size: clamp(96px, 34vw, 168px);
+    line-height: 1;
+    font-weight: var(--w-display);
+    letter-spacing: var(--track-display);
+  }
+  .pickup {
+    font-size: 22px;
+    font-weight: var(--w-headline);
+  }
+  .actions {
+    display: grid;
+    gap: var(--s3);
+    justify-items: center;
+  }
+  .coming {
+    width: min(100%, 360px);
+    min-height: 64px;
+    font-size: 22px;
+    background: var(--white);
+    color: var(--ink);
+  }
+  .mute {
+    min-height: 48px;
+    color: var(--ink);
+  }
+  .ack {
+    font-size: 20px;
+    font-weight: var(--w-headline);
+  }
+</style>
