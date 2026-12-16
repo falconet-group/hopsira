@@ -46,7 +46,7 @@ Last updated: 16 December 2026.
   - Eight platform cards with moving pictures. Order tracking and the Ready alert say "Bugün hazır"; till, kitchen display, loyalty card, rewards, reports and games say "Yakında". This replaces the old "Sırada ne var" list.
   - Closing statement "Restoranın. Tek akıllı sistem." with a call to action.
   - Testimonials section with three marked placeholders. There are no customers yet, so no reviews are shown.
-  - Hero: a photo of a hand holding a phone, with the live guest screen laid over the phone's display. The photo was generated with Higgsfield after the founders approved it (`apps/web/static/img/README.md`). It is cut out of its backdrop (`scripts/prep_hand_photo.py`) so it casts a real shadow, with a glass reflection and a light line on the metal edge drawn over it.
+  - Hero: a photo of a hand holding a phone, with the live guest screen laid over the phone's display. The photo was generated with Higgsfield after the founders approved it (`apps/web/static/img/README.md`). It is cut out of its backdrop (`scripts/prep_hand_photo.py`), with a glass reflection and a light line on the metal edge drawn over it. No shadow behind the hand (founders' request).
   - The hero phone shows Hopsira's own logo and colours (`HOPSIRA_BRAND` in `apps/web/src/lib/showcase.ts`). KFC stays as the example in the story section and the feature cards.
   - Example story: a generated, brand-free restaurant photo above the steps (`story-scene.webp`, Higgsfield, approved 16 December 2026).
   - Headline: the word Hopsira is the real logo file; the text stays for screen readers.
@@ -54,6 +54,7 @@ Last updated: 16 December 2026.
   - A soft round cursor replaces the arrow on mouse devices, as in the reference; it swells over links and buttons and steps aside in form fields. Touch screens are unchanged.
   - More motion: rings spreading from the hero phone, phone and tiles drifting with the pointer, a moving band of the three promises, feature cards leaning towards the pointer, a ring on button hover, a breathing ring on the phone badge.
   - Reduced motion: on 16 December 2026 the founders decided the site animates for everyone, so it no longer calms down when a device asks for reduced motion (Windows "Show animations" off, for example). The Ready takeover on the order page keeps its own calm version. To reverse it: `reduced()` in `apps/web/src/lib/motion.ts` and `scroll.ts`, and the `prefers-reduced-motion` blocks removed in that commit. This is an accessibility trade-off to review before launch.
+  - Speed with motion on for everyone (Lighthouse phone, 16 December 2026): landing pages 73 to 79, accessibility 100. The opening logo animation and the size of the first render cost the most. Lazy rendering of lower sections (`content-visibility`) raised it to 83 to 87 but broke clicks in the browser tests, so it was removed.
   - Footer: "Powered by TheFalconetGroup" and an Instagram icon. The icon links to https://www.instagram.com/hopsira.tr/ and opens in a new tab.
   - Hover feedback on buttons, cards and footer links. Footer has page navigation. No social icons: Hopsira has no social accounts to link to yet.
   - Lighthouse after this change: landing pages 92 to 94 performance, 100 accessibility.

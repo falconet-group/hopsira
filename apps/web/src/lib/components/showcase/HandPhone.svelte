@@ -31,8 +31,7 @@
     width: 179.23%;
     max-width: none;
     height: auto;
-    /* The photo is cut out, so it can cast a real shadow on whatever is behind it. */
-    filter: drop-shadow(0 26px 34px rgb(20 20 60 / 0.22)) drop-shadow(0 4px 8px rgb(20 20 60 / 0.14));
+    /* The photo is cut out and shown clean: no shadow or haze behind the hand. */
     /* A parent may fade the wrist out where the photo's lower edge would show. */
     mask-image: var(--hand-mask, none);
     pointer-events: none;

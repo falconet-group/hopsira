@@ -119,7 +119,6 @@
 .rise {
   translate: 0 calc((1 - var(--in, 1)) * 110px);
   scale: calc(0.9 + 0.1 * var(--in, 1));
-  opacity: calc(0.25 + 0.75 * var(--in, 1));
   transform-origin: 50% 0;
 }
 
