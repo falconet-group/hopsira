@@ -38,6 +38,14 @@ test('the order page opens a game library with all eight games and the order on 
   const o = await demoOrder(request);
   await page.goto(`/demo/o/${o.guestToken}`);
   await expect(page.getByTestId('order-number')).toHaveText(String(o.number));
+  // The ready games sit right on the order screen, one tap each; planned ones do not.
+  const quick = page.getByTestId('quick-game');
+  await expect(quick).toHaveCount(5);
+  await expect(page.locator('[data-testid="quick-game"][data-game="2048"]')).toHaveCount(0);
+  await page.locator('[data-testid="quick-game"][data-game="snake"]').click();
+  await expect(page.getByTestId('snake')).toBeVisible();
+  await expect(page.getByTestId('order-bar')).toContainText(String(o.number));
+  await page.goto(`/demo/o/${o.guestToken}`);
   await page.getByTestId('open-games').click();
   await expect(page.getByTestId('game-library')).toBeVisible();
   await expect(page.getByTestId('game-card')).toHaveCount(8);

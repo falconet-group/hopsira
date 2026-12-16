@@ -3,12 +3,16 @@
   import LangSwitcher from '$lib/components/LangSwitcher.svelte';
   import TrackingCard from '$lib/components/TrackingCard.svelte';
   import GameArt from '$lib/games/components/GameArt.svelte';
+  import { isPlayable } from '$lib/games/registry';
   import { getSession } from '$lib/games/session.svelte';
+  import { GAMES } from '@hopsira/games';
   import { homeHref } from '$lib/i18n';
 
   const s = getSession();
   const m = $derived(s.m);
   const showGames = $derived(s.order && s.order.status !== 'completed');
+  /** Games that can be played now, one tap from the order screen; the library lists all of them. */
+  const ready = GAMES.filter(isPlayable);
 </script>
 
 <div class="page">
@@ -63,9 +67,9 @@
     {#if showGames}
       <a class="games" href={s.href('/games')} data-testid="open-games">
         <span class="arts" aria-hidden="true">
-          <GameArt game="tic-tac-toe" sizes="40px" />
           <GameArt game="four-in-a-row" sizes="40px" />
-          <GameArt game="2048" sizes="40px" />
+          <GameArt game="snake" sizes="40px" />
+          <GameArt game="dots-and-boxes" sizes="40px" />
         </span>
         <span class="copy">
           <strong>{s.g.library.entryTitle}</strong>
@@ -73,6 +77,14 @@
         </span>
         <span class="go" aria-hidden="true">›</span>
       </a>
+      <nav class="quick" aria-label={s.g.library.entryTitle} data-testid="quick-games">
+        {#each ready as game (game.key)}
+          <a href={s.href(`/games/${game.key}`)} data-testid="quick-game" data-game={game.key}>
+            <GameArt game={game.key} sizes="64px" />
+            <span>{s.g.games[game.key].title}</span>
+          </a>
+        {/each}
+      </nav>
     {/if}
 
     {#if s.conn === 'offline' && !s.notFound}
@@ -161,6 +173,41 @@
   }
   .arts {
     display: flex;
+  }
+  /* One row of the ready games; it scrolls sideways when they do not fit. */
+  .quick {
+    display: flex;
+    gap: var(--s2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-top: calc(var(--s2) * -1);
+    padding: var(--s1) 2px var(--s2);
+  }
+  .quick a {
+    flex: 0 0 84px;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: var(--s1);
+    padding: var(--s2) var(--s1);
+    border-radius: var(--r-tile);
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: var(--w-label);
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    scroll-snap-align: start;
+  }
+  .quick a:active {
+    transform: scale(0.97);
+  }
+  .quick :global(.art) {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
   }
   .arts :global(.art) {
     width: 40px;
