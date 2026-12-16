@@ -9,6 +9,10 @@
   import VenueScreen from '../showcase/VenueScreen.svelte';
 
   let { m, locale }: { m: Messages; locale: Locale } = $props();
+  // Real screenshots of the games built for the guest page (static/img/games/README.md). The
+  // wording is the platform section's games card, so the two never disagree.
+  const games = ['four', 'ladders', 'dots', 'snake', 'xox'];
+  const gamesCopy = $derived(m.platform.items[7]);
 </script>
 
 <section class="bento card wrap rise" use:scrub>
@@ -63,6 +67,21 @@
       <h3>{m.bento.noAppTitle}</h3>
       <p>{m.bento.noAppText}</p>
     </article>
+
+    {#if gamesCopy}
+      <article class="lift tile play" use:reveal data-testid="bento-games">
+        <div class="txt">
+          <span class="pill soon">{m.soon.badge}</span>
+          <h3>{gamesCopy.title}</h3>
+          <p>{gamesCopy.text}</p>
+        </div>
+        <div class="shots" aria-hidden="true">
+          {#each games as g, i (g)}
+            <img src="/img/games/{g}.webp" alt="" width="420" height="420" loading="lazy" decoding="async" style:--i={i} />
+          {/each}
+        </div>
+      </article>
+    {/if}
   </div>
 </section>
 
@@ -237,6 +256,41 @@
     border: 5px solid var(--white);
     outline: 1px solid var(--line);
   }
+  /* The wide games tile: wording on one side, the five real boards in a row on the other. */
+  .play {
+    grid-column: span 6;
+    grid-template-columns: minmax(220px, 1fr) 2.4fr;
+    align-items: center;
+    gap: var(--s5);
+  }
+  .play h3 {
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .soon {
+    justify-self: start;
+    background: var(--orange-tint);
+    font-size: 12px;
+    padding: 3px 10px;
+  }
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--s3);
+  }
+  .shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 18%;
+    box-shadow: 0 8px 20px rgb(20 20 60 / 0.12);
+    rotate: calc((var(--i) - 2) * 1.5deg);
+    transition: transform 0.3s ease;
+  }
+  .shots img:hover {
+    transform: translateY(-6px) scale(1.04);
+  }
   @media (max-width: 900px) {
     .bento {
       padding: var(--s6) var(--s4) var(--s4);
@@ -245,8 +299,15 @@
       grid-template-columns: 1fr;
     }
     .tile,
-    .track {
+    .track,
+    .play {
       grid-column: auto;
+    }
+    .play {
+      grid-template-columns: 1fr;
+    }
+    .shots {
+      gap: var(--s2);
     }
     .zero {
       min-height: 0;
