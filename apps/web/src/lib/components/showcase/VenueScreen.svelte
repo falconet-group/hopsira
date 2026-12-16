@@ -278,12 +278,14 @@
     background: var(--disc);
     box-shadow: inset 0 -6cqw 0 rgb(0 0 0 / 0.12);
   }
+  /* The mark sits exactly in the middle of the badge, whatever the badge's size. */
   .disc img {
-    height: 46%;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: 50%;
     width: auto;
-    /* The mark's dot hangs low on the right, so it is lifted to look centred in the badge. */
-    margin-bottom: 14%;
-    margin-inline-start: 4%;
+    transform: translate(-50%, -50%);
   }
   /* A soft ring breathing out from the badge while the order is being prepared. */
   .plain .ring::after {
