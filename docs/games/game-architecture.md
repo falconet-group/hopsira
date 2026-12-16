@@ -81,7 +81,7 @@ Both are kept 30 days. They are enough for a "today in this venue" leaderboard l
 | `routes/demo/o/[token]/games/+page.svelte` | The library: 1v1 games, then solo games. Planned games are labelled "Yakında" and cannot be opened into a fake game. |
 | `routes/demo/o/[token]/games/[game=game]/+page.svelte` | Opens one game. Unknown keys are a 404 (`params/game.ts`). |
 | `session.svelte.ts` | `GuestSession`: order state, language, sound unlock, Ready ring, ETA. |
-| `sound.ts` | `SoundBus`: short game sounds made in the browser (no files yet), quiet by default, mute remembered, silent while the Ready card is up. |
+| `sound.ts` | `SoundBus`: short ElevenLabs sound files with a built-in tone as fallback, quiet by default, mute remembered, silent while the Ready card is up. |
 | `room.svelte.ts` | `RoomClient`: one live room on the phone (fetch, follow the room SSE, send moves). |
 | `registry.ts` | Which game component to lazy-load for which key, and each seat's mark and colour. |
 | `components/` | Shared pieces: `OrderBar`, `GameCard`, `GameArt`, `Lobby`, `VersusBar`, `ResultPanel`, `VersusHost`. |

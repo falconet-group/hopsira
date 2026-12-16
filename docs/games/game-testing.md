@@ -54,7 +54,7 @@ Needs two phones: an iPhone with Safari and an Android phone with Chrome. Use th
 | 6 | In the middle of a round, mark one order Ready on the staff screen. | That phone rings and shows "YOUR ORDER IS READY" over the game; the other phone says the opponent's order is ready. |
 | 7 | Tap "Back to order" on the ringing phone. | The order screen with the Ready card; the ring continues until "Geliyorum". |
 | 8 | Create a code on one phone, type it on the other. | They join. A wrong code says it was not found. |
-| 9 | Turn on sound, then mute it with the speaker button. | Game sounds stop; the Ready ring still rings. |
+| 9 | Turn on sound, play a round and listen: tap, your move, opponent move, match found, win/lose/draw, the last-seconds tick. Then mute with the speaker button. | Every sound is soft and fits; none is harsher or louder than the Ready ring. After muting, game sounds stop; the Ready ring still rings. |
 | 10 | Switch the page to Arabic. | Layout mirrors; text fits; no cut-off buttons. |
 | 11 | Turn on "Reduce motion" (iPhone: Accessibility → Motion). | Marks appear without animation, no confetti. |
 | 12 | Play on mobile data instead of Wi-Fi. | Same as 2. |

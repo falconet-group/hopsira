@@ -10,7 +10,7 @@ Last updated: 16 December 2026. Branch `claude/games-platform-cb1ae2`, not pushe
 | 2 | Shared game platform: library, launcher, shell, registry, multiplayer engine | Done, tested. Tic-Tac-Toe built early as the reference game that proves the platform end to end |
 | 3 | Snake and Ladders, Four in a Row, Snake | Not started. None of the three existed (see §1.2): they are new builds |
 | 4 | 2048, Memory Match, Minesweeper | Not started |
-| 5 | Tic-Tac-Toe polish, Dots and Boxes | Tic-Tac-Toe playable; sound files and artwork waiting on approval. Dots and Boxes not started |
+| 5 | Tic-Tac-Toe polish, Dots and Boxes | Tic-Tac-Toe playable with ElevenLabs sounds and Higgsfield card art. Dots and Boxes not started |
 | 6 | Integration with order tracking | Core done in phase 2 (order bar, Ready takeover over games, back to order). Real-venue sessions wait for phase 1 of the main roadmap |
 | 7 | QA on real phones | Not started |
 
@@ -18,7 +18,7 @@ Last updated: 16 December 2026. Branch `claude/games-platform-cb1ae2`, not pushe
 
 | Game | Mode | State |
 |---|---|---|
-| Tic-Tac-Toe | 1v1 | **Playable.** Matchmaking, private code, turn timer, rematch, disconnect handling, Ready mid-game. Synthesised sounds stand in for ElevenLabs files |
+| Tic-Tac-Toe | 1v1 | **Playable.** Matchmaking, private code, turn timer, rematch, disconnect handling, Ready mid-game, ElevenLabs sounds |
 | Four in a Row | 1v1 | Planned, phase 3. Shown as "Yakında" |
 | Snake and Ladders | 1v1 | Planned, phase 3 |
 | Snake | Solo | Planned, phase 3 |
@@ -39,11 +39,10 @@ None open. Not yet tested on real phones.
 
 - Real venues, branches and order tokens (main roadmap phase 1). Until then every guest belongs to the demo venue, so matchmaking pairs any two demo guests. Branch isolation is enforced and tested at the server with two test branches.
 - Redis for rooms and the event bus (main roadmap phase 1). Rooms live in the API process's memory: one API process only, and a restart ends running games.
-- ElevenLabs game sounds and Higgsfield artwork: waiting on founder approval (`game-design-system.md` §6).
 
 ## Required manual actions (founder)
 
-1. Look at the game sound list (23 short sounds) and the optional artwork list (8 card pictures) in `game-design-system.md` §6 and say which you want. I then get the exact credit price from each service and show it before generating anything. Nothing has been generated or sent.
+1. Listen to the game sounds once on a phone and say which, if any, to redo. They were generated and picked by measurement, not by ear (`game-design-system.md` §6, files listed in `apps/web/static/assets/games/ASSETS.md`).
 2. Real-phone test of Tic-Tac-Toe on two phones (iPhone Safari, Android Chrome) using `game-testing.md` §4.
 3. Decide whether a guest whose order is Ready may keep playing (current rule: the game pauses, the takeover covers it, the opponent gets 60 seconds, then the match ends with no winner).
 
@@ -57,7 +56,7 @@ None open. Not yet tested on real phones.
 
 1. Phase 3: Four in a Row (computer opponent in a Web Worker, plus 1v1 on the shared engine), Snake, Snake and Ladders.
 2. Phase 4: 2048, Memory Match, Minesweeper.
-3. Phase 5: Dots and Boxes; Tic-Tac-Toe sounds and art once approved.
+3. Phase 5: Dots and Boxes. Sounds and card art for every game already exist.
 
 ---
 
@@ -120,7 +119,7 @@ As in the brief, with one change: Tic-Tac-Toe (brief phase 5) was built inside p
 
 ### 1.9 External services and manual actions
 
-- **ElevenLabs** (game sounds) and **Higgsfield** (card artwork): both cost credits. A list with what each asset is for is in `game-design-system.md` §6; nothing is generated until the founder approves it.
+- **ElevenLabs** (game sounds) and **Higgsfield** (card artwork): both cost credits. A list with what each asset is for is in `game-design-system.md` §6; generated on 16 December 2026 after the founder approved it.
 - **Adobe** skills: the Adobe connector needs a sign-in in Claude before its tools work; not needed for phase 2.
 - **Real phones**: the founders run `game-testing.md` §4 on an iPhone and an Android phone.
 - **Redis and hosting**: main roadmap phase 1, already listed in `docs/STATUS.md`.
