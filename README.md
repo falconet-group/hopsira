@@ -20,6 +20,10 @@ Instagram: [@hopsira.tr](https://www.instagram.com/hopsira.tr/)
 | [docs/spec/](docs/spec/) | **Approved specification** (16 files) |
 | [docs/STATUS.md](docs/STATUS.md) | Done, in progress, waiting, blocked, next |
 | [brand/](brand/) | Logo masters, brand kit, logo reveal animation |
+| [apps/web](apps/web) | Website: landing page, ring demo, legal drafts (SvelteKit) |
+| [apps/api](apps/api) | Server: demo orders, live updates, demo requests (Fastify) |
+| [packages/](packages/) | Shared code: languages, design tokens, data contracts, database, live-update client |
+| [docs/testing/](docs/testing/) | Real-phone checklist, Lighthouse results, screenshots |
 
 ## One-paragraph summary
 
@@ -31,4 +35,23 @@ Since December 2026 the plan covers a full restaurant platform: **Hopsira Çağr
 
 ## Status
 
-Specification approved. No product code yet. Next: phase 0, a landing page with a live demo. Current state: [docs/STATUS.md](docs/STATUS.md).
+Specification approved. Phase 0 (landing page with the live ring demo) runs locally and is not deployed. Current state: [docs/STATUS.md](docs/STATUS.md).
+
+## Run Hopsira on this PC
+
+You need Node 24 and pnpm 9. On this PC pnpm lives in `D:\Tools\pnpm\node_modules\.bin`, and its store and caches are set to D: in `.npmrc`. No Docker needed: when `DATABASE_URL` is empty the server uses a built-in Postgres (PGlite) stored in `.data/`.
+
+1. Copy `.env.example` to `.env`. The defaults work as they are.
+2. `pnpm install`
+3. `pnpm dev` starts the server on port 3001 and the website on http://localhost:3000.
+4. To try it like production: `pnpm build`, then `pnpm start`.
+
+Checks:
+
+- `pnpm test` runs the server tests.
+- `pnpm check` type-checks everything.
+- `pnpm e2e` runs the browser tests in your installed Chrome.
+- `pnpm lighthouse` measures phone speed and accessibility (needs `pnpm build` and `pnpm start` running).
+- `node scripts/screenshots.mjs` retakes the screenshots in `docs/testing/phase0-screenshots/` (also needs `pnpm start` running).
+
+To test the ring on a real phone, follow [docs/testing/phase0-real-device-checklist.md](docs/testing/phase0-real-device-checklist.md).
