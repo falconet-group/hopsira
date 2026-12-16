@@ -139,4 +139,15 @@ export const ar: GameMessages = {
     left: 'يسار',
     right: 'يمين',
   },
+  sl: {
+    board: 'لوحة السلالم والثعابين',
+    roll: 'ارمِ النرد',
+    youRolled: 'رميت {n}.',
+    theyRolled: 'رمى منافسك {n}.',
+    ladder: 'سلّم! {from} ← {to}',
+    snake: 'ثعبان! {from} ← {to}',
+    square: 'المربع {n}',
+    notStarted: 'لم يبدأ بعد',
+    start: 'البداية',
+  },
 };

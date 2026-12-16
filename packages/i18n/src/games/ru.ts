@@ -139,4 +139,15 @@ export const ru: GameMessages = {
     left: 'Влево',
     right: 'Вправо',
   },
+  sl: {
+    board: 'Поле «Змеи и лестницы»',
+    roll: 'Бросить кубик',
+    youRolled: 'Вы выбросили {n}.',
+    theyRolled: 'Соперник выбросил {n}.',
+    ladder: 'Лестница! {from} → {to}',
+    snake: 'Змея! {from} → {to}',
+    square: 'клетка {n}',
+    notStarted: 'ещё не начал',
+    start: 'Старт',
+  },
 };

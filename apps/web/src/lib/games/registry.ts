@@ -11,6 +11,7 @@ export const VERSUS_LOADERS: Partial<Record<GameKey, Loader<VersusGameProps>>> =
   'tic-tac-toe': () => import('./tic-tac-toe/TicTacToe.svelte'),
   'dots-and-boxes': () => import('./dots-and-boxes/DotsAndBoxes.svelte'),
   'four-in-a-row': () => import('./four-in-a-row/FourInARow.svelte'),
+  'snake-and-ladders': () => import('./snake-and-ladders/SnakeAndLadders.svelte'),
 };
 
 /** Games with a computer opponent (runs on the phone, no network). Loaded when chosen. */
@@ -48,5 +49,10 @@ export const SEAT_MARKS: Partial<Record<GameKey, [SeatMark, SeatMark]>> = {
   'four-in-a-row': [
     { label: '●', color: 'var(--orange)' },
     { label: '◉', color: 'var(--ink)' },
+  ],
+  // The same shapes as the pieces on the board: a round orange one and a square navy one.
+  'snake-and-ladders': [
+    { label: '●', color: 'var(--orange)' },
+    { label: '■', color: 'var(--ink)' },
   ],
 };

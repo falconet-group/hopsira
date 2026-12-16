@@ -138,4 +138,15 @@ export const en: GameMessages = {
     left: 'Left',
     right: 'Right',
   },
+  sl: {
+    board: 'Snakes and Ladders board',
+    roll: 'Roll the die',
+    youRolled: 'You rolled {n}.',
+    theyRolled: 'Your opponent rolled {n}.',
+    ladder: 'Ladder! {from} → {to}',
+    snake: 'Snake! {from} → {to}',
+    square: 'square {n}',
+    notStarted: 'not started yet',
+    start: 'Start',
+  },
 };

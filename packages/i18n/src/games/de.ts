@@ -139,4 +139,15 @@ export const de: GameMessages = {
     left: 'Links',
     right: 'Rechts',
   },
+  sl: {
+    board: 'Leiterspiel-Brett',
+    roll: 'Würfeln',
+    youRolled: 'Du hast eine {n} gewürfelt.',
+    theyRolled: 'Dein Gegner hat eine {n} gewürfelt.',
+    ladder: 'Leiter! {from} → {to}',
+    snake: 'Schlange! {from} → {to}',
+    square: 'Feld {n}',
+    notStarted: 'noch nicht gestartet',
+    start: 'Start',
+  },
 };

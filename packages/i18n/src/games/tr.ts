@@ -138,6 +138,17 @@ export const tr = {
     left: 'Sola',
     right: 'Sağa',
   },
+  sl: {
+    board: 'Yılan ve Merdiven tahtası',
+    roll: 'Zarı at',
+    youRolled: '{n} attın.',
+    theyRolled: 'Rakibin {n} attı.',
+    ladder: 'Merdiven! {from} → {to}',
+    snake: 'Yılan! {from} → {to}',
+    square: '{n}. kare',
+    notStarted: 'henüz başlamadı',
+    start: 'Başlangıç',
+  },
 };
 
 export type GameMessages = typeof tr;
