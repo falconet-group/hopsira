@@ -10,7 +10,7 @@ export class RateLimiter {
   private hits = new Map<string, number[]>();
   private sweep: NodeJS.Timeout;
 
-  constructor(private now: () => number = Date.now) {
+  constructor(private now: () => number = () => Date.now()) {
     this.sweep = setInterval(() => this.prune(), 60_000);
     this.sweep.unref();
   }

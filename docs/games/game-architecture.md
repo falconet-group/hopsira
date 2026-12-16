@@ -87,7 +87,7 @@ Both are kept 30 days. They are enough for a "today in this venue" leaderboard l
 | `routes/demo/o/[token]/games/[game=game]/+page.svelte` | Opens one game. Unknown keys are a 404 (`params/game.ts`). |
 | `session.svelte.ts` | `GuestSession`: order state, language, sound unlock, Ready ring, ETA. |
 | `sound.ts` | `SoundBus`: short ElevenLabs sound files with a built-in tone as fallback, quiet by default, mute remembered, silent while the Ready card is up. |
-| `room.svelte.ts` | `GameRoom`, what every screen needs from a room; `RoomClient`, a server room on the phone (fetch, follow the room SSE, send moves). |
+| `room.svelte.ts` | `GameRoom`, what every screen needs from a room; `RoomClient`, a server room on the phone (fetch, follow the room SSE, send moves). A legal move shows on the tapping phone at once, worked out with the same rules as the server; the server's answer replaces that guess, and a refused move is taken back. Not for Snake and Ladders (`random: true`), where only the server knows the die. |
 | `local-room.svelte.ts` | `LocalRoom`: a room against the computer that runs only on the phone. It builds the same `RoomView` as the server, so the board, player bar and result panel are shared. No turn clock; not remembered across reloads. |
 | `registry.ts` | Which game component to lazy-load for which key, which games have a computer opponent, and each seat's mark and colour. |
 | `components/` | Shared pieces: `OrderBar`, `GameCard`, `GameArt`, `Lobby`, `VersusBar`, `ResultPanel`, `VersusHost`. |
@@ -95,7 +95,7 @@ Both are kept 30 days. They are enough for a "today in this venue" leaderboard l
 | `four-in-a-row/FourInARow.svelte` | The board for Four in a Row: navy frame, falling discs, ghost disc where yours will land, winning four hop. |
 | `components/SoloHost.svelte` | Hosts any one-player game: loads it, tells it to stop while the Ready alert shows or the page is hidden, and passes the phone's storage for bests. |
 | `snake-and-ladders/SnakeAndLadders.svelte` | The board for Snake and Ladders: squares, ladders and snakes drawn in SVG, the die, and the piece hopping square by square before it climbs or slides. |
-| `snake/Snake.svelte` | Snake: times the steps with `requestAnimationFrame`, draws on one canvas, swipe, keys and the optional arrow pad. |
+| `snake/Snake.svelte` | Snake: times the steps with `requestAnimationFrame`, draws on one canvas every frame so the snake glides between squares (also through the walls with wrap on), swipe, keys and the optional arrow pad. The checkerboard is drawn once and copied. |
 | `four-in-a-row/computer.ts`, `ai.worker.ts` | Runs the computer's search in a Web Worker; falls back to the main thread if the phone cannot start one. |
 | `dots-and-boxes/DotsAndBoxes.svelte` | The board for Dots and Boxes, with the box score and the "go again" note. |
 

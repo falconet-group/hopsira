@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { AddressInfo } from 'node:net';
 import { gameMatch, gameScore } from '@hopsira/db';
 import type { DotsAndBoxesState, FourInARowState, RoomView, SnakeAndLaddersState, TicTacToeState } from '@hopsira/games';
@@ -262,8 +262,14 @@ describe('moves', () => {
       .toMatchObject({ error: 'not_your_turn' });
     expect((await post(tokens[now.turn!]!, `/rooms/${id}/moves`, { seq: now.seq, move: { roll: true, die: 6 } })).statusCode).toBe(400);
 
+    // A long round rolled this fast would pass the 30-moves-in-10-seconds limit, which real
+    // play never gets near: the clock moves on 10 seconds every 20 rolls.
+    const realNow = Date.now;
+    let shift = 0;
+    vi.spyOn(Date, 'now').mockImplementation(() => realNow() + shift);
     let rolls = 0;
     while (now.status === 'playing' && rolls < 2000) {
+      if (rolls % 20 === 19) shift += 10_000;
       const seat = now.turn!;
       const before = now.state!.pos[seat];
       now = (await room(tokens[seat]!, `/rooms/${id}/moves`, { seq: now.seq, move: { roll: true } })) as unknown as SL;
@@ -275,6 +281,7 @@ describe('moves', () => {
       expect(now.state!.pos[seat]).toBe(last.to);
       if (now.status === 'playing') expect(now.turn).toBe(seat === 0 ? 1 : 0);
     }
+    vi.restoreAllMocks();
     expect(now.status).toBe('finished');
     const winner = now.state!.pos.indexOf(100);
     expect(now.result).toEqual({ winner, draw: false, reason: 'win' });
