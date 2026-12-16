@@ -1,9 +1,9 @@
 <script lang="ts">
-  // The game view of the phone illustration. The buzzer shrinks to a chip in the top right
+  // The game view of the phone illustration. The board is a real screenshot of the Four in a Row
+  // game built for the guest page (static/img/games/README.md). The buzzer shrinks to a chip in the top right
   // corner and keeps counting, so the guest never loses sight of the order.
   import type { Messages } from '@hopsira/i18n';
   import BrandMark from './BrandMark.svelte';
-  import MiniBoard from './MiniBoard.svelte';
 
   let { m, number, clock, progress, brand }: { m: Messages; number: number; clock: string; progress: number; brand?: import('$lib/showcase').ShowcaseBrand } = $props();
 </script>
@@ -20,7 +20,7 @@
     </span>
   </div>
   <p class="gname">{m.screen.fourInARow}</p>
-  <div class="boardwrap"><MiniBoard /></div>
+  <div class="boardwrap"><img src="/img/games/four.webp" alt="" width="420" height="420" loading="lazy" decoding="async" /></div>
   <p class="turn"><i></i>{m.screen.yourTurn}</p>
 </div>
 
@@ -110,6 +110,16 @@
   }
   .boardwrap {
     width: 100%;
+  }
+  /* The picture is square with a margin above and below; the frame crops it to the board. */
+  .boardwrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1007 / 871;
+    object-fit: cover;
+    border-radius: 7cqw;
+    box-shadow: 0 2cqw 6cqw rgb(20 20 60 / 0.18);
   }
   .turn {
     display: flex;
