@@ -10,7 +10,7 @@ One journey per person who touches Hopsira. Screen-level detail for the guest is
 2. Cashier creates the order on the staff screen; number 57 appears with a QR. The screen turns to the guest, or a printed ticket shows the QR.
 3. Guest scans. The tracking page opens already linked to order 57: no typing. Session is **verified**.
 4. Page asks for one tap: "Sesi aç · Hazır olunca çalsın" → audio unlocked, Wake Lock on. On Android a second card offers notifications.
-5. Guest sits down. Watches the countdown, or opens Snake.
+5. Guest sits down. Watches the countdown, or opens Four in a Row (against the computer, or a friend at the same branch).
 6. Countdown reaches zero → "Neredeyse hazır" with a soft sound. [P G-10]
 7. Cashier taps Ready → full-screen "Hop! Sıran geldi · 57 · Teslim: Bar" with sound and (Android) vibration. Game is paused underneath.
 8. Guest taps "Geliyorum". Staff screen shows 57 as acknowledged.

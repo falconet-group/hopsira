@@ -2,6 +2,31 @@
 
 Things only the founders can decide, in rough order of urgency.
 
+## Decided (16 December 2026)
+
+Recorded in full in [`spec/01-product-requirements.md`](spec/01-product-requirements.md) §1.
+
+| # | Decision |
+|---|---|
+| 1 | Price currency: Turkish lira, VAT on top, reviewed quarterly |
+| — | Prices: QRtake's converted to lira: Ücretsiz 0 TL, Başlangıç 1,049 TL, Pro 2,699 TL per month, Kurumsal by quote (TCMB rate 15.12.2026) |
+| 3 | Annual plan: pay 10 months for 12 (proposal kept in the approved spec) |
+| 11 | Wordmark typeface: closed. The one-word logo is built from Manrope 770 outlines |
+| — | Own POS integrates with the venue's ÖKC; Hopsira is never the fiscal record |
+| — | Standalone Hopsira Çağrı is the entry product; the POS is the upgrade |
+| — | Hopsira takes no payments; guests pay at the till as today |
+| — | Apple Wallet: each venue uses its own Apple Developer account |
+| — | Languages: Turkish, English, Arabic, Russian, German |
+| — | First phase: landing page with a live demo, then Çağrı |
+| — | Budget for paid services: up to €500 a month |
+| — | Staff sign-in: e-mail and password for owners and managers, PIN on a paired device for staff |
+| — | Stack: TypeScript, SvelteKit, Fastify, PostgreSQL, Redis, SSE and WebSocket, Web Push |
+| — | Headline game: Four in a Row, built first |
+
+Still open from the table below: 2 (no longer needed: prices are set), 4, 5, 6, 7, 8, 9, 10, 12, plus hosting and domain.
+
+## Original list
+
 | # | Decision | Options | Recommendation |
 |---|---|---|---|
 | 1 | Price currency | Euro as on QRtake, or a lira list | Lira list pegged to €19 / €49, reviewed quarterly, VAT added on top |

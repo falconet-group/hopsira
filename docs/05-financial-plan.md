@@ -1,5 +1,10 @@
 # 5. Financial plan
 
+> **Superseded in part (16 December 2026).** The founders approved the platform specification in [`docs/spec/`](spec/). Where this document and the spec disagree, the spec wins. The conflicts are listed in [`09-discovery-report.md`](09-discovery-report.md) §2.
+
+> The cost lines here predate the POS, loyalty and games. Updated costs: [`spec/02-business-model.md`](spec/02-business-model.md) §5–6.
+
+
 All figures are in euro and exclude VAT. Every number here is a planning assumption, not a forecast backed by data. The pilot exists to replace them.
 
 ## 5.1 Assumptions

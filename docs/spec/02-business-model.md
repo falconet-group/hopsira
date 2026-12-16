@@ -27,20 +27,24 @@ Unchanged from `docs/02` §2.2 for Çağrı. Kasa adds one segment:
 
 ## 3. Plans and prices
 
-Prices are set in lira from a euro anchor so the founders can compare against QRtake and Dorak. [R D6]
+**Founder decision (16 December 2026):** the prices are QRtake's (€0, €19, €49, custom) converted to Turkish lira. [R D6]
 
-**Formula** [P]: `lira price = round_to_nearest_49_or_99(euro anchor × TCMB euro selling rate on the review date)`, VAT added on top, reviewed at the start of each quarter, written into the terms. The exact lira numbers are an open question (Q5) and are decided by the founders before the price page goes live.
+**Conversion rule** [P]: `lira price = euro price × TCMB euro selling rate, rounded up to the next price ending in 49 or 99`, VAT added on top, reviewed at the start of each quarter, written into the terms.
+
+Rate used: TCMB EUR ForexSelling **55.0290 TL** for 15.12.2026 (https://www.tcmb.gov.tr/kurlar/today.xml, fetched 16.12.2026). [F]
 
 ### 3.1 Çağrı (standalone)
 
-| Plan | Euro anchor / month | Branches | Orders / day (soft) | Staff devices | Included | Tag |
-|---|---|---|---|---|---|---|
-| **Ücretsiz** | €0 | 1 | 50 | 1 | Guest page, Ready alert layers 1–2, staff screen, review button, Snake | R (tiers), P (contents) |
-| **Başlangıç** | €19 | 1 | 250 | 2 | + TV board, branding, all games, basic reports | P |
-| **Pro** | €49 | 1 | 1,000 | 10 | + **Sadakat** (web card, Apple Wallet with the venue's own Apple account), reports and export, priority support | P |
-| **Kurumsal** | Custom | Many | Custom | Custom | + multi-branch views, SLA, onboarding, API | R |
+| Plan | Euro (QRtake) | **Lira / month + VAT** | Lira / year (pay 10 for 12) + VAT | Branches | Orders / day (soft) | Staff devices | Included | Tag |
+|---|---|---|---|---|---|---|---|---|
+| **Ücretsiz** | €0 | **0 TL** | — | 1 | 50 | 1 | Guest page, Ready alert layers 1–2, staff screen, review button, Four in a Row against the computer | R (price), P (contents) |
+| **Başlangıç** | €19 (= 1,045.55 TL) | **1,049 TL** | 10,490 TL | 1 | 250 | 2 | + TV board, branding, all games, basic reports | R (price), P (contents) |
+| **Pro** | €49 (= 2,696.42 TL) | **2,699 TL** | 26,990 TL | 1 | 1,000 | 10 | + **Sadakat** (web card, Apple Wallet with the venue's own Apple account), reports and export, priority support | R (price), P (contents) |
+| **Kurumsal** | Custom | **Teklif ile** | Custom | Many | Custom | Custom | + multi-branch views, SLA, onboarding, API | R |
 
-Annual: pay 10 months for 12. [P, from docs/06]
+Plan limits (branches, orders per day, staff devices) are QRtake's. [R from docs/02] The contents column and the annual discount are proposals. [P]
+
+The lira figures are recalculated at each quarterly review; the website shows the current lira price only, never a euro price. [P]
 
 Counting rule (from QRtake, kept): an order counts once, at its first Ready or Cancel. [R from docs/02]
 
@@ -50,7 +54,7 @@ Counting rule (from QRtake, kept): an order counts once, at its first Ready or C
 
 | Plan | Price | Includes | Tag |
 |---|---|---|---|
-| **Kasa** per branch | To be set (Q5). Working anchor: €39 per branch per month on top of Pro | Cashier, KDS, menu, reports, ÖKC integration, Pro features | P |
+| **Kasa** per branch | Not decided (QRtake has no POS to copy). Working proposal: €39 → **2,149 TL** per branch per month + VAT, on top of Pro | Cashier, KDS, menu, reports, ÖKC integration, Pro features | P |
 
 Kasa is sold only to venues whose ÖKC model is supported (K-6). No setup fee for the first 50 venues. [P]
 

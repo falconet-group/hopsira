@@ -20,12 +20,14 @@ These answer the brief's section 12 step 3. They are requirements from now on. [
 | D3 | Card payments | **None.** The guest pays at the till exactly as today. Hopsira processes no payments, online or in person. Kasa may record the payment *outcome* the ÖKC reports |
 | D4 | Apple Wallet branding | **Each venue's own Apple Developer account.** Hopsira signs and updates passes as the venue's Service Provider. A web card is available to every guest regardless |
 | D5 | Languages at launch | **Turkish, English, Arabic, Russian, German** on the guest page and the marketing site. Turkish first. Arabic is right-to-left |
-| D6 | Pricing and currency | **Lira, per product.** Lira list prices plus VAT, reviewed quarterly. Çağrı keeps the Free / Başlangıç / Pro / Kurumsal tiers; loyalty is a Pro feature; Kasa is a separate per-branch plan |
+| D6 | Pricing and currency | **Lira, per product, at QRtake's prices converted to TL:** Ücretsiz 0 TL, Başlangıç 1,049 TL, Pro 2,699 TL per month + VAT, Kurumsal by quote (rate and rule in `02-business-model.md` §3). Reviewed quarterly. Loyalty is a Pro feature; Kasa is a separate per-branch plan |
 | D7 | First phase | **Landing page with a live demo first, then Çağrı** |
 | D8 | Budget for paid services | **Up to €500 a month** during build and pilot. Each paid action still needs a separate yes |
 | D9 | Domain and hosting | **Decide later.** The spec is host-neutral; the decision is needed before the first public deployment |
 | D10 | Staff sign-in | **E-mail and password (optional TOTP) for owners and managers; personal PIN on a paired device for cashiers and kitchen staff; mandatory TOTP for Hopsira admins** |
 | D11 | Stack | **Approved:** TypeScript modular monolith, SvelteKit, Fastify, PostgreSQL with row-level security, Redis, self-hosted SSE and WebSocket, Web Push |
+| D12 | Plan approval | **Specification and phase plan approved** (16 December 2026) |
+| D13 | Headline game | **Four in a Row** (the classic 7 × 6 drop-the-disc game) is the main game and is built first, in phase 3. Snake stays as the second game |
 
 ## 2. Products
 
@@ -70,8 +72,8 @@ IDs are referenced from the other spec files and from tests.
 | ID | Requirement | Tag |
 |---|---|---|
 | GM-1 | Game framework: a new game is a new module | R |
-| GM-2 | Snake: touch and keyboard, score, restart, responsive board | R |
-| GM-3 | Four in a Row: two players, real time, rematch, disconnect handling, Ready mid-game handling | R |
+| GM-2 | Snake: touch and keyboard, score, restart, responsive board; second game, after Four in a Row | R (game), R D13 (order) |
+| GM-3 | Four in a Row: the headline game; two players, real time, rematch, disconnect handling, Ready mid-game handling; computer opponent | R, R D13 |
 | GM-4 | Four in a Row matching: room code shared between two phones at the same branch, computer opponent when alone; same-branch matchmaking later behind a flag | P |
 | GM-5 | No free-text chat; preset emoji reactions only | R (no chat), P (emoji) |
 | GM-6 | Tic-tac-toe, memory match | P |
@@ -186,6 +188,6 @@ Payments of any kind inside Hopsira (D3). Hopsira as fiscal record (D1). Native 
 | Q2 | Remaining fiscal questions in `research/research-turkiye-pos.md` §9 | Mali müşavir |
 | Q3 | Service Provider agreement wording between Hopsira and a venue for Apple passes | Lawyer |
 | Q4 | Hosting region and KVKK transfer route | Founders (D9), lawyer |
-| Q5 | Exact lira prices | Founders |
+| Q5 | ~~Exact lira prices~~ Answered: D6 | — |
 | Q6 | First ÖKC vendor to partner with | Founders after vendor talks |
 | Q7 | Brand name of the three products | Founders |

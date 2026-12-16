@@ -1,5 +1,7 @@
 # Build prompt: Hopsira website and QR order-calling system
 
+> **Superseded.** Replaced by [`08-master-brief.md`](08-master-brief.md) and the approved specification in [`spec/`](spec/). Kept for history.
+
 Paste everything below the line into a new Claude Code session opened in `D:\hopsira`.
 
 ---

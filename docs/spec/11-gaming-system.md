@@ -59,7 +59,7 @@ export interface TurnRules<S, M> {
 
 The server runs `validate` and `apply`; clients never decide outcomes. [P]
 
-## 3. Snake (phase 3)
+## 3. Snake (phase 3, after Four in a Row)
 
 - Board: square grid sized to the viewport (min 12×12 cells, cells ≥ 20 px).
 - Controls: swipe anywhere on the board; on-screen arrow pad option; arrow keys and WASD.
@@ -68,20 +68,31 @@ The server runs `validate` and `apply`; clients never decide outcomes. [P]
 - Paused automatically when the page is hidden.
 - Visual: brand colours; snake head is the orange dot, a nod to the logo. No generated art needed.
 
-## 4. Four in a Row (phase 6)
+## 4. Four in a Row (phase 3, the headline game, D13)
+
+The classic game the founders chose: a vertical grid of **7 columns × 6 rows**; players take turns dropping a disc into a column, it falls to the lowest free cell, and the first to line up **four in a row** horizontally, vertically or diagonally wins; a full board is a draw. [R D13]
+
+### 4.0 Look and feel
+
+- Hopsira's own look, not a copy of any boxed toy's design or name: frame in Ink (#111111) with round holes, discs in **Hop Orange** and **White** (white disc has a thin Stone ring so it reads on the paper background). [P]
+- Colour is never the only cue: the white disc carries a small inner dot (the hopping dot from the logo), so colour-blind players can tell the pieces apart. [R §5, P]
+- Touch: tap a column anywhere; a ghost disc shows where it will land; the disc drops with a short bounce (no bounce with reduced motion). Keyboard: ←/→ to choose, Enter or Space to drop.
+- Winning four get an outline and a hop animation; sound: soft "clack" per drop, short jingle on win.
+- Board fits a 360 px wide phone with cells ≥ 44 px; the order status bar stays on top.
+- Computer opponent in three levels (Kolay, Orta, Zor: minimax depth 2, 4, 6 with randomness on Kolay), running in a Web Worker so the page never stutters. [P]
 
 ### 4.1 Matching
 
 | Mode | How | Phase | Tag |
 |---|---|---|---|
-| **Play with a friend** | Guest A creates a room → 4-digit code + QR; guest B at the **same branch** joins by code or scan | 6 | P |
-| **Play the computer** | Local minimax (depth 4–6 by difficulty), no network | 6 | P |
+| **Play with a friend** | Guest A creates a room → 4-digit code + QR; guest B at the **same branch** joins by code or scan | 3 | P |
+| **Play the computer** | Local minimax in a Web Worker (see 4.0), no network | 3 | P |
 | Same-branch quick match | Pair two waiting guests at the same branch | Behind flag `games.matchmaking`, later | P |
 | Wider matchmaking (city, all branches) | — | Not planned | P |
 
 **Why same branch only:** guests are minutes from Ready, so latency and wait must be tiny; strangers across venues add moderation risk for no gain; at one branch a match is unlikely, so "play with your friend" is the main mode. [P, brief asked for a justified choice]
 
-Joining requires an active guest session at that branch (any order state except Completed more than 10 minutes ago), so the code is useless outside the venue. [P]
+Play the computer is available to every guest from the first release; the friend room ships in the same phase. Joining a room requires an active guest session at that branch (any order state except Completed more than 10 minutes ago), so the code is useless outside the venue. [P]
 
 ### 4.2 Protocol (over the WebSocket, `06-api-design.md` §7)
 

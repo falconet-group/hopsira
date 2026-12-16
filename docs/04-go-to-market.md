@@ -1,5 +1,10 @@
 # 4. Go-to-market
 
+> **Superseded in part (16 December 2026).** The founders approved the platform specification in [`docs/spec/`](spec/). Where this document and the spec disagree, the spec wins. The conflicts are listed in [`09-discovery-report.md`](09-discovery-report.md) §2.
+
+> Messaging note: "changes nothing at the till" remains true for Hopsira Çağrı and loyalty, not for the Kasa POS ([`spec/02-business-model.md`](spec/02-business-model.md) §1).
+
+
 ## 4.1 Positioning
 
 **For** cafe and counter-service restaurant owners **who** are tired of shouting numbers and replacing pagers, **Hopsira is** a QR order-calling system **that** rings the guest's own phone when the order is ready. **Unlike** pager sets and full QR ordering suites, **it** needs no hardware, no app and no change to how the venue takes orders.

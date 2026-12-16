@@ -1,5 +1,10 @@
 # 2. Business model
 
+> **Superseded in part (16 December 2026).** The founders approved the platform specification in [`docs/spec/`](spec/). Where this document and the spec disagree, the spec wins. The conflicts are listed in [`09-discovery-report.md`](09-discovery-report.md) §2.
+
+> Current plans and lira prices: [`spec/02-business-model.md`](spec/02-business-model.md).
+
+
 ## 2.1 What Hopsira is
 
 A subscription service that lets a counter-service venue call guests to collect their order through the guest's own phone. The venue pays monthly or yearly. Guests never pay and never install anything.

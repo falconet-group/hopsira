@@ -1,5 +1,8 @@
 # 3. Product plan
 
+> **Superseded in part (16 December 2026).** The founders approved the platform specification in [`docs/spec/`](spec/). Where this document and the spec disagree, the spec wins. The conflicts are listed in [`09-discovery-report.md`](09-discovery-report.md) §2.
+
+
 ## 3.1 Core flow (same job Dorak does)
 
 **Guest**

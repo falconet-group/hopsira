@@ -8,10 +8,10 @@ One phase at a time: build, test, show proof, commit, report what is not done. [
 flowchart LR
     P0[0 Landing + live demo] --> P1[1 Foundation]
     P1 --> P2[2 Hopsira Çağrı]
-    P2 --> P3[3 Snake + game framework]
+    P2 --> P3[3 Four in a Row + game framework, then Snake]
     P2 --> P4[4 Loyalty: web card + Apple Wallet]
     P2 --> P5[5 Kasa: POS + KDS + ÖKC]
-    P3 --> P6[6 Four in a Row, reports, multi-branch, admin depth]
+    P3 --> P6[6 More games, reports, multi-branch, admin depth]
     P4 --> P6
     P5 --> P6
     P6 --> P7[7 Retention + SMS/WhatsApp]
@@ -21,7 +21,7 @@ flowchart LR
     M -.gates.-> P5
 ```
 
-Changes from the brief's order (discovery report §12): loyalty before POS; Snake early; a landing page in phase 0. [P, founders chose "landing page, then Çağrı" (D7)]
+Changes from the brief's order (discovery report §12): loyalty before POS; games early, with Four in a Row first (D13); a landing page in phase 0. [P, founders chose "landing page, then Çağrı" (D7)]
 
 ## 2. Phases
 
@@ -32,7 +32,7 @@ Changes from the brief's order (discovery report §12): loyalty before POS; Snak
 | Ships | Turkish landing page (EN, AR, RU, DE behind it), "make your phone ring" demo (minimal real-time demo branch), demo request form with KVKK notice, WhatsApp CTA, KVKK/privacy/cookie drafts marked for a lawyer |
 | Accept when | Lighthouse mobile ≥ 90 performance and ≥ 95 accessibility on a throttled run; demo rings a real Android and a real iPhone with the page open; form stores a lead with consent version |
 | Needs from founders | Domain choice and purchase; hosting decision (D9) before going public; WhatsApp number; company details for the footer |
-| Not in it | Sign-up, dashboards, pricing numbers (until Q5) |
+| Not in it | Sign-up, dashboards. Prices may be shown (D6) |
 
 ### Phase 1 · Foundation (2–3 weeks)
 
@@ -50,9 +50,9 @@ Changes from the brief's order (discovery report §12): loyalty before POS; Snak
 | Gate before selling | Müşavir opinion on Q1 in writing |
 | Pilot | 5 venues, free, founders on site for one rush each (from `docs/04`) |
 
-### Phase 3 · Games, part 1 (1–2 weeks)
+### Phase 3 · Games: Four in a Row first (3–4 weeks)
 
-Snake, game shell, order bar, pause on Ready, sound sprite. Accept: 60 fps on throttled mid-range Android; takeover always wins.
+Game shell, order bar, pause on Ready, sound sprite, WebSocket rooms. **Four in a Row** (D13): play the computer, play a friend at the same branch by room code, rematch, disconnect and Ready-mid-game handling. Then Snake. Accept: two real phones finish a game over 4G; Ready on either phone pauses both; 60 fps on a throttled mid-range Android; takeover always wins.
 
 ### Phase 4 · Loyalty (3–4 weeks)
 
@@ -72,7 +72,7 @@ Snake, game shell, order bar, pause on Ready, sound sprite. Accept: 60 fps on th
 
 ### Phase 6 · Depth (4–6 weeks)
 
-Four in a Row (friend room, computer), tic-tac-toe and memory (proposed), full reports and exports, multi-branch views, admin: usage, support tickets, impersonation, alert health dashboard.
+Tic-tac-toe and memory (proposed), same-branch matchmaking behind a flag, full reports and exports, multi-branch views, admin: usage, support tickets, impersonation, alert health dashboard.
 
 ### Phase 7 · Retention (3–4 weeks)
 
