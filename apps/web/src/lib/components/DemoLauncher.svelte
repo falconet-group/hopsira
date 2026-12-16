@@ -118,7 +118,7 @@
   }
   .small {
     font-size: 14px;
-    color: var(--grey);
+    color: #4f4f4b; /* grey on stone is only 4.3:1 */
   }
   .staff-link {
     font-size: 15px;

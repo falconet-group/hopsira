@@ -1,13 +1,18 @@
 import { LOCALES, type Locale } from '@hopsira/contracts';
-import { ar } from './ar.ts';
-import { de } from './de.ts';
-import { en } from './en.ts';
-import { ru } from './ru.ts';
-import { tr, type Messages } from './tr.ts';
+import type { Messages } from './tr.ts';
 
 export { LOCALES, type Locale, type Messages };
 
-export const catalogues: Record<Locale, Messages> = { tr, en, ar, ru, de };
+/** Each language is its own chunk, so a page downloads only the one it shows. */
+const loaders: Record<Locale, () => Promise<Messages>> = {
+  tr: () => import('./tr.ts').then((x) => x.tr),
+  en: () => import('./en.ts').then((x) => x.en),
+  ar: () => import('./ar.ts').then((x) => x.ar),
+  ru: () => import('./ru.ts').then((x) => x.ru),
+  de: () => import('./de.ts').then((x) => x.de),
+};
+
+export const loadMessages = (l: Locale): Promise<Messages> => loaders[l]();
 
 /** Languages whose catalogue is a machine-assisted draft awaiting a native speaker. */
 export const NEEDS_REVIEW: readonly Locale[] = ['ar', 'ru', 'de'];

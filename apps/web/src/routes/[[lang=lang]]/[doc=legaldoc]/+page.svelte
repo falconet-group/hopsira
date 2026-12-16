@@ -14,6 +14,8 @@
 
 <svelte:head>
   <title>{doc.title} · Hopsira</title>
+  <meta name="description" content={m.legal.draftBanner} />
+  <!-- Drafts stay out of search engines until a lawyer approves them. -->
   <meta name="robots" content="noindex" />
 </svelte:head>
 

@@ -75,7 +75,7 @@ test('guest page language switch keeps the order and flips to RTL', async ({ pag
   const guestHref = await startDemo(page);
   const guest = await context.newPage();
   await guest.goto(guestHref);
-  await guest.getByLabel(/Dil/).click();
+  await guest.locator('summary', { hasText: 'Dil' }).click();
   await guest.getByRole('link', { name: 'العربية' }).click();
   await expect(guest.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(guest.getByTestId('unlock')).toContainText('شغّل الصوت');

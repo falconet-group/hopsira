@@ -1,21 +1,22 @@
 <script lang="ts">
   // Guest page for a demo order (spec 08 §1.2–1.5, spec 10 §3).
-  import { onDestroy, onMount } from 'svelte';
+  import { onDestroy, onMount, untrack } from 'svelte';
   import { page } from '$app/state';
   import type { DemoOrderState } from '@hopsira/contracts';
-  import { dirOf, fmt, intlTag, type Locale } from '@hopsira/i18n';
+  import { dirOf, fmt, intlTag, loadMessages, type Locale } from '@hopsira/i18n';
   import { follow, type ConnectionStatus, type Follower } from '@hopsira/realtime-client';
   import LangSwitcher from '$lib/components/LangSwitcher.svelte';
   import Takeover from '$lib/components/Takeover.svelte';
   import TrackingCard from '$lib/components/TrackingCard.svelte';
   import { Alerter, isIos, setReadyFavicon } from '$lib/alert';
-  import { demoLocale, homeHref, messages } from '$lib/i18n';
+  import { homeHref } from '$lib/i18n';
 
+  let { data } = $props();
   const token = page.params.token ?? '';
   const base = `/api/v1/public/demo/guest/${token}`;
 
-  let locale = $state<Locale>(demoLocale(page.url));
-  const m = $derived(messages(locale));
+  let locale = $state<Locale>(untrack(() => data.locale));
+  let m = $state(untrack(() => data.m));
   let order = $state<DemoOrderState | null>(null);
   let conn = $state<ConnectionStatus>('connecting');
   let notFound = $state(false);
@@ -113,13 +114,19 @@
       : null,
   );
   const fraction = $derived(order ? Math.max(0, etaAt - now) / (order.etaSeconds * 1000) : 1);
-  const pickLang = (l: Locale) => {
+  const pickLang = async (l: Locale) => {
+    m = await loadMessages(l);
     locale = l;
     const u = new URL(location.href);
     u.searchParams.set('lang', l);
     history.replaceState(history.state, '', u);
   };
 </script>
+
+<svelte:head>
+  <meta name="description" content={m.guest.demoBanner} />
+  <meta name="robots" content="noindex" />
+</svelte:head>
 
 <div class="page">
   <header>

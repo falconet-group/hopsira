@@ -17,12 +17,13 @@
 </script>
 
 <details class="lang" bind:open>
-  <summary aria-label="{label}: {LANGUAGE_NAMES[locale]}">
+  <summary>
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
       <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
       <path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2" />
     </svg>
-    <span>{locale.toUpperCase()}</span>
+    <span class="visually-hidden">{label}:</span>
+    <span lang="en">{locale.toUpperCase()}</span>
   </summary>
   <ul>
     {#each LOCALES as l (l)}
