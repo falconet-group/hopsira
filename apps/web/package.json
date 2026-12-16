@@ -1,0 +1,32 @@
+{
+  "name": "@hopsira/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "assets": "node scripts/prepare-assets.mjs",
+    "dev": "node scripts/prepare-assets.mjs && vite dev",
+    "build": "node scripts/prepare-assets.mjs && vite build",
+    "start": "node server.js",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "@hopsira/contracts": "workspace:*",
+    "@hopsira/i18n": "workspace:*",
+    "@hopsira/realtime-client": "workspace:*",
+    "@hopsira/ui": "workspace:*",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-node": "^5.2.11",
+    "@sveltejs/kit": "^2.15.1",
+    "@sveltejs/vite-plugin-svelte": "^5.0.3",
+    "@types/node": "^22.10.2",
+    "@types/qrcode": "^1.5.5",
+    "subset-font": "^2.4.0",
+    "svelte": "^5.16.0",
+    "svelte-check": "^4.1.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6"
+  }
+}
