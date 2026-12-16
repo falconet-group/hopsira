@@ -12,6 +12,7 @@
   "dependencies": {
     "@hopsira/contracts": "workspace:*",
     "@hopsira/db": "workspace:*",
+    "@hopsira/games": "workspace:*",
     "drizzle-orm": "^0.38.3",
     "fastify": "^5.2.0",
     "zod": "^3.24.1"

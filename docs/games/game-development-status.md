@@ -1,0 +1,122 @@
+# Games: development status
+
+Last updated: 16 December 2026. Branch `claude/games-platform-cb1ae2`, not pushed.
+
+## Summary
+
+| Phase | What | State |
+|---|---|---|
+| 1 | Inspection | Done (report below) |
+| 2 | Shared game platform: library, launcher, shell, registry, multiplayer engine | Done, tested. Tic-Tac-Toe built early as the reference game that proves the platform end to end |
+| 3 | Snake and Ladders, Four in a Row, Snake | Not started. None of the three existed (see §1.2): they are new builds |
+| 4 | 2048, Memory Match, Minesweeper | Not started |
+| 5 | Tic-Tac-Toe polish, Dots and Boxes | Tic-Tac-Toe playable; sound files and artwork waiting on approval. Dots and Boxes not started |
+| 6 | Integration with order tracking | Core done in phase 2 (order bar, Ready takeover over games, back to order). Real-venue sessions wait for phase 1 of the main roadmap |
+| 7 | QA on real phones | Not started |
+
+## Games
+
+| Game | Mode | State |
+|---|---|---|
+| Tic-Tac-Toe | 1v1 | **Playable.** Matchmaking, private code, turn timer, rematch, disconnect handling, Ready mid-game. Synthesised sounds stand in for ElevenLabs files |
+| Four in a Row | 1v1 | Planned, phase 3. Shown as "Yakında" |
+| Snake and Ladders | 1v1 | Planned, phase 3 |
+| Snake | Solo | Planned, phase 3 |
+| 2048 | Solo | Planned, phase 4 |
+| Memory Match | Solo | Planned, phase 4 |
+| Minesweeper | Solo | Planned, phase 4 |
+| Dots and Boxes | 1v1 | Planned, phase 5 |
+
+## Known bugs
+
+None open.
+
+## Pending integrations
+
+- Real venues, branches and order tokens (main roadmap phase 1). Until then every guest belongs to the demo venue, so matchmaking pairs any two demo guests. Branch isolation is enforced and tested at the server with two test branches.
+- Redis for rooms and the event bus (main roadmap phase 1). Rooms live in the API process's memory: one API process only, and a restart ends running games.
+- ElevenLabs game sounds and Higgsfield artwork: waiting on founder approval (`game-design-system.md` §6).
+
+## Required manual actions (founder)
+
+1. Approve or change the game sound list and the artwork list, with costs, in `game-design-system.md` §6. Nothing has been generated.
+2. Real-phone test of Tic-Tac-Toe on two phones (iPhone Safari, Android Chrome) using `game-testing.md` §4.
+3. Decide whether a guest whose order is Ready may keep playing (current rule: the game pauses, the takeover covers it, the opponent gets 60 seconds, then the match ends with no winner).
+
+## Technical limitations
+
+- Rooms are in memory (see above).
+- Solo scores sent to the server are reported by the phone and cannot be verified; they are stored marked `verified = false` and must not feed prize leaderboards.
+- iPhone Safari may close the live connection when the screen locks; the page re-fetches the room when it is opened again, and the 30-second disconnect grace covers short gaps.
+
+## Next tasks
+
+1. Phase 3: Four in a Row (computer opponent in a Web Worker, plus 1v1 on the shared engine), Snake, Snake and Ladders.
+2. Phase 4: 2048, Memory Match, Minesweeper.
+3. Phase 5: Dots and Boxes; Tic-Tac-Toe sounds and art once approved.
+
+---
+
+## 1. Phase 1 inspection report (16 December 2026)
+
+### 1.1 Technology stack
+
+- pnpm 9 monorepo, Node 24, TypeScript strict.
+- `apps/api`: Fastify 5, zod validation, Drizzle ORM. Postgres in production; PGlite (Postgres compiled to WebAssembly) on this PC when `DATABASE_URL` is empty.
+- `apps/web`: SvelteKit 2 with Svelte 5 runes, adapter-node, a small `server.js` that serves the site and passes `/api/*` to the API on the same origin.
+- Shared packages: `contracts` (zod schemas), `db` (schema and migrations), `i18n` (five languages, Turkish is the source), `ui` (design tokens), `realtime-client` (resilient live-update follower).
+- Tests: Vitest for the API, Playwright in the installed Chrome for the browser.
+
+### 1.2 Existing game implementations
+
+There are **no playable games** in the repository. The brief says Snake and Ladders, Four in a Row and Snake exist; they do not:
+
+- `apps/web/src/lib/components/showcase/MiniBoard.svelte` draws a fixed Four in a Row position inside the iPhone illustration on the landing page. Its own comment says "Not a playable game".
+- `showcase/GameView.svelte` and `VenueScreen.svelte` show game tiles as pictures with a "Yakında" badge.
+- No Snake and Ladders code or text exists anywhere.
+
+So all eight games are new builds. Nothing existing is rewritten.
+
+### 1.3 Existing multiplayer capabilities
+
+None for games. What exists and is reused:
+
+- Server-Sent Events (SSE) with a heartbeat, `Last-Event-ID` replay and per-order presence counting (`apps/api/src/lib/sse.ts`, `modules/demo/routes.ts`).
+- An in-memory event bus behind an interface that phase 1 swaps for Redis (`lib/bus.ts`).
+- A sliding-window rate limiter (`lib/rate-limit.ts`).
+- 192-bit random tokens, stored only as SHA-256 hashes (`lib/tokens.ts`).
+- `@hopsira/realtime-client`: fetch state first, then stream; re-sync on return to the foreground; backoff; polling fallback.
+
+No WebSocket server exists. Spec 06 §7 and 11 §4.2 planned one; see `multiplayer-system.md` §2 for why the games use the existing SSE stack instead.
+
+### 1.4 Customer QR page integration
+
+- The only guest page is the demo: `apps/web/src/routes/demo/o/[token]/+page.svelte`. It follows a sandbox order over SSE, unlocks sound and Wake Lock with one tap, rings and shows the full-screen Ready card (`Takeover.svelte`), and opens the Google review link on "Geliyorum".
+- There are no real venues, branches, guest accounts or POS yet (main roadmap phase 1 and later). The guest's identity is the order token in the URL.
+- Authentication: none for guests (by design, spec 12). Staff use a separate staff token for the demo.
+
+### 1.5 Design system
+
+- Tokens in `packages/ui/src/tokens.css`: Hop Orange `#ff5a20`, dark navy ink `#14143c`, paper and stone greys, success/warning/danger, Manrope 500–800, 4-px spacing scale, 20/32-px radii, pill buttons, a focus ring.
+- Shared classes in `apps/web/src/lib/global.css`: `.btn` variants, `.pill`, `.label`, a global reduced-motion rule.
+- Brand kit in `brand/` (one-word logo, the hopping dot). The website moved to navy; the brand kit still says black.
+- Five languages; Arabic is right to left with Western digits.
+
+### 1.6 Missing infrastructure (before this work)
+
+Game registry and launcher; game shell with order bar and pause; rooms, matchmaking and moves on the server; a server-authoritative rules interface; score and match-result storage; game sounds; game artwork; game text in five languages; game tests.
+
+### 1.7 Proposed architecture
+
+See `game-architecture.md` and `multiplayer-system.md`. In one paragraph: a new `packages/games` holds the game list and every game's pure rules (shared by phone and server); the API gets a `games` module with an in-memory room engine, same-branch matchmaking, private 4-digit codes, server-checked moves, turn timers, disconnect handling and result storage; the web app's guest page becomes a layout that keeps the order connection, sound and Ready alert alive while the guest moves between the order screen, the game library and a game.
+
+### 1.8 Stages
+
+As in the brief, with one change: Tic-Tac-Toe (brief phase 5) was built inside phase 2, because the multiplayer engine cannot be tested end to end without one real game and Tic-Tac-Toe is the smallest.
+
+### 1.9 External services and manual actions
+
+- **ElevenLabs** (game sounds) and **Higgsfield** (card artwork): both cost credits. A list with what each asset is for is in `game-design-system.md` §6; nothing is generated until the founder approves it.
+- **Adobe** skills: the Adobe connector needs a sign-in in Claude before its tools work; not needed for phase 2.
+- **Real phones**: the founders run `game-testing.md` §4 on an iPhone and an Android phone.
+- **Redis and hosting**: main roadmap phase 1, already listed in `docs/STATUS.md`.

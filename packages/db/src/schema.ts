@@ -73,3 +73,53 @@ export const lead = pgTable(
   },
   (t) => [index('lead_created_idx').on(t.createdAt)],
 );
+
+/** One finished round of a two-player game. No names: players appear only as pseudonymous refs
+ *  derived from the order session. For match history, win/loss counts and branch leaderboards
+ *  later (docs/games/game-architecture.md §6). Deleted after 30 days (spec 05 §5). */
+export const gameMatch = pgTable(
+  'game_match',
+  {
+    id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+    roomId: text('room_id').notNull(),
+    gameKey: text('game_key').notNull(),
+    kind: text('kind').notNull(),
+    restaurantId: text('restaurant_id').notNull(),
+    branchId: text('branch_id').notNull(),
+    player0Ref: text('player0_ref').notNull(),
+    player1Ref: text('player1_ref').notNull(),
+    /** 0 or 1, or null for a draw or a match ended by an order turning Ready. */
+    winner: integer('winner'),
+    reason: text('reason').notNull(),
+    round: integer('round').notNull(),
+    moves: integer('moves').notNull(),
+    startedAt: timestamp('started_at', { withTimezone: true }).notNull(),
+    endedAt: timestamp('ended_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index('game_match_branch_idx').on(t.branchId, t.gameKey, t.endedAt),
+    index('game_match_ended_idx').on(t.endedAt),
+  ],
+);
+
+/** A finished solo game. Reported by the phone, so `verified` stays false: fine for personal
+ *  history, never for prizes. Deleted after 30 days. */
+export const gameScore = pgTable(
+  'game_score',
+  {
+    id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+    gameKey: text('game_key').notNull(),
+    variant: text('variant').notNull().default(''),
+    restaurantId: text('restaurant_id').notNull(),
+    branchId: text('branch_id').notNull(),
+    playerRef: text('player_ref').notNull(),
+    score: integer('score').notNull(),
+    durationMs: integer('duration_ms').notNull(),
+    verified: boolean('verified').notNull().default(false),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('game_score_branch_idx').on(t.branchId, t.gameKey, t.createdAt),
+    index('game_score_created_idx').on(t.createdAt),
+  ],
+);

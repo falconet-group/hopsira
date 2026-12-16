@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@hopsira/contracts": "workspace:*",
+    "@hopsira/games": "workspace:*",
     "@hopsira/i18n": "workspace:*",
     "@hopsira/realtime-client": "workspace:*",
     "@hopsira/ui": "workspace:*",

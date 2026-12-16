@@ -19,6 +19,9 @@ export type DemoOrderRow = typeof demoOrder.$inferSelect;
 export const DEMO_ETA_SECONDS = 180;
 export const DEMO_PICKUP_POINT = 'Bar';
 
+/** The demo sandbox is one venue with one branch; games match demo guests only with each other. */
+export const DEMO_VENUE = { restaurantId: 'hopsira-demo', branchId: 'hopsira-demo' } as const;
+
 export class DemoError extends Error {
   constructor(
     public code: 'not_found' | 'invalid_transition' | 'conflict' | 'not_ready',
