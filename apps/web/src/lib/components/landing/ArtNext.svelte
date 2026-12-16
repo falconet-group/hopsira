@@ -1,8 +1,8 @@
 <script lang="ts">
   // Moving pictures for the loyalty, rewards, reports and games cards (see FeatureArt.svelte).
   let { kind }: { kind: 'loyalty' | 'rewards' | 'reports' | 'games' } = $props();
-  // Real screenshots of the five games built for the guest page (static/img/games/README.md).
-  const games = ['four', 'ladders', 'dots', 'snake', 'xox'];
+  // Real screenshots of the six games built for the guest page (static/img/games/README.md).
+  const games = ['four', 'ladders', 'dots', '2048', 'snake', 'xox'];
 </script>
 
 <div class="art {kind}" aria-hidden="true">
@@ -191,7 +191,7 @@
   }
 
   /* Game board: one disc drops into place. */
-  /* The five boards take turns: each is on top for two seconds of a ten second loop. */
+  /* The six boards take turns: each is on top for two seconds of a twelve second loop. */
   .shots {
     position: relative;
     width: 112px;
@@ -208,7 +208,7 @@
     height: 100%;
     object-fit: cover;
     opacity: 0;
-    animation: shot 10s infinite;
+    animation: shot 12s infinite;
     animation-delay: calc(var(--i) * 2s);
   }
   @keyframes shot {
@@ -216,12 +216,12 @@
       opacity: 0;
       scale: 1.08;
     }
-    4%,
-    20% {
+    3.5%,
+    16.67% {
       opacity: 1;
       scale: 1;
     }
-    26%,
+    21.5%,
     100% {
       opacity: 0;
       scale: 1;
