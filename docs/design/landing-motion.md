@@ -48,3 +48,14 @@ Rules we keep:
 - `apps/web/src/lib/motion.ts`: `reveal` (starts an entrance when in view), `count` (counting numbers).
 - `apps/web/src/lib/scroll.ts`: gliding scroll (Lenis) and `scrub` (scroll position to CSS variables).
 - `apps/web/src/lib/components/landing/`: one component per section.
+
+## Added 16 December 2026
+
+| Motion | Where |
+| --- | --- |
+| Soft glass cursor (reference 0:02–0:04, over the store buttons) | `landing/Cursor.svelte` |
+| Fixed curved frame and scroll progress line | `.rim` in `routes/[[lang=lang]]/+page.svelte` |
+| Rings spreading from the phone, pointer drift of phone and tiles | `landing/Hero.svelte`, `pointerShift` in `lib/motion.ts` |
+| Moving band of the three promises | `landing/Ticker.svelte` |
+| Cards leaning towards the pointer | `tilt` in `lib/motion.ts`, used in `landing/Platform.svelte` |
+| Ring on button hover | `btn-ring` in `lib/global.css` |

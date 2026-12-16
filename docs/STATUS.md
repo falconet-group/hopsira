@@ -49,6 +49,10 @@ Last updated: 16 December 2026.
   - Hero: a photo of a hand holding a phone, with the live guest screen laid over the phone's display. The photo was generated with Higgsfield after the founders approved it (`apps/web/static/img/README.md`). It is cut out of its backdrop (`scripts/prep_hand_photo.py`) so it casts a real shadow, with a glass reflection and a light line on the metal edge drawn over it.
   - The hero phone shows Hopsira's own logo and colours (`HOPSIRA_BRAND` in `apps/web/src/lib/showcase.ts`). KFC stays as the example in the story section and the feature cards.
   - Example story: a generated, brand-free restaurant photo above the steps (`story-scene.webp`, Higgsfield, approved 16 December 2026).
+  - Headline: the word Hopsira is the real logo file; the text stays for screen readers.
+  - The page fills the screen (content up to 1760 px wide) and the navy frame is fixed to the window, so all four corners stay curved while scrolling. A thin orange line along the top shows scroll progress.
+  - A soft round cursor replaces the arrow on mouse devices, as in the reference; it swells over links and buttons and steps aside in form fields. Touch screens are unchanged.
+  - More motion: rings spreading from the hero phone, phone and tiles drifting with the pointer, a moving band of the three promises, feature cards leaning towards the pointer, a ring on button hover, a breathing ring on the phone badge. All of it is off for visitors who ask for reduced motion.
   - Footer: "Powered by TheFalconetGroup" and an Instagram icon. The icon links to https://www.instagram.com/hopsira.tr/ and opens in a new tab.
   - Hover feedback on buttons, cards and footer links. Footer has page navigation. No social icons: Hopsira has no social accounts to link to yet.
   - Lighthouse after this change: landing pages 92 to 94 performance, 100 accessibility.
