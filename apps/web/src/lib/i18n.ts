@@ -1,4 +1,4 @@
-import { catalogues, isLocale, type Locale } from '@hopsira/i18n';
+import { isLocale, type Locale } from '@hopsira/i18n';
 
 export const prefix = (l: Locale) => (l === 'tr' ? '' : `/${l}`);
 export const homeHref = (l: Locale) => prefix(l) || '/';
@@ -16,5 +16,3 @@ export function demoLocale(url: URL): Locale {
   }
   return 'tr';
 }
-
-export const messages = (l: Locale) => catalogues[l];

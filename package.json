@@ -2,7 +2,9 @@
   "name": "hopsira",
   "private": true,
   "packageManager": "pnpm@9.15.9",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "pnpm --parallel --filter @hopsira/api --filter @hopsira/web dev",
     "build": "pnpm --filter @hopsira/web build",
@@ -15,6 +17,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0",
+    "chrome-launcher": "^1.1.2",
     "lighthouse": "^12.2.0",
     "typescript": "^5.7.2"
   }

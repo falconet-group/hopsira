@@ -12,6 +12,8 @@
   let { data } = $props();
   const m = $derived(data.m);
   const locale = $derived(data.locale);
+  // Absolute alternates need the public domain, which is not decided yet (D9).
+  const site = import.meta.env.PUBLIC_SITE_ORIGIN?.replace(/\/$/, '') ?? '';
   const wa = import.meta.env.PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, '') ?? '';
   const waHref = $derived(wa ? `https://wa.me/${wa}?text=${encodeURIComponent(m.whatsapp.message)}` : '');
 </script>
@@ -22,9 +24,13 @@
   <meta property="og:title" content={m.meta.title} />
   <meta property="og:description" content={m.meta.description} />
   <meta property="og:type" content="website" />
-  {#each LOCALES as l (l)}
-    <link rel="alternate" hreflang={l} href={homeHref(l)} />
-  {/each}
+  {#if site}
+    <link rel="canonical" href="{site}{homeHref(locale)}" />
+    {#each LOCALES as l (l)}
+      <link rel="alternate" hreflang={l} href="{site}{homeHref(l)}" />
+    {/each}
+    <link rel="alternate" hreflang="x-default" href="{site}/" />
+  {/if}
 </svelte:head>
 
 <SiteHeader {m} {locale} />
