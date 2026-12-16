@@ -54,6 +54,11 @@
     <p class="lead rise-in" style:--d="0.7s">{m.kfc.lead}</p>
   </header>
 
+  <!-- A generated, brand-free scene: guests seated with their phones instead of queuing. -->
+  <div class="photo" use:reveal use:scrub>
+    <img src="/img/story-scene.webp" alt="" width="1344" height="752" loading="lazy" decoding="async" />
+  </div>
+
   <div class="scene" class:pinned bind:this={scene} use:scrub={{ onProgress }}>
     <div class="stick">
       <div class="body">
@@ -109,6 +114,19 @@
   }
   .eyebrow {
     color: var(--orange-dark);
+  }
+  .photo {
+    overflow: hidden;
+    border-radius: 28px;
+    aspect-ratio: 16 / 7;
+  }
+  /* The picture is taller than its window and drifts inside it as the page scrolls. */
+  .photo img {
+    display: block;
+    width: 100%;
+    height: 128%;
+    object-fit: cover;
+    translate: 0 calc(var(--in, 0.5) * -10% - var(--out, 0) * 10%);
   }
   h2 {
     font-size: clamp(38px, 6.4vw, 88px);
@@ -269,6 +287,10 @@
     .phone {
       order: -1;
       width: min(64vw, 270px);
+    }
+    .photo {
+      aspect-ratio: 16 / 10;
+      border-radius: 20px;
     }
     .a {
       margin-inline-end: 1.2em;
