@@ -16,6 +16,8 @@
   import Intro from '$lib/components/landing/Intro.svelte';
   import PillWord from '$lib/components/landing/PillWord.svelte';
   import Story from '$lib/components/landing/Story.svelte';
+  import Cursor from '$lib/components/landing/Cursor.svelte';
+  import Ticker from '$lib/components/landing/Ticker.svelte';
   import { reveal } from '$lib/motion';
   import { scrub, startSmoothScroll } from '$lib/scroll';
   import { homeHref } from '$lib/i18n';
@@ -56,7 +58,10 @@
 </svelte:head>
 
 <Intro />
-<!-- The page is a light canvas with rounded corners, set in a dark navy frame. -->
+<Cursor />
+<!-- The page is a light canvas set in a dark navy frame. The frame is fixed to the window, so
+     all four corners stay curved while the page scrolls underneath. -->
+<div class="rim" aria-hidden="true"><i class="progress"></i></div>
 <div class="frame">
 <SiteHeader {m} {locale} />
 
@@ -65,6 +70,7 @@
 
   <!-- Everything after the hero rides on one sheet that slides up over it. -->
   <div class="sheet">
+    <Ticker words={m.hero.proof.split(' · ')} />
     <section id="how" class="how card wrap rise" use:scrub>
       <h2 use:reveal>
         <span class="app-tile pop-in" style:--d="0.5s" aria-hidden="true">{@html appIcon}</span>
@@ -154,9 +160,48 @@
     background: var(--ink);
   }
   .frame {
+    --curve: clamp(22px, 3vw, 44px);
     margin: var(--frame);
-    border-radius: clamp(22px, 3vw, 44px);
+    border-radius: var(--curve);
     background: var(--paper);
+  }
+  .rim {
+    --curve: clamp(22px, 3vw, 44px);
+    position: fixed;
+    inset: var(--frame);
+    z-index: 60;
+    overflow: hidden;
+    border-radius: var(--curve);
+    /* A navy ring outside the curved window: it hides whatever scrolls into the corners. */
+    box-shadow: 0 0 0 calc(var(--frame) + 60px) var(--ink);
+    clip-path: inset(calc(-1 * var(--frame) - 1px));
+    pointer-events: none;
+  }
+  /* Thin orange line along the top that fills as the page is scrolled. */
+  .progress {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--orange);
+    transform-origin: left;
+    scale: 0 1;
+  }
+  :global([dir='rtl']) .progress {
+    transform-origin: right;
+  }
+  @supports (animation-timeline: scroll()) {
+    .progress {
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+  @keyframes progress {
+    to {
+      scale: 1 1;
+    }
+  }
+  .frame :global(> header) {
+    top: var(--frame);
   }
   main {
     display: grid;

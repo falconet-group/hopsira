@@ -66,7 +66,8 @@ a {
 }
 
 .wrap {
-  width: min(1280px, 100% - 2 * var(--gutter));
+  /* Fills the screen on ordinary monitors; only very wide ones get side margins. */
+  width: min(1760px, 100% - 2 * var(--gutter));
   margin-inline: auto;
 }
 
@@ -105,6 +106,26 @@ html[lang='ar'] .label {
   .btn:not([disabled], [aria-disabled='true']):hover {
     transform: translateY(-2px) scale(1.03);
     box-shadow: 0 10px 24px rgb(20 20 60 / 0.16);
+  }
+}
+
+.btn-primary:not([disabled]):hover,
+.btn-dark:not([disabled]):hover {
+  animation: btn-ring 0.7s ease-out;
+}
+@keyframes btn-ring {
+  from {
+    outline: 2px solid rgb(255 90 32 / 0.55);
+    outline-offset: 0;
+  }
+  to {
+    outline: 2px solid rgb(255 90 32 / 0);
+    outline-offset: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover {
+    animation: none !important;
   }
 }
 

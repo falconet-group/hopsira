@@ -281,6 +281,35 @@
   .disc img {
     height: 46%;
     width: auto;
+    /* The mark's dot hangs low on the right, so it is lifted to look centred in the badge. */
+    margin-bottom: 14%;
+    margin-inline-start: 4%;
+  }
+  /* A soft ring breathing out from the badge while the order is being prepared. */
+  .plain .ring::after {
+    content: '';
+    position: absolute;
+    inset: 13%;
+    border-radius: 50%;
+    border: 0.8cqw solid var(--brand);
+    opacity: 0;
+    animation: badge-pulse 2.8s ease-out infinite;
+    pointer-events: none;
+  }
+  @keyframes badge-pulse {
+    0% {
+      scale: 1;
+      opacity: 0.55;
+    }
+    100% {
+      scale: 1.5;
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .plain .ring::after {
+      animation: none;
+    }
   }
   /* Hopsira's own look: sentence case in the page font, and a soft orange wash instead of stripes. */
   .plain:not([data-state='ready'])::before {

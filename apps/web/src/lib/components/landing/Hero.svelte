@@ -8,6 +8,7 @@
   import { HOPSIRA_BRAND as brand, type ShowState } from '$lib/showcase';
   import appIcon from '../../../../../../brand/logo/hopsira-app-icon.svg?raw';
   import { scrub } from '$lib/scroll';
+  import { pointerShift } from '$lib/motion';
   import HandPhone from '../showcase/HandPhone.svelte';
   import VenueScreen from '../showcase/VenueScreen.svelte';
 
@@ -27,12 +28,19 @@
   });
 </script>
 
-<section class="hero card wrap" use:scrub>
+<!-- A headline line; the word Hopsira is shown as the real logo (the text stays for screen readers). -->
+{#snippet line(t: string)}
+  {@const i = t.indexOf('Hopsira')}
+  {#if i < 0}{t}{:else}{t.slice(0, i)}<span class="logo"><span class="vh">Hopsira</span><img src="/brands/hopsira-logo.svg" alt="" /></span>{t.slice(i + 7)}{/if}
+{/snippet}
+
+<section class="hero card wrap" use:scrub use:pointerShift>
   <div class="circles" aria-hidden="true"></div>
+  <div class="pulses" aria-hidden="true"><i></i><i></i><i></i></div>
   <p class="label eyebrow rise-in" style:--d="calc(var(--intro) + 0.05s)">{m.hero.eyebrow}</p>
   <h1>
-    <span class="l1"><span class="draw" style:--d="calc(var(--intro) + 0.1s)">{m.hero.titleLines[0]}</span></span>
-    <span class="l2"><span class="draw" style:--d="calc(var(--intro) + 0.4s)">{m.hero.titleLines[1]}</span></span>
+    <span class="l1"><span class="draw" style:--d="calc(var(--intro) + 0.1s)">{@render line(m.hero.titleLines[0] ?? '')}</span></span>
+    <span class="l2"><span class="draw" style:--d="calc(var(--intro) + 0.4s)">{@render line(m.hero.titleLines[1] ?? '')}</span></span>
   </h1>
 
   <div class="stage" aria-hidden="true" style:--brand={brand.color} style:--on-brand={brand.onColor}>
@@ -97,10 +105,49 @@
       scale: 0.55;
     }
   }
+  /* Rings that spread out from the phone, like a call going out. */
+  .pulses {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .pulses i {
+    position: absolute;
+    left: 50%;
+    top: 64%;
+    width: 280px;
+    aspect-ratio: 1;
+    margin: -140px 0 0 -140px;
+    border-radius: 50%;
+    border: 1.5px solid rgb(255 90 32 / 0.38);
+    opacity: 0;
+    animation: pulse 6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+    animation-delay: calc(var(--intro) + 1.6s);
+  }
+  .pulses i:nth-child(2) {
+    animation-delay: calc(var(--intro) + 3.6s);
+  }
+  .pulses i:nth-child(3) {
+    animation-delay: calc(var(--intro) + 5.6s);
+  }
+  @keyframes pulse {
+    0% {
+      scale: 0.7;
+      opacity: 0;
+    }
+    12% {
+      opacity: 0.9;
+    }
+    100% {
+      scale: 4.6;
+      opacity: 0;
+    }
+  }
   .phone {
     /* Room under the phone for the hand; the wrist runs off the bottom of the card. */
     margin-bottom: 36%;
-    transform: translateY(calc(var(--out, 0) * -90px));
+    /* Rises on scroll and leans a little towards the pointer. */
+    transform: translate3d(calc(var(--mx, 0) * 10px), calc(var(--out, 0) * -90px + var(--my, 0) * 6px), 0) rotate(calc(var(--mx, 0) * 1.2deg));
     animation: phone-up 1.15s cubic-bezier(0.2, 0.9, 0.25, 1) both;
     animation-delay: calc(var(--intro) + 0.35s);
   }
@@ -130,6 +177,26 @@
   h1 span {
     display: block;
   }
+  /* The wordmark set into the headline: its baseline sits on the text baseline. */
+  h1 .logo {
+    display: inline-block;
+    margin-inline: 0.1em 0.02em;
+  }
+  h1 .logo img {
+    display: block;
+    height: 1.067em;
+    width: auto;
+    margin-bottom: -0.24em;
+    margin-top: -0.1em;
+  }
+  h1 .vh {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .l1 {
     margin-inline-end: 1.4em;
   }
@@ -156,7 +223,7 @@
     font-weight: 800;
     font-size: clamp(15px, 1.7vw, 22px);
     /* Pops in after the phone, floats, and drifts at its own speed on scroll. */
-    transform: translateY(calc(var(--out, 0) * var(--k, -100px)));
+    transform: translate3d(calc(var(--mx, 0) * var(--p, 18px)), calc(var(--out, 0) * var(--k, -100px) + var(--my, 0) * var(--p, 18px)), 0);
     animation:
       tile-pop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) both,
       float 5s ease-in-out infinite;
@@ -183,6 +250,7 @@
     width: 100%;
   }
   .t1 {
+    --p: -26px;
     left: -34%;
     top: 1%;
   }
@@ -191,11 +259,13 @@
     top: 12%;
   }
   .t3 {
+    --p: 30px;
     right: -30%;
     bottom: 30%;
     rotate: -8deg;
   }
   .t4 {
+    --p: -14px;
     right: -36%;
     bottom: 52%;
     background: #000;
@@ -311,6 +381,11 @@
     .phone,
     .tile {
       animation: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pulses {
+      display: none;
     }
   }
 </style>

@@ -2,7 +2,7 @@
   // The whole platform in eight cards, each with a small moving picture. Two parts exist today;
   // the other six are planned and carry the "soon" badge, so nothing unbuilt reads as built.
   import type { Messages } from '@hopsira/i18n';
-  import { reveal } from '$lib/motion';
+  import { reveal, tilt } from '$lib/motion';
   import { scrub } from '$lib/scroll';
   import FeatureArt, { type ArtKind } from './FeatureArt.svelte';
 
@@ -23,7 +23,7 @@
 
   <ul class="grid">
     {#each m.platform.items as f, i (f.title)}
-      <li class="tile lift" class:live={i < LIVE} use:reveal={{ delay: (i % 3) * 90 }} data-testid="feature-{kinds[i]}">
+      <li class="tile lift" class:live={i < LIVE} use:reveal={{ delay: (i % 3) * 90 }} use:tilt data-testid="feature-{kinds[i]}">
         <div class="pic"><FeatureArt kind={kinds[i] ?? 'track'} {m} /></div>
         <div class="txt">
           <span class="pill state" class:on={i < LIVE}>{i < LIVE ? m.platform.live : m.soon.badge}</span>
