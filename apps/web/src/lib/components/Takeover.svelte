@@ -3,6 +3,7 @@
   // With a review link, "Geliyorum" is a link: it closes the card and opens the venue's
   // Google review page in a new tab (founder decision, 16 Dec 2026). A real link, not
   // window.open after a network call, so phones never block it as a pop-up.
+  // Over a game it also says "YOUR ORDER IS READY" and offers the way back to the order screen.
   import { fmt, type Messages } from '@hopsira/i18n';
   import { onMount } from 'svelte';
 
@@ -12,6 +13,9 @@
     pickupPoint,
     reviewUrl,
     ringing,
+    kicker = null,
+    backLabel = null,
+    onBack,
     onComing,
     onMute,
   }: {
@@ -20,6 +24,9 @@
     pickupPoint: string;
     reviewUrl: string | null;
     ringing: boolean;
+    kicker?: string | null;
+    backLabel?: string | null;
+    onBack?: () => void;
     onComing: () => void;
     onMute: () => void;
   } = $props();
@@ -40,6 +47,7 @@
   data-ringing={ringing}
 >
   <div class="content">
+    {#if kicker}<p class="kicker" data-testid="ready-kicker">{kicker}</p>{/if}
     <h1 id="ready-title">{m.guest.readyTitle}</h1>
     <p id="ready-number" class="number"><bdi class="num">{number}</bdi></p>
     <p id="ready-pickup" class="pickup">{fmt(m.guest.pickup, { point: pickupPoint })}</p>
@@ -58,6 +66,9 @@
       <p id="review-hint" class="hint">{m.guest.reviewHint}</p>
     {:else}
       <button class="btn coming" onclick={onComing} data-testid="coming">{m.guest.coming}</button>
+    {/if}
+    {#if backLabel && onBack}
+      <button class="btn back" onclick={onBack} data-testid="ready-back">{backLabel}</button>
     {/if}
     {#if ringing}
       <button class="btn btn-quiet mute" onclick={onMute}>{m.guest.mute}</button>
@@ -127,6 +138,24 @@
     font-size: 22px;
     background: var(--white);
     color: var(--ink);
+  }
+  .kicker {
+    justify-self: center;
+    padding: 6px 16px;
+    border-radius: var(--r-pill);
+    background: var(--ink);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: var(--w-display);
+    letter-spacing: 0.08em;
+  }
+  .back {
+    width: min(100%, 360px);
+    min-height: 56px;
+    font-size: 18px;
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--ink);
   }
   .mute {
     min-height: 48px;
