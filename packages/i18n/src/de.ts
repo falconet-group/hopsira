@@ -143,6 +143,7 @@ export const de: Messages = {
     review: 'Bewerte uns auf Google',
     reviewHint: 'Öffnet unsere Google-Bewertungsseite',
     reviewDemo: 'In einem echten Betrieb führt „Komme“ den Gast direkt zur Google-Bewertungsseite des Betriebs.',
+    reviewDemoThanks: 'In einem echten Betrieb erscheint hier der Button „Bewerte uns auf Google“ und öffnet die Google-Bewertungsseite des Betriebs.',
     thanks: 'Guten Appetit!',
     thanksSub: 'Der Test ist vorbei. Möchtest du Hopsira in deinem Betrieb ausprobieren?',
     tryAgain: 'Neuer Test',
