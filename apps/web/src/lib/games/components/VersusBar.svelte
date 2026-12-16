@@ -3,11 +3,11 @@
   // whose turn it is with the time left, and what is happening to the other phone.
   import { fmt } from '@hopsira/i18n';
   import { rulesFor, type GameKey } from '@hopsira/games';
-  import type { RoomClient } from '../room.svelte';
+  import type { GameRoom } from '../room.svelte';
   import { SEAT_MARKS } from '../registry';
   import { getSession } from '../session.svelte';
 
-  let { room, game }: { room: RoomClient<unknown>; game: GameKey } = $props();
+  let { room, game }: { room: GameRoom<unknown>; game: GameKey } = $props();
   const s = getSession();
   const g = $derived(s.g.match);
   const v = $derived(room.view!);
@@ -19,6 +19,7 @@
   // Clamped to the game's turn length: a small clock difference must not show "31 s" on a 30 s turn.
   const secs = $derived(Math.min(rulesFor(game)?.turnSeconds ?? Infinity, Math.ceil(turnMs / 1000)));
   const myTurn = $derived(v.status === 'playing' && v.turn === v.you);
+  const vsComputer = $derived(v.kind === 'computer');
 
   // A soft tick in the last five seconds of your own turn, once per second.
   let lastTick = 0;
@@ -41,7 +42,7 @@
     {@const mine = seat === v.you}
     <div class="player" class:active={v.status === 'playing' && v.turn === seat} data-testid={mine ? 'me' : 'opponent'}>
       {#if marks}<span class="mark" style:color={marks[seat]!.color}>{marks[seat]!.label}</span>{/if}
-      <span class="who">{mine ? g.you : g.opponent}</span>
+      <span class="who">{mine ? g.you : vsComputer ? g.computer : g.opponent}</span>
       <bdi class="wins num">{v.wins[seat]}</bdi>
     </div>
     {#if i === 0}<span class="round">{fmt(g.round, { n: v.round })}</span>{/if}
@@ -53,8 +54,8 @@
     {#if v.pausedUntil}
       <span>{note}</span>
     {:else}
-      <span class="t">{myTurn ? g.yourTurn : g.theirTurn}</span>
-      <span class="secs" class:low={secs <= 10} aria-hidden={secs > 10}><bdi class="num">{fmt(g.seconds, { s: secs })}</bdi></span>
+      <span class="t">{myTurn ? g.yourTurn : vsComputer ? g.thinking : g.theirTurn}</span>
+      {#if v.turnEndsAt}<span class="secs" class:low={secs <= 10} aria-hidden={secs > 10}><bdi class="num">{fmt(g.seconds, { s: secs })}</bdi></span>{/if}
     {/if}
   </div>
   {#if away}<p class="away" role="status" data-testid="opponent-away">{g.opponentAway}</p>{/if}

@@ -10,7 +10,7 @@ import {
   type GameErrorCode,
   type GameKey,
   type Outcome,
-  type RoomKind,
+  type ServerRoomKind as RoomKind,
   type RoomResult,
   type RoomStatus,
   type RoomView,

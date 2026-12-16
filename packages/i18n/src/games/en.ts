@@ -55,6 +55,11 @@ export const en: GameMessages = {
     error: 'Something went wrong. Try again.',
     offline: 'No connection. Reconnecting…',
     privacy: 'No names, no chat: your opponent only sees you as “Opponent”.',
+    vsComputer: 'Play the computer',
+    vsComputerSub: 'On your own? No internet needed.',
+    easy: 'Easy',
+    medium: 'Medium',
+    hard: 'Hard',
   },
   match: {
     you: 'You',
@@ -81,6 +86,9 @@ export const en: GameMessages = {
     leave: 'Leave game',
     closed: 'The game is over.',
     notYourTurn: 'It is your opponent’s turn.',
+    computer: 'Computer',
+    thinking: 'The computer is thinking…',
+    changeLevel: 'Choose level',
   },
   games: {
     'snake-and-ladders': { title: 'Snakes and Ladders', desc: 'Roll the dice, climb the ladders, dodge the snakes.' },
@@ -105,5 +113,10 @@ export const en: GameMessages = {
     yours: 'yours',
     theirs: 'opponent’s',
     again: 'Your box, go again!',
+  },
+  c4: {
+    board: 'Four in a Row board',
+    column: 'Column {c}, {n} free',
+    full: 'Column {c} is full',
   },
 };

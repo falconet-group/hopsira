@@ -1,14 +1,14 @@
 <script lang="ts">
   // End of a round, shared by all two-player games: who won and why, a small celebration,
   // rematch (both must agree), a new opponent, or back to the library.
-  import type { RoomClient } from '../room.svelte';
+  import type { GameRoom } from '../room.svelte';
   import { getSession } from '../session.svelte';
 
   let {
     room,
     onNewOpponent,
   }: {
-    room: RoomClient<unknown>;
+    room: GameRoom<unknown>;
     onNewOpponent: () => void;
   } = $props();
 
@@ -55,7 +55,7 @@
         <button class="btn btn-primary" onclick={() => room.rematch()} disabled={room.busy} data-testid="rematch">{g.rematch}</button>
       {/if}
     {/if}
-    <button class="btn btn-secondary" onclick={onNewOpponent} disabled={room.busy} data-testid="new-opponent">{g.newOpponent}</button>
+    <button class="btn btn-secondary" onclick={onNewOpponent} disabled={room.busy} data-testid="new-opponent">{v.kind === 'computer' ? g.changeLevel : g.newOpponent}</button>
     <a class="btn btn-quiet" href={s.href('/games')} data-testid="to-library">{s.g.shell.library}</a>
   </div>
 </section>

@@ -17,7 +17,10 @@ export type EndReason =
   | 'expired' // nobody joined in time
   | 'cancelled'; // the waiting player cancelled
 
-export type RoomKind = 'match' | 'private';
+/** Rooms the server runs: quick match or a private code. */
+export type ServerRoomKind = 'match' | 'private';
+/** computer: a game against the computer, run entirely on the phone (never on the server). */
+export type RoomKind = ServerRoomKind | 'computer';
 
 export interface RoomPlayerView {
   /** An open live connection from this player's phone. */

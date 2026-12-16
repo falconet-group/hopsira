@@ -1,7 +1,8 @@
 // How the web app loads each game. Every game is its own chunk, fetched only when the guest
 // opens it (spec 11 §1). Games not listed here show as "Yakında" in the library.
 import type { Component } from 'svelte';
-import { GAMES, type GameKey, type GameMeta } from '@hopsira/games';
+import { GAMES, type AiLevel, type GameKey, type GameMeta } from '@hopsira/games';
+import type { Thinker } from './local-room.svelte';
 import type { VersusGameProps } from './types';
 
 type Loader<P extends Record<string, unknown>> = () => Promise<{ default: Component<P> }>;
@@ -9,6 +10,13 @@ type Loader<P extends Record<string, unknown>> = () => Promise<{ default: Compon
 export const VERSUS_LOADERS: Partial<Record<GameKey, Loader<VersusGameProps>>> = {
   'tic-tac-toe': () => import('./tic-tac-toe/TicTacToe.svelte'),
   'dots-and-boxes': () => import('./dots-and-boxes/DotsAndBoxes.svelte'),
+  'four-in-a-row': () => import('./four-in-a-row/FourInARow.svelte'),
+};
+
+/** Games with a computer opponent (runs on the phone, no network). Loaded when chosen. */
+export type ComputerFactory = (level: AiLevel) => { think: Thinker; dispose: () => void };
+export const COMPUTER_LOADERS: Partial<Record<GameKey, () => Promise<ComputerFactory>>> = {
+  'four-in-a-row': () => import('./four-in-a-row/computer').then((m) => m.fourInARowComputer),
 };
 
 export const SOLO_LOADERS: Partial<Record<GameKey, Loader<Record<string, unknown>>>> = {};
@@ -33,5 +41,10 @@ export const SEAT_MARKS: Partial<Record<GameKey, [SeatMark, SeatMark]>> = {
   'dots-and-boxes': [
     { label: '●', color: 'var(--orange)' },
     { label: '■', color: 'var(--ink)' },
+  ],
+  // Orange disc, and the white disc with its dot (drawn in navy so it shows on a white bar).
+  'four-in-a-row': [
+    { label: '●', color: 'var(--orange)' },
+    { label: '◉', color: 'var(--ink)' },
   ],
 };

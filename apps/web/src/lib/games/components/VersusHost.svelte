@@ -2,9 +2,10 @@
   // Runs any two-player game: lobby → room → board → result → rematch. The game itself only
   // draws its board (see ../types.ts); everything around it is shared here.
   import { onDestroy, onMount, untrack, type Component } from 'svelte';
-  import type { GameKey, RoomView } from '@hopsira/games';
-  import { gamesPost, RoomClient, type ApiResult } from '../room.svelte';
-  import { VERSUS_LOADERS } from '../registry';
+  import type { AiLevel, GameKey, RoomView } from '@hopsira/games';
+  import { LocalRoom } from '../local-room.svelte';
+  import { gamesPost, RoomClient, type ApiResult, type GameRoom } from '../room.svelte';
+  import { COMPUTER_LOADERS, VERSUS_LOADERS, type ComputerFactory } from '../registry';
   import { getSession } from '../session.svelte';
   import type { VersusGameProps } from '../types';
   import Lobby, { type LobbyPhase } from './Lobby.svelte';
@@ -15,7 +16,8 @@
   const s = getSession();
   const remember = `hopsira.room.${s.token}.${untrack(() => game)}`;
 
-  let room = $state<RoomClient<unknown> | null>(null);
+  let room = $state<GameRoom<unknown> | null>(null);
+  let cpu: ReturnType<ComputerFactory> | null = null;
   let pending = $state(false);
   let notice = $state<string | null>(null);
   let since = $state(Date.now());
@@ -99,7 +101,29 @@
     forget();
   }
 
+  /** Against the computer: a room on this phone. Not remembered across reloads. */
+  async function playComputer(level: AiLevel) {
+    const load = COMPUTER_LOADERS[game];
+    if (!load) return;
+    pending = true;
+    notice = null;
+    const make = await load().catch(() => null);
+    pending = false;
+    if (!make) {
+      notice = errorText('offline');
+      return;
+    }
+    forget();
+    cpu?.dispose();
+    cpu = make(level);
+    const local = new LocalRoom(game, cpu.think);
+    room = local;
+    local.start();
+  }
+
   async function newOpponent() {
+    // Against the computer, "new opponent" means back to the lobby to choose a level.
+    if (room instanceof LocalRoom) return forget();
     if (room && v && v.status !== 'closed') await room.leave();
     forget();
     await find();
@@ -137,7 +161,10 @@
     if (saved) open(saved);
   });
 
-  onDestroy(() => room?.stop());
+  onDestroy(() => {
+    room?.stop();
+    cpu?.dispose();
+  });
 </script>
 
 {#if loadFailed}
@@ -157,6 +184,7 @@
     onCreate={create}
     onJoin={join}
     onCancel={cancel}
+    onComputer={COMPUTER_LOADERS[game] ? playComputer : null}
   />
 {:else}
   <div class="match" data-testid="match" data-status={v.status}>
@@ -175,7 +203,7 @@
     {#if v.status === 'finished' || v.status === 'closed'}
       <ResultPanel {room} onNewOpponent={newOpponent} />
     {:else}
-      <button class="btn btn-quiet leave" onclick={() => room?.leave()} data-testid="leave-game">{s.g.match.leave}</button>
+      <button class="btn btn-quiet leave" onclick={() => (room instanceof LocalRoom ? forget() : room?.leave())} data-testid="leave-game">{s.g.match.leave}</button>
     {/if}
   </div>
 {/if}

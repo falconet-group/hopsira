@@ -1,7 +1,7 @@
 <script lang="ts">
   // Shared lobby for every two-player game: Find opponent (same branch), play a friend with a
   // 4-digit code, waiting states, cancel, and what to do when nobody came.
-  import { formatClock, type GameKey } from '@hopsira/games';
+  import { formatClock, type AiLevel, type GameKey } from '@hopsira/games';
   import { getSession } from '../session.svelte';
   import GameArt from './GameArt.svelte';
 
@@ -18,6 +18,7 @@
     onCreate,
     onJoin,
     onCancel,
+    onComputer = null,
   }: {
     game: GameKey;
     phase: LobbyPhase;
@@ -30,7 +31,10 @@
     onCreate: () => void;
     onJoin: (code: string) => void;
     onCancel: () => void;
+    /** Set for games with a computer opponent. */
+    onComputer?: ((level: AiLevel) => void) | null;
   } = $props();
+  const LEVELS: AiLevel[] = ['easy', 'medium', 'hard'];
 
   const s = getSession();
   const g = $derived(s.g);
@@ -79,6 +83,20 @@
       <span class="f1">{phase === 'expired' ? g.lobby.tryAgain : g.lobby.find}</span>
       <span class="f2">{g.lobby.findSub}</span>
     </button>
+
+    {#if onComputer}
+      <div class="friend cpu" data-testid="vs-computer">
+        <p class="label">{g.lobby.vsComputer}</p>
+        <div class="levels">
+          {#each LEVELS as l (l)}
+            <button class="btn btn-secondary" onclick={() => onComputer(l)} disabled={pending} data-testid="level" data-level={l}>
+              {g.lobby[l]}
+            </button>
+          {/each}
+        </div>
+        <p class="muted small">{g.lobby.vsComputerSub}</p>
+      </div>
+    {/if}
 
     <div class="friend">
       <p class="label">{g.lobby.friend}</p>
@@ -221,6 +239,17 @@
   }
   .friend .label {
     color: var(--grey);
+  }
+  .levels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s2);
+  }
+  .levels .btn {
+    padding-inline: var(--s2);
+  }
+  .muted.small {
+    font-size: 13px;
   }
   .join {
     display: grid;

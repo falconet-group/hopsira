@@ -23,7 +23,23 @@ export async function gamesPost<T>(url: string, body: unknown = {}): Promise<Api
   }
 }
 
-export class RoomClient<S = unknown> {
+/** What the board, player bar and result panel need from a room, wherever it runs: on the
+ *  server (RoomClient) or on this phone against the computer (LocalRoom). */
+export interface GameRoom<S = unknown> {
+  readonly view: RoomView<S> | null;
+  readonly conn: ConnectionStatus;
+  readonly gone: boolean;
+  readonly busy: boolean;
+  readonly error: string | null;
+  readonly skew: number;
+  start(): void;
+  stop(): void;
+  move(move: unknown): Promise<boolean>;
+  rematch(): Promise<boolean>;
+  leave(): Promise<void>;
+}
+
+export class RoomClient<S = unknown> implements GameRoom<S> {
   view = $state<RoomView<S> | null>(null);
   conn = $state<ConnectionStatus>('connecting');
   /** The server no longer has this room (it ended long ago or the API restarted). */

@@ -56,6 +56,11 @@ export const ar: GameMessages = {
     error: 'حدث خطأ ما. حاول مرة أخرى.',
     offline: 'لا يوجد اتصال. جارٍ إعادة الاتصال…',
     privacy: 'لا أسماء ولا دردشة: يراك منافسك فقط باسم «المنافس».',
+    vsComputer: 'العب ضد الكمبيوتر',
+    vsComputerSub: 'بمفردك؟ لا حاجة إلى الإنترنت.',
+    easy: 'سهل',
+    medium: 'متوسط',
+    hard: 'صعب',
   },
   match: {
     you: 'أنت',
@@ -82,6 +87,9 @@ export const ar: GameMessages = {
     leave: 'اخرج من اللعبة',
     closed: 'انتهت اللعبة.',
     notYourTurn: 'إنه دور منافسك.',
+    computer: 'الكمبيوتر',
+    thinking: 'الكمبيوتر يفكر…',
+    changeLevel: 'اختر المستوى',
   },
   games: {
     'snake-and-ladders': { title: 'السلالم والثعابين', desc: 'ارمِ النرد، اصعد السلالم، وتجنب الثعابين.' },
@@ -106,5 +114,10 @@ export const ar: GameMessages = {
     yours: 'لك',
     theirs: 'للخصم',
     again: 'المربع لك، العب مرة أخرى!',
+  },
+  c4: {
+    board: 'لوحة أربعة في صف',
+    column: 'العمود {c}، {n} أماكن فارغة',
+    full: 'العمود {c} ممتلئ',
   },
 };

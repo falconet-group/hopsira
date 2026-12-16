@@ -56,6 +56,11 @@ export const de: GameMessages = {
     error: 'Etwas ist schiefgelaufen. Versuch es erneut.',
     offline: 'Keine Verbindung. Wird neu verbunden…',
     privacy: 'Keine Namen, kein Chat: dein Gegner sieht dich nur als „Gegner“.',
+    vsComputer: 'Gegen den Computer',
+    vsComputerSub: 'Allein? Kein Internet nötig.',
+    easy: 'Leicht',
+    medium: 'Mittel',
+    hard: 'Schwer',
   },
   match: {
     you: 'Du',
@@ -82,6 +87,9 @@ export const de: GameMessages = {
     leave: 'Spiel verlassen',
     closed: 'Das Spiel ist vorbei.',
     notYourTurn: 'Dein Gegner ist dran.',
+    computer: 'Computer',
+    thinking: 'Der Computer überlegt…',
+    changeLevel: 'Stufe wählen',
   },
   games: {
     'snake-and-ladders': { title: 'Leiterspiel', desc: 'Würfeln, Leitern hoch, Schlangen meiden.' },
@@ -106,5 +114,10 @@ export const de: GameMessages = {
     yours: 'deine',
     theirs: 'vom Gegner',
     again: 'Dein Kästchen, noch einmal!',
+  },
+  c4: {
+    board: 'Vier-gewinnt-Feld',
+    column: 'Spalte {c}, {n} frei',
+    full: 'Spalte {c} ist voll',
   },
 };

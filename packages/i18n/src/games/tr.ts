@@ -55,6 +55,11 @@ export const tr = {
     error: 'Bir şeyler ters gitti. Tekrar dene.',
     offline: 'Bağlantı yok. Tekrar bağlanıyoruz…',
     privacy: 'İsim yok, sohbet yok: rakibin seni yalnızca “Rakip” olarak görür.',
+    vsComputer: 'Bilgisayara karşı',
+    vsComputerSub: 'Tek başınaysan: internet gerekmez.',
+    easy: 'Kolay',
+    medium: 'Orta',
+    hard: 'Zor',
   },
   match: {
     you: 'Sen',
@@ -81,6 +86,9 @@ export const tr = {
     leave: 'Oyundan çık',
     closed: 'Oyun kapandı.',
     notYourTurn: 'Sıra rakibinde.',
+    computer: 'Bilgisayar',
+    thinking: 'Bilgisayar düşünüyor…',
+    changeLevel: 'Seviye seç',
   },
   games: {
     'snake-and-ladders': { title: 'Yılan ve Merdiven', desc: 'Zarı at, merdivenden çık, yılandan kaç.' },
@@ -105,6 +113,11 @@ export const tr = {
     yours: 'senin',
     theirs: 'rakibin',
     again: 'Kutu senin, bir daha!',
+  },
+  c4: {
+    board: 'Dört Taş tahtası',
+    column: 'Sütun {c}, {n} boş yer',
+    full: 'Sütun {c} dolu',
   },
 };
 
