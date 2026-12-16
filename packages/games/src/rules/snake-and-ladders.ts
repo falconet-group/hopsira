@@ -77,6 +77,7 @@ export const snakeAndLadders: TurnRules<SnakeAndLaddersState, SnakeAndLaddersMov
   key: 'snake-and-ladders',
   moveSchema: z.object({ roll: z.literal(true) }).strict(),
   turnSeconds: 20,
+  random: true,
 
   initial: (first) => ({ pos: [0, 0], next: first, last: null, rolls: 0 }),
 

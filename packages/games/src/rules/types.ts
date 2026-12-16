@@ -19,6 +19,8 @@ export interface TurnRules<S, M> {
   moveSchema: z.ZodType<M>;
   /** Time a player has for one move. */
   turnSeconds: number;
+  /** `apply` uses the rng (a die), so a phone cannot show the result before the server sends it. */
+  random?: boolean;
   initial(first: Seat, rng: Rng): S;
   /** Whose move it is. Only asked while `outcome` is null. */
   turn(state: S): Seat;
