@@ -149,3 +149,19 @@ test('2048 shot', async ({ page, request }) => {
   await page.waitForTimeout(500);
   await page.screenshot({ path: `${dir}/18-2048.png`, fullPage: true });
 });
+test('memory match shot', async ({ page, request }) => {
+  const a = await order(request);
+  await page.goto(`/demo/o/${a.guestToken}/games/memory-match`);
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: `${dir}/19-memory-start.png`, fullPage: true });
+  // A game under way: three pairs found, then one miss left showing.
+  const f = (await page.getByTestId('mm').getAttribute('data-faces'))!.split(',').map(Number);
+  const at = (face: number) => f.flatMap((x, i) => (x === face ? [i] : []));
+  const card = (i: number) => page.locator(`[data-testid="mm-card"][data-index="${i}"]`).click();
+  for (const face of [...new Set(f)].slice(0, 3)) for (const i of at(face)) await card(i);
+  const [x, y] = [...new Set(f)].slice(3, 5).map((face) => at(face)[0]!);
+  await card(x!);
+  await card(y!);
+  await page.waitForTimeout(450);
+  await page.screenshot({ path: `${dir}/20-memory-playing.png`, fullPage: true });
+});

@@ -9,7 +9,7 @@ Last updated: 17 December 2026. Branch `claude/games-platform-cb1ae2`, pull requ
 | 1 | Inspection | Done (report below) |
 | 2 | Shared game platform: library, launcher, shell, registry, multiplayer engine | Done, tested. Tic-Tac-Toe built early as the reference game that proves the platform end to end |
 | 3 | Snake and Ladders, Four in a Row, Snake | Done. All three were new builds (see §1.2). Four in a Row also plays against the computer |
-| 4 | 2048, Memory Match, Minesweeper | 2048 done. Memory Match and Minesweeper not started |
+| 4 | 2048, Memory Match, Minesweeper | 2048 and Memory Match done. Minesweeper not started |
 | 5 | Tic-Tac-Toe polish, Dots and Boxes | Done. Both playable 1v1 with ElevenLabs sounds and Higgsfield card art |
 | 6 | Integration with order tracking | Core done in phase 2 (order bar, Ready takeover over games, back to order). Real-venue sessions wait for phase 1 of the main roadmap |
 | 7 | QA on real phones | Not started |
@@ -23,13 +23,13 @@ Last updated: 17 December 2026. Branch `claude/games-platform-cb1ae2`, pull requ
 | Snake and Ladders | 1v1 | **Playable.** 10 × 10 board, 9 ladders and 8 snakes; the server rolls the die so no phone can pick its number; reaching or passing 100 wins (no exact roll) and no extra roll on a 6, so a round is about 40 rolls in all; 20 s a roll; same matchmaking, codes, rematch and Ready handling as the other 1v1 games |
 | Snake | Solo | **Playable.** Runs on the phone, no network. Swipe, arrow keys or WASD, optional on-screen arrows; faster every 5 points; walls end the game unless "go through walls" is ticked; best score kept on the phone for each wall rule; pauses for the Ready alert and when the page is hidden |
 | 2048 | Solo | **Playable.** Runs on the phone, no network. 4 × 4, swipe, arrow keys or WASD; tiles slide and merge with short animations; reaching 2048 shows a banner and the game can go on; best score and the game in progress kept on the phone; "New game" asks once more before throwing points away; takes no moves while the Ready alert shows |
-| Memory Match | Solo | Planned, phase 4 |
+| Memory Match | Solo | **Playable.** Runs on the phone, no network. Kolay 6 pairs, Orta 8, Zor 10; cards show ten brand shapes (the venue's own product photos once venues can upload them); a missed pair turns back by itself or on the next tap; moves and a clock that stops for the Ready alert; fewest moves kept per level; the game in progress kept on the phone |
 | Minesweeper | Solo | Planned, phase 4 |
 | Dots and Boxes | 1v1 | **Playable.** 4 × 4 boxes, 20 s a move, closing a box gives another turn; same matchmaking, codes, rematch and Ready handling as Tic-Tac-Toe |
 
 ## Tests
 
-92 automatic game tests pass: 60 rules and computer-opponent tests (`packages/games`), 17 API tests (`apps/api/test/games.test.ts`), 15 browser tests (`tests/e2e/games.spec.ts`, `2048.spec.ts`, `dots-and-boxes.spec.ts`, `four-in-a-row.spec.ts`, `snake.spec.ts`, `snake-and-ladders.spec.ts`). The existing demo and landing browser tests still pass with the guest page rebuilt as a layout. Details and the real-phone checklist: `game-testing.md`. Screenshots: `screenshots/`.
+104 automatic game tests pass: 69 rules and computer-opponent tests (`packages/games`), 17 API tests (`apps/api/test/games.test.ts`), 18 browser tests (`tests/e2e/games.spec.ts`, `2048.spec.ts`, `memory-match.spec.ts`, `dots-and-boxes.spec.ts`, `four-in-a-row.spec.ts`, `snake.spec.ts`, `snake-and-ladders.spec.ts`). The existing demo and landing browser tests still pass with the guest page rebuilt as a layout. Details and the real-phone checklist: `game-testing.md`. Screenshots: `screenshots/`.
 
 ## Known bugs
 
@@ -39,6 +39,7 @@ None open. Not yet tested on real phones.
 
 - Real venues, branches and order tokens (main roadmap phase 1). Until then every guest belongs to the demo venue, so matchmaking pairs any two demo guests. Branch isolation is enforced and tested at the server with two test branches.
 - Redis for rooms and the event bus (main roadmap phase 1). Rooms live in the API process's memory: one API process only, and a restart ends running games.
+- Memory Match card photos: spec 11 §5 wants the venue's own product photos on the cards. Venues cannot upload photos yet (main roadmap), so every venue gets the brand shapes for now.
 
 ## Required manual actions (founder)
 
@@ -56,7 +57,7 @@ None open. Not yet tested on real phones.
 
 1. Phase 3 is done: Four in a Row, Snake, Snake and Ladders. Snake and Ladders has no computer opponent yet; with no choices to make it would be easy to add if wanted.
 2. Snake: the spec asks for 60 fps on a mid-range Android (a Playwright trace with the CPU slowed 4 times). Not measured yet; the board is one canvas redrawn only when the snake moves, so it should be light.
-3. Phase 4: Memory Match, Minesweeper (2048 is done).
+3. Phase 4: Minesweeper (2048 and Memory Match are done).
 4. Sounds and card art for every game already exist.
 
 ---
