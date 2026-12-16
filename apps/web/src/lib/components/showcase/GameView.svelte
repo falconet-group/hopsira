@@ -5,12 +5,12 @@
   import BrandMark from './BrandMark.svelte';
   import MiniBoard from './MiniBoard.svelte';
 
-  let { m, number, clock, progress }: { m: Messages; number: number; clock: string; progress: number } = $props();
+  let { m, number, clock, progress, brand }: { m: Messages; number: number; clock: string; progress: number; brand?: import('$lib/showcase').ShowcaseBrand } = $props();
 </script>
 
 <div class="pane playing">
   <div class="top">
-    <BrandMark />
+    <BrandMark {brand} />
     <span class="mini">
       <svg viewBox="0 0 100 100">
         <circle class="track" cx="50" cy="50" r="40" />

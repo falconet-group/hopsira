@@ -5,7 +5,8 @@
   // falls back and the next section slides over it (--out, see lib/scroll.ts).
   import { onMount } from 'svelte';
   import type { Locale, Messages } from '@hopsira/i18n';
-  import { SHOWCASE_BRAND as brand, type ShowState } from '$lib/showcase';
+  import { HOPSIRA_BRAND as brand, type ShowState } from '$lib/showcase';
+  import appIcon from '../../../../../../brand/logo/hopsira-app-icon.svg?raw';
   import { scrub } from '$lib/scroll';
   import HandPhone from '../showcase/HandPhone.svelte';
   import VenueScreen from '../showcase/VenueScreen.svelte';
@@ -35,11 +36,11 @@
   </h1>
 
   <div class="stage" aria-hidden="true" style:--brand={brand.color} style:--on-brand={brand.onColor}>
-    <div class="phone"><HandPhone><VenueScreen {m} {locale} {view} live /></HandPhone></div>
+    <div class="phone"><HandPhone><VenueScreen {m} {locale} {view} {brand} live /></HandPhone></div>
     <span class="tile t1" style:--n="0" style:--k="-150px">
       <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.3 16a1 1 0 0 0 .9 1.5h13.6a1 1 0 0 0 .9-1.5L18 12.6V9a6 6 0 0 0-6-6Zm-2.2 16a2.3 2.3 0 0 0 4.4 0Z" /></svg>
     </span>
-    <span class="tile t2" style:--n="1" style:--k="-90px"><b class="mark">{brand.name}</b></span>
+    <span class="tile t2 icon" style:--n="1" style:--k="-90px">{@html appIcon}</span>
     <span class="tile t3" style:--n="2" style:--k="-220px">
       <svg viewBox="0 0 24 24" class="star"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9Z" /></svg>
     </span>
@@ -174,9 +175,12 @@
   .tile .star {
     fill: var(--orange);
   }
-  .mark {
-    color: var(--brand);
-    letter-spacing: -0.03em;
+  .tile.icon {
+    overflow: hidden;
+    background: none;
+  }
+  .tile.icon :global(svg) {
+    width: 100%;
   }
   .t1 {
     left: -34%;

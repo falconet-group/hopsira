@@ -11,7 +11,9 @@
   <div class="screen">
     {@render children?.()}
     <span class="island"></span>
+    <span class="glass"></span>
   </div>
+  <span class="rim"></span>
 </div>
 
 <style>
@@ -29,8 +31,8 @@
     width: 179.23%;
     max-width: none;
     height: auto;
-    /* The photo's white backdrop disappears into the white card. */
-    mix-blend-mode: multiply;
+    /* The photo is cut out, so it can cast a real shadow on whatever is behind it. */
+    filter: drop-shadow(0 26px 34px rgb(20 20 60 / 0.22)) drop-shadow(0 4px 8px rgb(20 20 60 / 0.14));
     /* A parent may fade the wrist out where the photo's lower edge would show. */
     mask-image: var(--hand-mask, none);
     pointer-events: none;
@@ -46,6 +48,29 @@
     border-radius: 10.75% / 5.33%;
     background: var(--white);
     container-type: size;
+  }
+  /* Glass over the display: a faint diagonal reflection and a dark line where it meets the bezel. */
+  .glass {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(118deg, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0.05) 22%, rgb(255 255 255 / 0) 38%);
+    box-shadow:
+      inset 0 0 0 1px rgb(0 0 0 / 0.55),
+      inset 0 0 6px rgb(0 0 0 / 0.22);
+    pointer-events: none;
+  }
+  /* Light catching the metal band along the top of the phone, above where the hand holds it. */
+  .rim {
+    position: absolute;
+    inset: 0;
+    border-radius: 13.4% / 6.8%;
+    box-shadow:
+      inset 0 1.5px 0 rgb(255 255 255 / 0.5),
+      inset 1px 0 0 rgb(255 255 255 / 0.22),
+      inset -1px 0 0 rgb(255 255 255 / 0.22);
+    mask-image: linear-gradient(#000 0%, #000 9%, transparent 20%);
+    pointer-events: none;
   }
   .island {
     position: absolute;

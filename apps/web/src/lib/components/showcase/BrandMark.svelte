@@ -1,11 +1,13 @@
 <script lang="ts">
   // The venue's logo, top left of every screen. The official file when one is set in
   // lib/showcase.ts; until then the name as heavy italic text. No logo artwork is drawn here.
-  import { SHOWCASE_BRAND as brand } from '$lib/showcase';
+  import { SHOWCASE_BRAND, type ShowcaseBrand } from '$lib/showcase';
+
+  let { brand = SHOWCASE_BRAND }: { brand?: ShowcaseBrand } = $props();
 </script>
 
 {#if brand.logo}
-  <img class="bm" src={brand.logo} alt="" width="221" height="70" />
+  <img class="bm" src={brand.logo} alt="" />
 {:else}
   <span class="bm text">{brand.name}</span>
 {/if}
