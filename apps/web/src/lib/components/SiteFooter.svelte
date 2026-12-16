@@ -5,9 +5,10 @@
   import Logo from './Logo.svelte';
 
   let { m, locale }: { m: Messages; locale: Locale } = $props();
-  // Hopsira's Instagram page. Until the address is set (PUBLIC_INSTAGRAM_URL) the icon is shown
-  // dimmed and is not a link, so the site never points at an account that is not ours.
-  const raw = import.meta.env.PUBLIC_INSTAGRAM_URL ?? '';
+  // Hopsira's Instagram page (address given by the founders, 16 Dec 2026). PUBLIC_INSTAGRAM_URL
+  // can override it. If the address is not a plain Instagram profile link, the icon is shown
+  // dimmed and is not a link.
+  const raw = import.meta.env.PUBLIC_INSTAGRAM_URL || 'https://www.instagram.com/hopsira.tr/';
   const insta = /^https:\/\/(www\.)?instagram\.com\/[\w.]+\/?$/.test(raw) ? raw : '';
 </script>
 

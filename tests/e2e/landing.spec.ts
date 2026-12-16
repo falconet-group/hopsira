@@ -60,12 +60,10 @@ test('legal pages are marked as drafts', async ({ page }) => {
   }
 });
 
-test('hero phone wears Hopsira branding; footer credits the group and holds the Instagram icon', async ({ page }) => {
+test('hero phone wears Hopsira branding; footer credits the group and links to Instagram', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.hero img[src="/brands/hopsira-logo.svg"]')).toHaveCount(1);
   await expect(page.locator('.hero img[src*="kfc"]')).toHaveCount(0);
   await expect(page.locator('footer')).toContainText('Powered by TheFalconetGroup');
-  // No Instagram address is configured in the test build, so the icon must not be a link.
-  await expect(page.getByTestId('instagram-placeholder')).toBeVisible();
-  await expect(page.getByTestId('instagram-link')).toHaveCount(0);
+  await expect(page.getByTestId('instagram-link')).toHaveAttribute('href', 'https://www.instagram.com/hopsira.tr/');
 });
