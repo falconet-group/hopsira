@@ -11,10 +11,10 @@ test('Turkish landing shows the promise, lira prices and honest labels', async (
   await expect(page.getByTestId('plan-enterprise')).toContainText('Teklif ile');
   // Order tracking, the Ready alert and the games are built; the three planned parts say "soon".
   // The loyalty card design section is marked "soon" as well.
-  await expect(page.getByText('Yakında', { exact: true })).toHaveCount(4);
+  await expect(page.getByText('Yakında', { exact: true })).toHaveCount(0);
   await expect(page.getByTestId('loyalty-section')).toContainText('Tasarım örneği');
   await expect(page.getByTestId('feature-track')).toContainText('Bugün hazır');
-  await expect(page.getByTestId('feature-loyalty')).toContainText('Yakında');
+  await expect(page.getByTestId('feature-loyalty')).not.toContainText('Bugün hazır');
   await expect(page.getByTestId('feature-games')).toContainText('Bugün hazır');
   await expect(page.getByTestId('feature-pos')).toHaveCount(0);
   await expect(page.getByTestId('feature-kds')).toHaveCount(0);

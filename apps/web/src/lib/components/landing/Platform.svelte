@@ -1,6 +1,6 @@
 <script lang="ts">
   // The platform in six cards, each with a small moving picture. Order tracking, the Ready alert
-  // and the games are built; the other three are planned and carry the "soon" badge.
+  // and the games are built and say so; the other three are planned and carry no badge (founders' decision).
   import type { Messages } from '@hopsira/i18n';
   import { reveal, tilt } from '$lib/motion';
   import { scrub } from '$lib/scroll';
@@ -25,7 +25,7 @@
       <li class="tile lift" class:live={live(kinds[i])} use:reveal={{ delay: (i % 3) * 90 }} use:tilt data-testid="feature-{kinds[i]}">
         <div class="pic"><FeatureArt kind={kinds[i] ?? 'track'} {m} /></div>
         <div class="txt">
-          <span class="pill state" class:on={live(kinds[i])}>{live(kinds[i]) ? m.platform.live : m.soon.badge}</span>
+          {#if live(kinds[i])}<span class="pill state on">{m.platform.live}</span>{/if}
           <h3>{f.title}</h3>
           <p>{f.text}</p>
         </div>

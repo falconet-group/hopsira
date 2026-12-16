@@ -1,6 +1,6 @@
 <script lang="ts">
   // The loyalty card, shown as a design: a large card and the same card on the guest's phone.
-  // It is not built yet, so the section carries the "soon" badge and says it is an example.
+  // It is not built yet; the section says it is a design example.
   import type { Messages } from '@hopsira/i18n';
   import { reveal, tilt } from '$lib/motion';
   import { scrub } from '$lib/scroll';
@@ -14,7 +14,6 @@
 
 <section id="loyalty" class="loyalty card wrap rise" use:scrub data-testid="loyalty-section">
   <div class="txt" use:reveal>
-    <span class="pill soon">{m.soon.badge}</span>
     <h2><span class="draw">{m.loyalty.title}</span></h2>
     <p class="lead">{m.loyalty.sub}</p>
     <p class="note">{m.loyalty.sample}</p>
@@ -50,11 +49,6 @@
     display: grid;
     gap: var(--s3);
     justify-items: start;
-  }
-  .soon {
-    background: var(--orange-tint);
-    font-size: 12px;
-    padding: 3px 10px;
   }
   h2 {
     font-size: clamp(30px, 4.4vw, 56px);

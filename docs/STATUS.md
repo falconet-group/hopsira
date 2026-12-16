@@ -61,6 +61,7 @@ Last updated: 16 December 2026.
   - Open: the games are marked as built on the landing page, but they reach `main` only when the games pull request is merged. Made-up reviews were requested and not added; the three review cards are still marked placeholders. The new wording in AR/RU/DE needs a native check.
   - Games pull request merged into `main` (17 December 2026, merge commit a02f09d): all eight games are on the guest order page. Combined with the founder edits: 79 rule, 28 server and 34 browser tests pass.
   - Loyalty card, design only (17 December 2026): a Hopsira-branded stamp card (navy card, orange h stamps, 5 of 8, gift on the last slot) in its own landing section after the platform cards, large and inside a phone. Marked "Yakında" and labelled a design example; nothing is stored. The reward line ("8. damgada içeceğin bizden") is example wording. The working version is not built.
+  - "Yakında" badges removed from the landing page at the founder's request (17 December 2026). Built parts still say "Bugün hazır"; loyalty, rewards and reports carry no badge although they are not built. The loyalty section still says it is a design example.
   - Footer: "Powered by TheFalconetGroup" and an Instagram icon. The icon links to https://www.instagram.com/hopsira.tr/ and opens in a new tab.
   - Hover feedback on buttons, cards and footer links. Footer has page navigation. No social icons: Hopsira has no social accounts to link to yet.
   - Lighthouse after this change: landing pages 92 to 94 performance, 100 accessibility.
