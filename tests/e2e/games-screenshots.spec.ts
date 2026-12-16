@@ -69,3 +69,18 @@ test('dots and boxes shots', async ({ context, request }) => {
   const mover = (await pa.getByTestId('turn').getAttribute('data-mine')) === 'true' ? pa : pb;
   await mover.screenshot({ path: `${dir}/12-dots-and-boxes.png`, fullPage: true });
 });
+test('four in a row shots', async ({ page, request }) => {
+  const a = await order(request);
+  await page.goto(`/demo/o/${a.guestToken}/games/four-in-a-row`);
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: `${dir}/13-four-in-a-row-lobby.png`, fullPage: true });
+  await page.locator('[data-testid="level"][data-level="medium"]').click();
+  const col = (c: number) => page.locator(`[data-testid="c4-col"][data-col="${c}"]`);
+  for (const c of [3, 2, 4, 3]) {
+    await expect(page.getByTestId('turn')).toHaveAttribute('data-mine', 'true', { timeout: 8000 });
+    await col(c).click();
+  }
+  await expect(page.getByTestId('turn')).toHaveAttribute('data-mine', 'true', { timeout: 8000 });
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: `${dir}/14-four-in-a-row-computer.png`, fullPage: true });
+});

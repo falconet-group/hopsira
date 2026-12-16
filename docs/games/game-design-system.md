@@ -28,6 +28,10 @@ Arabic is right to left: the order bar, the player bar and the lobby mirror; the
 
 Dots and Boxes marks each player twice: by colour (orange, navy) and by shape (a round mark for the first seat, a square one for the second), on the lines they draw, the boxes they win and in the player bar. Closing a box shows "Kutu senin, bir daha!" because getting another turn is the heart of the game.
 
+Four in a Row follows spec 11 §4.0 in Hopsira's own look: a navy frame with round holes, orange discs and white discs. The white disc has a small orange dot (the hopping dot of the logo), so the two discs differ in shape, not only colour; in the player bar they show as ● and ◉. Tap anywhere in a column; on a computer, ←/→ choose a column and Enter drops. A faint ghost disc shows where yours will land, discs fall with a small bounce, and the winning four get an outline and hop twice. No bounce or hop with reduced motion. On a 360 px phone each column is about 44 px wide.
+
+Against the computer the lobby shows three level buttons (Kolay, Orta, Zor) between "Find opponent" and the friend code. The opponent is called "Bilgisayar", the bar says "Bilgisayar düşünüyor…" while it thinks (at least 0.45 s, so your own disc lands first), there is no turn clock, and "New opponent" becomes "Seviye seç" (back to the levels).
+
 ## 3. Shared components
 
 | Component | Look and behaviour |

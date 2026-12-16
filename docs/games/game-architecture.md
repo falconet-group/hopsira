@@ -30,6 +30,8 @@ Status of each game: `game-development-status.md`. Live play between two phones:
 | `src/registry.ts` | The list of all eight games: key, solo or 1v1, `playable` or `planned`, build phase. Only games marked `playable` can be started; the server refuses the others (`not_playable`). |
 | `src/rules/types.ts` | The `TurnRules` contract every 1v1 game implements (below). |
 | `src/rules/tic-tac-toe.ts` | Tic-Tac-Toe rules. |
+| `src/rules/four-in-a-row.ts` | Four in a Row rules: 7 × 6, discs fall, four in any line wins. |
+| `src/ai/four-in-a-row-ai.ts` | The computer opponent: minimax with alpha-beta pruning; Kolay, Orta, Zor look 2, 4, 6 moves ahead, Kolay also plays a random column 30 % of the time. Pure, so it is unit-tested. |
 | `src/rules/dots-and-boxes.ts` | Dots and Boxes rules: 4 × 4 boxes; the player who closes a box moves again (the engine just asks the rules whose turn it is). |
 | `src/rules/index.ts` | `rulesFor(game)`: which rules belong to which key. |
 | `src/protocol.ts` | The shapes the phone and the server exchange: `RoomView`, requests, error codes, end reasons. Checked with zod on the server. |
@@ -83,10 +85,13 @@ Both are kept 30 days. They are enough for a "today in this venue" leaderboard l
 | `routes/demo/o/[token]/games/[game=game]/+page.svelte` | Opens one game. Unknown keys are a 404 (`params/game.ts`). |
 | `session.svelte.ts` | `GuestSession`: order state, language, sound unlock, Ready ring, ETA. |
 | `sound.ts` | `SoundBus`: short ElevenLabs sound files with a built-in tone as fallback, quiet by default, mute remembered, silent while the Ready card is up. |
-| `room.svelte.ts` | `RoomClient`: one live room on the phone (fetch, follow the room SSE, send moves). |
-| `registry.ts` | Which game component to lazy-load for which key, and each seat's mark and colour. |
+| `room.svelte.ts` | `GameRoom`, what every screen needs from a room; `RoomClient`, a server room on the phone (fetch, follow the room SSE, send moves). |
+| `local-room.svelte.ts` | `LocalRoom`: a room against the computer that runs only on the phone. It builds the same `RoomView` as the server, so the board, player bar and result panel are shared. No turn clock; not remembered across reloads. |
+| `registry.ts` | Which game component to lazy-load for which key, which games have a computer opponent, and each seat's mark and colour. |
 | `components/` | Shared pieces: `OrderBar`, `GameCard`, `GameArt`, `Lobby`, `VersusBar`, `ResultPanel`, `VersusHost`. |
 | `tic-tac-toe/TicTacToe.svelte` | The board for Tic-Tac-Toe. |
+| `four-in-a-row/FourInARow.svelte` | The board for Four in a Row: navy frame, falling discs, ghost disc where yours will land, winning four hop. |
+| `four-in-a-row/computer.ts`, `ai.worker.ts` | Runs the computer's search in a Web Worker; falls back to the main thread if the phone cannot start one. |
 | `dots-and-boxes/DotsAndBoxes.svelte` | The board for Dots and Boxes, with the box score and the "go again" note. |
 
 `VersusHost` runs the whole 1v1 flow for any game: lobby → searching or code → match found → the game's own board → result → rematch or new opponent. A game's component only draws the board and sends moves.

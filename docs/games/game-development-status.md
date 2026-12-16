@@ -8,7 +8,7 @@ Last updated: 16 December 2026. Branch `claude/games-platform-cb1ae2`, not pushe
 |---|---|---|
 | 1 | Inspection | Done (report below) |
 | 2 | Shared game platform: library, launcher, shell, registry, multiplayer engine | Done, tested. Tic-Tac-Toe built early as the reference game that proves the platform end to end |
-| 3 | Snake and Ladders, Four in a Row, Snake | Not started. None of the three existed (see §1.2): they are new builds |
+| 3 | Snake and Ladders, Four in a Row, Snake | Four in a Row done: 1v1 and against the computer. Snake and Ladders and Snake not started (neither existed, see §1.2) |
 | 4 | 2048, Memory Match, Minesweeper | Not started |
 | 5 | Tic-Tac-Toe polish, Dots and Boxes | Done. Both playable 1v1 with ElevenLabs sounds and Higgsfield card art |
 | 6 | Integration with order tracking | Core done in phase 2 (order bar, Ready takeover over games, back to order). Real-venue sessions wait for phase 1 of the main roadmap |
@@ -19,7 +19,7 @@ Last updated: 16 December 2026. Branch `claude/games-platform-cb1ae2`, not pushe
 | Game | Mode | State |
 |---|---|---|
 | Tic-Tac-Toe | 1v1 | **Playable.** Matchmaking, private code, turn timer, rematch, disconnect handling, Ready mid-game, ElevenLabs sounds |
-| Four in a Row | 1v1 | Planned, phase 3. Shown as "Yakında" |
+| Four in a Row | 1v1 and computer | **Playable.** 7 × 6, 30 s a move; quick match, friend code, rematch, Ready handling as the other 1v1 games. Against the computer: Kolay, Orta, Zor (looks 2, 4 or 6 moves ahead), thinks in a Web Worker, needs no network, no turn clock |
 | Snake and Ladders | 1v1 | Planned, phase 3 |
 | Snake | Solo | Planned, phase 3 |
 | 2048 | Solo | Planned, phase 4 |
@@ -29,7 +29,7 @@ Last updated: 16 December 2026. Branch `claude/games-platform-cb1ae2`, not pushe
 
 ## Tests
 
-41 automatic game tests pass: 19 rules tests (`packages/games`), 15 API tests (`apps/api/test/games.test.ts`), 5 browser tests (`tests/e2e/games.spec.ts`, `tests/e2e/dots-and-boxes.spec.ts`). The existing demo and landing browser tests still pass with the guest page rebuilt as a layout. Details and the real-phone checklist: `game-testing.md`. Screenshots: `screenshots/`.
+55 automatic game tests pass: 31 rules and computer-opponent tests (`packages/games`), 17 API tests (`apps/api/test/games.test.ts`), 7 browser tests (`tests/e2e/games.spec.ts`, `dots-and-boxes.spec.ts`, `four-in-a-row.spec.ts`). The existing demo and landing browser tests still pass with the guest page rebuilt as a layout. Details and the real-phone checklist: `game-testing.md`. Screenshots: `screenshots/`.
 
 ## Known bugs
 
@@ -54,7 +54,7 @@ None open. Not yet tested on real phones.
 
 ## Next tasks
 
-1. Phase 3: Four in a Row (computer opponent in a Web Worker, plus 1v1 on the shared engine), Snake, Snake and Ladders.
+1. Phase 3: Snake, Snake and Ladders. Four in a Row is done.
 2. Phase 4: 2048, Memory Match, Minesweeper.
 3. Sounds and card art for every game already exist.
 
