@@ -5,6 +5,10 @@
   import Logo from './Logo.svelte';
 
   let { m, locale }: { m: Messages; locale: Locale } = $props();
+  // Hopsira's Instagram page. Until the address is set (PUBLIC_INSTAGRAM_URL) the icon is shown
+  // dimmed and is not a link, so the site never points at an account that is not ours.
+  const raw = import.meta.env.PUBLIC_INSTAGRAM_URL ?? '';
+  const insta = /^https:\/\/(www\.)?instagram\.com\/[\w.]+\/?$/.test(raw) ? raw : '';
 </script>
 
 <footer>
@@ -13,6 +17,14 @@
     <div>
       <Logo height={24} />
       <p class="tag">Hop! Sıran geldi.</p>
+      {#snippet glyph()}
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" /><circle cx="12" cy="12" r="4.2" /><circle class="dot" cx="17.3" cy="6.7" r="1.1" /></svg>
+      {/snippet}
+      {#if insta}
+        <a class="social" href={insta} rel="noopener" target="_blank" aria-label="Instagram" data-testid="instagram-link">{@render glyph()}</a>
+      {:else}
+        <span class="social off" role="img" aria-label="Instagram" data-testid="instagram-placeholder">{@render glyph()}</span>
+      {/if}
     </div>
     <ul>
       <li><a href="{homeHref(locale)}#how">{m.nav.how}</a></li>
@@ -31,6 +43,7 @@
       <p>{m.footer.draft}</p>
       <p>{m.footer.company}</p>
       <p>© 2026 Hopsira</p>
+      <p class="powered">Powered by <b>TheFalconetGroup</b></p>
     </div>
   </div>
 </footer>
@@ -87,6 +100,45 @@
   }
   :global([dir='rtl']) a:hover {
     translate: -4px 0;
+  }
+  .social {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-top: var(--s3);
+    padding: 0;
+    border-radius: 14px;
+    transition:
+      translate 0.25s ease,
+      background 0.2s,
+      color 0.2s;
+  }
+  .social:hover {
+    background: var(--ink);
+    color: var(--white);
+    translate: 0 -3px;
+  }
+  .social.off {
+    opacity: 0.35;
+  }
+  .social.off:hover {
+    background: none;
+    color: inherit;
+    translate: none;
+  }
+  .social svg {
+    width: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+  }
+  .social .dot {
+    fill: currentColor;
+    stroke: none;
+  }
+  .powered {
+    color: var(--ink);
   }
   .small {
     display: grid;
