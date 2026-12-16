@@ -11,7 +11,7 @@
   let { m, locale }: { m: Messages; locale: Locale } = $props();
   // Real screenshots of the games built for the guest page (static/img/games/README.md). The
   // wording is the platform section's games card, so the two never disagree.
-  const games = ['four', 'ladders', 'dots', 'snake', 'xox'];
+  const games = ['four', 'ladders', 'dots', '2048', 'snake', 'xox'];
   const gamesCopy = $derived(m.platform.items[7]);
 </script>
 
@@ -256,7 +256,7 @@
     border: 5px solid var(--white);
     outline: 1px solid var(--line);
   }
-  /* The wide games tile: wording on one side, the five real boards in a row on the other. */
+  /* The wide games tile: wording on one side, the six real boards in a row on the other. */
   .play {
     grid-column: span 6;
     grid-template-columns: minmax(220px, 1fr) 2.4fr;
@@ -276,7 +276,7 @@
   }
   .shots {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: var(--s3);
   }
   .shots img {
@@ -285,7 +285,7 @@
     height: auto;
     border-radius: 18%;
     box-shadow: 0 8px 20px rgb(20 20 60 / 0.12);
-    rotate: calc((var(--i) - 2) * 1.5deg);
+    rotate: calc((var(--i) - 2.5) * 1.5deg);
     transition: transform 0.3s ease;
   }
   .shots img:hover {
@@ -307,7 +307,8 @@
       grid-template-columns: 1fr;
     }
     .shots {
-      gap: var(--s2);
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--s3);
     }
     .zero {
       min-height: 0;
