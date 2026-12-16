@@ -6,6 +6,10 @@ import { memoryBus, type Bus } from './lib/bus.ts';
 import { RateLimiter } from './lib/rate-limit.ts';
 import { demoRoutes } from './modules/demo/routes.ts';
 import { DemoError, DemoService } from './modules/demo/service.ts';
+import { GameError, RoomEngine, type EngineOptions } from './modules/games/engine.ts';
+import { demoGuestResolver, type GuestResolver } from './modules/games/identity.ts';
+import { GameResults } from './modules/games/results.ts';
+import { gameRoutes } from './modules/games/routes.ts';
 import { leadRoutes } from './modules/leads/routes.ts';
 
 /** Tokens sit in demo URLs: never let them reach the logs. */
@@ -17,9 +21,13 @@ export interface BuildOptions {
   config: Config;
   bus?: Bus;
   logger?: boolean;
+  /** Shorter timers and a fake clock for tests. */
+  games?: EngineOptions;
+  /** Tests replace the demo resolver to simulate guests at different branches. */
+  resolver?: GuestResolver;
 }
 
-export async function buildApp({ db, config, bus = memoryBus(), logger = true }: BuildOptions) {
+export async function buildApp({ db, config, bus = memoryBus(), logger = true, games: gameOpts, resolver: resolverOpt }: BuildOptions) {
   const app = Fastify({
     // The web server on this machine is the only proxy we trust for X-Forwarded-For.
     trustProxy: ['127.0.0.1', '::1'],
@@ -39,6 +47,14 @@ export async function buildApp({ db, config, bus = memoryBus(), logger = true }:
   });
   const limiter = new RateLimiter();
   const demo = new DemoService(db, bus, config.demoTtlMinutes, config.demoReviewUrl);
+  const resolver = resolverOpt ?? demoGuestResolver(demo, bus);
+  const results = new GameResults(db);
+  const engine = new RoomEngine(
+    bus,
+    (id, onReady) => resolver.watchReady(id, onReady),
+    (record) => void results.saveMatch(record).catch((e) => app.log.error(e)),
+    gameOpts,
+  );
 
   app.setErrorHandler((err: FastifyError | Error, req, reply) => {
     if (err instanceof ZodError) {
@@ -46,6 +62,10 @@ export async function buildApp({ db, config, bus = memoryBus(), logger = true }:
       return reply.code(400).send({ error: 'invalid', fields });
     }
     if (err instanceof DemoError) return reply.code(err.status).send({ error: err.code });
+    if (err instanceof GameError) {
+      if (typeof err.extra.retryAfter === 'number') reply.header('retry-after', String(err.extra.retryAfter));
+      return reply.code(err.status).send({ error: err.code, ...err.extra });
+    }
     const status = 'statusCode' in err && err.statusCode ? err.statusCode : 500;
     if (status >= 500) req.log.error(err);
     return reply.code(status).send({ error: status >= 500 ? 'server_error' : 'bad_request' });
@@ -56,6 +76,7 @@ export async function buildApp({ db, config, bus = memoryBus(), logger = true }:
       api.get('/health', async () => ({ ok: true }));
       await demoRoutes(api, { demo, bus, limiter, config });
       await leadRoutes(api, { db, limiter, config });
+      await gameRoutes(api, { engine, resolver, results, limiter, bus });
     },
     { prefix: '/api/v1' },
   );
@@ -63,11 +84,16 @@ export async function buildApp({ db, config, bus = memoryBus(), logger = true }:
   // Background work: scheduled Ready presses and expiry of sandbox orders.
   const due = setInterval(() => demo.runDue().catch((e) => app.log.error(e)), 1000);
   const purge = setInterval(() => demo.purgeExpired().catch((e) => app.log.error(e)), 60_000);
+  // Game timers (turns, disconnects, the Ready pause) and the 30-day clean-up of results.
+  const rooms = setInterval(() => engine.tick(), 1000);
+  const gamePurge = setInterval(() => results.purgeOld().catch((e) => app.log.error(e)), 3_600_000);
   app.addHook('onClose', async () => {
     clearInterval(due);
     clearInterval(purge);
+    clearInterval(rooms);
+    clearInterval(gamePurge);
     limiter.close();
   });
 
-  return { app, demo };
+  return { app, demo, games: { engine, results } };
 }

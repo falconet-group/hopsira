@@ -1,178 +1,60 @@
 <script lang="ts">
-  // Guest page for a demo order (spec 08 §1.2–1.5, spec 10 §3).
-  import { onDestroy, onMount, untrack } from 'svelte';
-  import { page } from '$app/state';
-  import type { DemoOrderState } from '@hopsira/contracts';
-  import { dirOf, fmt, intlTag, loadMessages, type Locale } from '@hopsira/i18n';
-  import { follow, type ConnectionStatus, type Follower } from '@hopsira/realtime-client';
+  // The order screen of the guest page. State and the Ready alert live in the layout.
   import LangSwitcher from '$lib/components/LangSwitcher.svelte';
-  import Takeover from '$lib/components/Takeover.svelte';
   import TrackingCard from '$lib/components/TrackingCard.svelte';
-  import { Alerter, isIos, setReadyFavicon } from '$lib/alert';
+  import GameArt from '$lib/games/components/GameArt.svelte';
+  import { isPlayable } from '$lib/games/registry';
+  import { getSession } from '$lib/games/session.svelte';
+  import { GAMES } from '@hopsira/games';
   import { homeHref } from '$lib/i18n';
 
-  let { data } = $props();
-  const token = page.params.token ?? '';
-  const base = `/api/v1/public/demo/guest/${token}`;
-
-  let locale = $state<Locale>(untrack(() => data.locale));
-  let m = $state(untrack(() => data.m));
-  let order = $state<DemoOrderState | null>(null);
-  let conn = $state<ConnectionStatus>('connecting');
-  let notFound = $state(false);
-  let unlocked = $state(false);
-  let wakeOn = $state(false);
-  let ringing = $state(false);
-  let muted = $state(false);
-  let dismissed = $state(false); // closed by "Geliyorum", before the server confirms
-  let now = $state(Date.now());
-  let ios = $state(false);
-
-  const alerter = new Alerter();
-  let follower: Follower | undefined;
-  let tick: ReturnType<typeof setInterval> | undefined;
-  let rangFor = ''; // readyAt we already rang for
-
-  $effect(() => {
-    document.documentElement.lang = locale;
-    document.documentElement.dir = dirOf(locale);
-  });
-
-  $effect(() => {
-    const o = order;
-    if (!o) return;
-    if (o.status === 'ready') {
-      document.title = fmt(m.guest.readyTabTitle, { number: o.number });
-      setReadyFavicon(true);
-      // Ring once per Ready, unless acknowledged or muted, and only within 2 minutes of it.
-      const fresh = o.readyAt ? Date.now() - Date.parse(o.readyAt) < 120_000 : false;
-      if (!o.acknowledgedAt && !muted && fresh && rangFor !== o.readyAt) {
-        rangFor = o.readyAt ?? '';
-        alerter.startRinging();
-        ringing = true;
-      }
-      if (o.acknowledgedAt && ringing) stopRing();
-    } else {
-      document.title = `${m.guest.order} ${o.number} · ${m.guest.venue}`;
-      setReadyFavicon(false);
-    }
-  });
-
-  function stopRing() {
-    alerter.stopRinging();
-    ringing = false;
-  }
-
-  async function unlock() {
-    const r = await alerter.unlock();
-    unlocked = r.sound;
-    wakeOn = r.wake;
-  }
-
-  // Closes the Ready card at once. keepalive lets the request finish while the review tab opens.
-  async function coming() {
-    dismissed = true;
-    stopRing();
-    const res = await fetch(`${base}/ack`, { method: 'POST', keepalive: true }).catch(() => null);
-    if (res?.ok) order = (await res.json()) as DemoOrderState;
-    else if (res?.status !== 409) dismissed = false; // not recorded: bring the card back to try again
-  }
-
-  function mute() {
-    muted = true;
-    stopRing();
-  }
-
-  const onVisible = async () => {
-    if (document.visibilityState === 'visible') wakeOn = await alerter.resume();
-  };
-
-  onMount(() => {
-    ios = isIos();
-    follower = follow<DemoOrderState>({
-      stateUrl: base,
-      streamUrl: `${base}/stream`,
-      eventTypes: ['order.status', 'order.scheduled', 'order.acknowledged'],
-      onState: (s) => (order = s),
-      onConnection: (c) => (conn = c),
-      onNotFound: () => (notFound = true),
-    });
-    tick = setInterval(() => (now = Date.now()), 1000);
-    document.addEventListener('visibilitychange', onVisible);
-  });
-
-  onDestroy(() => {
-    follower?.stop();
-    clearInterval(tick);
-    alerter.release();
-    setReadyFavicon(false);
-    if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisible);
-  });
-
-  const showTakeover = $derived(order?.status === 'ready' && !order.acknowledgedAt && !dismissed);
-  const etaAt = $derived(order ? Date.parse(order.createdAt) + order.etaSeconds * 1000 : 0);
-  const etaText = $derived(
-    order && order.status !== 'ready' && order.status !== 'completed'
-      ? fmt(m.guest.eta, {
-          time: new Intl.DateTimeFormat(intlTag(locale), { hour: '2-digit', minute: '2-digit' }).format(etaAt),
-        })
-      : null,
-  );
-  const fraction = $derived(order ? Math.max(0, etaAt - now) / (order.etaSeconds * 1000) : 1);
-  const pickLang = async (l: Locale) => {
-    m = await loadMessages(l);
-    locale = l;
-    const u = new URL(location.href);
-    u.searchParams.set('lang', l);
-    history.replaceState(history.state, '', u);
-  };
+  const s = getSession();
+  const m = $derived(s.m);
+  const showGames = $derived(s.order && s.order.status !== 'completed');
+  /** Games that can be played now, one tap from the order screen; the library lists all of them. */
+  const ready = GAMES.filter(isPlayable);
 </script>
-
-<svelte:head>
-  <meta name="description" content={m.guest.demoBanner} />
-  <meta name="robots" content="noindex" />
-</svelte:head>
 
 <div class="page">
   <header>
     <span class="banner">{m.guest.demoBanner}</span>
-    <LangSwitcher {locale} label={m.langLabel} hrefFor={(l) => `?lang=${l}`} onpick={pickLang} />
+    <LangSwitcher locale={s.locale} label={m.langLabel} hrefFor={(l) => `?lang=${l}`} onpick={(l) => s.pickLang(l)} />
   </header>
 
   <main id="main">
-    {#if notFound}
+    {#if s.notFound}
       <div class="box" role="alert">
         <p>{m.guest.notFound}</p>
-        <a class="btn btn-primary" href="{homeHref(locale)}#demo">{m.guest.tryAgain}</a>
+        <a class="btn btn-primary" href="{homeHref(s.locale)}#demo">{m.guest.tryAgain}</a>
       </div>
-    {:else if order?.status === 'completed'}
+    {:else if s.order?.status === 'completed'}
       <div class="box thanks" data-testid="thanks">
         <h1>{m.guest.thanks}</h1>
-        {#if order.reviewUrl}
-          <a class="btn btn-primary" href={order.reviewUrl} target="_blank" rel="noopener noreferrer" data-testid="review"
+        {#if s.order.reviewUrl}
+          <a class="btn btn-primary" href={s.order.reviewUrl} target="_blank" rel="noopener noreferrer" data-testid="review"
             >{m.guest.review}</a
           >
         {:else}
           <p class="tip" data-testid="review-demo">{m.guest.reviewDemoThanks}</p>
         {/if}
         <p>{m.guest.thanksSub}</p>
-        <a class="btn btn-secondary" href="{homeHref(locale)}#contact">{m.nav.cta}</a>
+        <a class="btn btn-secondary" href="{homeHref(s.locale)}#contact">{m.nav.cta}</a>
       </div>
-    {:else if order}
-      <TrackingCard {m} number={order.number} status={order.status} {etaText} {fraction}>
-        {#if unlocked}
-          <p class="unlocked" role="status" data-testid="sound-on">✓ {wakeOn ? m.guest.unlocked : m.guest.unlockedNoWake}</p>
+    {:else if s.order}
+      <TrackingCard {m} number={s.order.number} status={s.order.status} etaText={s.etaText} fraction={s.fraction}>
+        {#if s.unlocked}
+          <p class="unlocked" role="status" data-testid="sound-on">✓ {s.wakeOn ? m.guest.unlocked : m.guest.unlockedNoWake}</p>
         {:else}
-          <button class="btn btn-primary unlock" onclick={unlock} data-testid="unlock">
+          <button class="btn btn-primary unlock" onclick={() => s.unlock()} data-testid="unlock">
             <span class="u1">{m.guest.unlock}</span>
             <span class="u2">{m.guest.unlockSub}</span>
           </button>
         {/if}
-        {#if ios}<p class="tip">{m.guest.iphoneTip}</p>{/if}
-        {#if order.status === 'ready' && !showTakeover}
+        {#if s.ios}<p class="tip">{m.guest.iphoneTip}</p>{/if}
+        {#if s.order.status === 'ready' && !s.showTakeover}
           <p class="unlocked" role="status" data-testid="ack">✓ {m.guest.acknowledged}</p>
-          {#if order.reviewUrl}
-            <a class="btn btn-primary" href={order.reviewUrl} target="_blank" rel="noopener noreferrer" data-testid="review"
+          {#if s.order.reviewUrl}
+            <a class="btn btn-primary" href={s.order.reviewUrl} target="_blank" rel="noopener noreferrer" data-testid="review"
               >{m.guest.review}</a
             >
           {:else}
@@ -181,25 +63,37 @@
         {/if}
       </TrackingCard>
     {/if}
-    {#if conn === 'offline' && !notFound}
+
+    {#if showGames}
+      <a class="games" href={s.href('/games')} data-testid="open-games">
+        <span class="arts" aria-hidden="true">
+          <GameArt game="four-in-a-row" sizes="40px" />
+          <GameArt game="snake" sizes="40px" />
+          <GameArt game="dots-and-boxes" sizes="40px" />
+        </span>
+        <span class="copy">
+          <strong>{s.g.library.entryTitle}</strong>
+          <span>{s.g.library.entrySub}</span>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <nav class="quick" aria-label={s.g.library.entryTitle} data-testid="quick-games">
+        {#each ready as game (game.key)}
+          <a href={s.href(`/games/${game.key}`)} data-testid="quick-game" data-game={game.key}>
+            <GameArt game={game.key} sizes="64px" />
+            <span>{s.g.games[game.key].title}</span>
+          </a>
+        {/each}
+      </nav>
+    {/if}
+
+    {#if s.conn === 'offline' && !s.notFound}
       <p class="offline" role="status">{m.guest.offline}</p>
     {/if}
   </main>
 
   <footer>{m.guest.with}</footer>
 </div>
-
-{#if order && showTakeover}
-  <Takeover
-    {m}
-    number={order.number}
-    pickupPoint={order.pickupPoint}
-    reviewUrl={order.reviewUrl}
-    {ringing}
-    onComing={coming}
-    onMute={mute}
-  />
-{/if}
 
 <style>
   .page {
@@ -261,6 +155,86 @@
   .thanks h1 {
     font-size: 40px;
     font-weight: var(--w-display);
+  }
+  .games {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--s3);
+    padding: var(--s3) var(--s4);
+    border-radius: var(--r-tile);
+    background: var(--ink);
+    color: var(--white);
+    text-decoration: none;
+    transition: transform 120ms ease;
+  }
+  .games:active {
+    transform: scale(0.98);
+  }
+  .arts {
+    display: flex;
+  }
+  /* One row of the ready games; it scrolls sideways when they do not fit. */
+  .quick {
+    display: flex;
+    gap: var(--s2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-top: calc(var(--s2) * -1);
+    padding: var(--s1) 2px var(--s2);
+  }
+  .quick a {
+    flex: 0 0 84px;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: var(--s1);
+    padding: var(--s2) var(--s1);
+    border-radius: var(--r-tile);
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: var(--w-label);
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    scroll-snap-align: start;
+  }
+  .quick a:active {
+    transform: scale(0.97);
+  }
+  .quick :global(.art) {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+  }
+  .arts :global(.art) {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 0 2px var(--ink);
+  }
+  .arts :global(.art + .art) {
+    margin-inline-start: -12px;
+  }
+  .copy {
+    display: grid;
+    gap: 2px;
+    font-size: 14px;
+    color: rgb(255 255 255 / 0.75);
+  }
+  .copy strong {
+    font-size: 17px;
+    color: var(--white);
+  }
+  .go {
+    font-size: 28px;
+    line-height: 1;
+    color: var(--orange);
+  }
+  :global([dir='rtl']) .go {
+    transform: scaleX(-1);
   }
   .offline {
     background: var(--ink);

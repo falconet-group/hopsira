@@ -11,6 +11,8 @@ export interface FollowOptions<S extends { seq: number }> {
   stateUrl: string;
   streamUrl: string;
   eventTypes: string[];
+  /** Event types whose data is the whole state (default: the `order.*` types). */
+  stateEvents?: string[];
   onState: (state: S, source: 'fetch' | 'event' | 'poll') => void;
   onEvent?: (type: string, data: unknown) => void;
   onConnection?: (status: ConnectionStatus) => void;
@@ -31,6 +33,7 @@ export function follow<S extends { seq: number }>(o: FollowOptions<S>): Follower
   const heartbeatTimeout = o.heartbeatTimeoutMs ?? 35_000;
   const offlineAfter = o.offlineAfterMs ?? 10_000;
   const pollMs = o.pollMs ?? 5_000;
+  const stateEvents = o.stateEvents ?? o.eventTypes.filter((t) => t.startsWith('order.'));
 
   let es: EventSource | null = null;
   let seq = 0;
@@ -132,7 +135,7 @@ export function follow<S extends { seq: number }>(o: FollowOptions<S>): Follower
       source.addEventListener(type, (e) => {
         alive();
         const data = JSON.parse((e as MessageEvent).data) as unknown;
-        if (type.startsWith('order.')) accept(data as S, 'event');
+        if (stateEvents.includes(type)) accept(data as S, 'event');
         o.onEvent?.(type, data);
       });
     }
