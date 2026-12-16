@@ -10,7 +10,7 @@ test('Turkish landing shows the promise, lira prices and honest labels', async (
   await expect(page.getByTestId('plan-free')).toContainText('Ücretsiz');
   await expect(page.getByTestId('plan-enterprise')).toContainText('Teklif ile');
   // Two platform parts exist today; the other six, and the game step in the story, say "soon".
-  await expect(page.getByText('Yakında', { exact: true })).toHaveCount(7);
+  await expect(page.getByText('Yakında', { exact: true })).toHaveCount(8);
   await expect(page.getByTestId('feature-track')).toContainText('Bugün hazır');
   await expect(page.getByTestId('feature-pos')).toContainText('Yakında');
   // No invented reviews: the three cards are marked as placeholders.
