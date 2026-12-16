@@ -1,4 +1,5 @@
 @import '@hopsira/ui/tokens.css';
+@import './motion.css';
 
 @font-face {
   font-family: 'Manrope';
@@ -102,6 +103,15 @@ html[lang='ar'] .label {
 
 .btn-primary:hover {
   background: #ff6d3a;
+}
+
+.btn-dark {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.btn-dark:hover {
+  background: #26265c;
 }
 
 .btn-secondary {

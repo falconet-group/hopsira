@@ -1,13 +1,15 @@
-/* Design tokens from brand/kit/tokens.json and spec 13 §2. */
+/* Design tokens from brand/kit/tokens.json and spec 13 §2.
+   Founders, 16 Dec 2026: the website uses dark navy instead of black ink, with cool greys to match. */
 :root {
-  --ink: #111111;
+  --ink: #14143c;
   --orange: #ff5a20;
   --orange-dark: #c93c0b; /* orange text on white or paper */
   --orange-tint: #ffe8de;
   --white: #ffffff;
-  --paper: #f7f6f2;
-  --stone: #e9e6df;
-  --grey: #6b6b66;
+  --paper: #f5f5f9;
+  --stone: #e8e8f0;
+  --grey: #5f6079;
+  --line: rgb(20 20 60 / 0.09);
   --success: #1f7a4d;
   --warning: #b26a00;
   --danger: #b42318;
@@ -31,8 +33,10 @@
   --s8: 64px;
 
   --r-tile: 20px;
+  --r-card: 32px;
   --r-input: 14px;
   --r-pill: 999px;
-  --shadow-sheet: 0 8px 32px rgb(17 17 17 / 0.12);
+  --shadow-sheet: 0 8px 32px rgb(20 20 60 / 0.12);
+  --shadow-card: 0 1px 2px rgb(20 20 60 / 0.04), 0 12px 40px rgb(20 20 60 / 0.06);
   --focus: 0 0 0 2px var(--white), 0 0 0 4px var(--orange-dark);
 }
