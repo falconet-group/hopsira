@@ -104,6 +104,36 @@ test('snake shots', async ({ page, request }) => {
       if (next !== dir) window.dispatchEvent(new KeyboardEvent('keydown', { key: key[next] }));
     }, 25);
   });
-  await expect.poll(async () => Number(await page.getByTestId('snake').getAttribute('data-score')), { timeout: 30_000 }).toBeGreaterThanOrEqual(6);
+  // The simple steering can crash into the snake itself; start again until a game gets to 6.
+  await expect
+    .poll(
+      async () => {
+        if ((await page.getByTestId('snake').getAttribute('data-state')) === 'over') await page.getByTestId('snake-again').click();
+        return Number(await page.getByTestId('snake').getAttribute('data-score'));
+      },
+      { timeout: 60_000 },
+    )
+    .toBeGreaterThanOrEqual(6);
   await page.screenshot({ path: `${dir}/16-snake-playing.png`, fullPage: true });
+});
+test('snake and ladders shots', async ({ context, request }) => {
+  const [a, b] = [await order(request), await order(request)];
+  const [pa, pb] = [await context.newPage(), await context.newPage()];
+  await pa.goto(`/demo/o/${a.guestToken}/games/snake-and-ladders`);
+  await pa.getByTestId('find-opponent').click();
+  await pb.goto(`/demo/o/${b.guestToken}/games/snake-and-ladders`);
+  await pb.getByTestId('find-opponent').click();
+  await expect(pa.getByTestId('sl-board')).toBeVisible();
+  await pa.waitForTimeout(1500);
+  const mine = async (p: Page) => (await p.locator('[data-testid="turn"][data-mine="true"]').count()) > 0;
+  // Eight rolls, then a picture from the phone whose turn it is.
+  for (let i = 0; i < 8 && (await pa.getByTestId('result').count()) === 0; i++) {
+    const p = (await mine(pa)) ? pa : pb;
+    await expect(p.getByTestId('sl-roll')).toBeEnabled({ timeout: 8000 });
+    await p.getByTestId('sl-roll').click();
+    await expect.poll(async () => !(await mine(p)) || (await p.getByTestId('result').count()) > 0, { timeout: 8000 }).toBe(true);
+  }
+  const p = (await mine(pa)) ? pa : pb;
+  await p.waitForTimeout(2500);
+  await p.screenshot({ path: `${dir}/17-snake-and-ladders.png`, fullPage: true });
 });

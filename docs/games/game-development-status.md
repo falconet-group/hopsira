@@ -8,7 +8,7 @@ Last updated: 16 December 2026. Branch `claude/games-platform-cb1ae2`, not pushe
 |---|---|---|
 | 1 | Inspection | Done (report below) |
 | 2 | Shared game platform: library, launcher, shell, registry, multiplayer engine | Done, tested. Tic-Tac-Toe built early as the reference game that proves the platform end to end |
-| 3 | Snake and Ladders, Four in a Row, Snake | Four in a Row done (1v1 and against the computer) and Snake done. Snake and Ladders not started (it did not exist, see §1.2) |
+| 3 | Snake and Ladders, Four in a Row, Snake | Done. All three were new builds (see §1.2). Four in a Row also plays against the computer |
 | 4 | 2048, Memory Match, Minesweeper | Not started |
 | 5 | Tic-Tac-Toe polish, Dots and Boxes | Done. Both playable 1v1 with ElevenLabs sounds and Higgsfield card art |
 | 6 | Integration with order tracking | Core done in phase 2 (order bar, Ready takeover over games, back to order). Real-venue sessions wait for phase 1 of the main roadmap |
@@ -20,7 +20,7 @@ Last updated: 16 December 2026. Branch `claude/games-platform-cb1ae2`, not pushe
 |---|---|---|
 | Tic-Tac-Toe | 1v1 | **Playable.** Matchmaking, private code, turn timer, rematch, disconnect handling, Ready mid-game, ElevenLabs sounds |
 | Four in a Row | 1v1 and computer | **Playable.** 7 × 6, 30 s a move; quick match, friend code, rematch, Ready handling as the other 1v1 games. Against the computer: Kolay, Orta, Zor (looks 2, 4 or 6 moves ahead), thinks in a Web Worker, needs no network, no turn clock |
-| Snake and Ladders | 1v1 | Planned, phase 3 |
+| Snake and Ladders | 1v1 | **Playable.** 10 × 10 board, 9 ladders and 8 snakes; the server rolls the die so no phone can pick its number; reaching or passing 100 wins (no exact roll) and no extra roll on a 6, so a round is about 40 rolls in all; 20 s a roll; same matchmaking, codes, rematch and Ready handling as the other 1v1 games |
 | Snake | Solo | **Playable.** Runs on the phone, no network. Swipe, arrow keys or WASD, optional on-screen arrows; faster every 5 points; walls end the game unless "go through walls" is ticked; best score kept on the phone for each wall rule; pauses for the Ready alert and when the page is hidden |
 | 2048 | Solo | Planned, phase 4 |
 | Memory Match | Solo | Planned, phase 4 |
@@ -29,7 +29,7 @@ Last updated: 16 December 2026. Branch `claude/games-platform-cb1ae2`, not pushe
 
 ## Tests
 
-67 automatic game tests pass: 41 rules and computer-opponent tests (`packages/games`), 16 API tests (`apps/api/test/games.test.ts`), 10 browser tests (`tests/e2e/games.spec.ts`, `dots-and-boxes.spec.ts`, `four-in-a-row.spec.ts`, `snake.spec.ts`). The existing demo and landing browser tests still pass with the guest page rebuilt as a layout. Details and the real-phone checklist: `game-testing.md`. Screenshots: `screenshots/`.
+77 automatic game tests pass: 49 rules and computer-opponent tests (`packages/games`), 17 API tests (`apps/api/test/games.test.ts`), 11 browser tests (`tests/e2e/games.spec.ts`, `dots-and-boxes.spec.ts`, `four-in-a-row.spec.ts`, `snake.spec.ts`, `snake-and-ladders.spec.ts`). The existing demo and landing browser tests still pass with the guest page rebuilt as a layout. Details and the real-phone checklist: `game-testing.md`. Screenshots: `screenshots/`.
 
 ## Known bugs
 
@@ -54,7 +54,7 @@ None open. Not yet tested on real phones.
 
 ## Next tasks
 
-1. Phase 3: Snake and Ladders. Four in a Row and Snake are done.
+1. Phase 3 is done: Four in a Row, Snake, Snake and Ladders. Snake and Ladders has no computer opponent yet; with no choices to make it would be easy to add if wanted.
 2. Snake: the spec asks for 60 fps on a mid-range Android (a Playwright trace with the CPU slowed 4 times). Not measured yet; the board is one canvas redrawn only when the snake moves, so it should be light.
 3. Phase 4: 2048, Memory Match, Minesweeper.
 4. Sounds and card art for every game already exist.

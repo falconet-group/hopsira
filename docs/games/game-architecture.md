@@ -31,6 +31,7 @@ Status of each game: `game-development-status.md`. Live play between two phones:
 | `src/rules/types.ts` | The `TurnRules` contract every 1v1 game implements (below). |
 | `src/rules/tic-tac-toe.ts` | Tic-Tac-Toe rules. |
 | `src/rules/four-in-a-row.ts` | Four in a Row rules: 7 × 6, discs fall, four in any line wins. |
+| `src/rules/snake-and-ladders.ts` | Snake and Ladders rules: the board (ladders, snakes, zig-zag numbering) and a roll. The die is rolled inside `apply` with the server's random source, so a phone only says "roll". |
 | `src/rules/snake.ts` | Snake rules: step, turn, eat, crash, speed for a score, board size for a screen width. Pure functions; the phone runs them, the server never sees a Snake game. |
 | `src/ai/four-in-a-row-ai.ts` | The computer opponent: minimax with alpha-beta pruning; Kolay, Orta, Zor look 2, 4, 6 moves ahead, Kolay also plays a random column 30 % of the time. Pure, so it is unit-tested. |
 | `src/rules/dots-and-boxes.ts` | Dots and Boxes rules: 4 × 4 boxes; the player who closes a box moves again (the engine just asks the rules whose turn it is). |
@@ -93,6 +94,7 @@ Both are kept 30 days. They are enough for a "today in this venue" leaderboard l
 | `tic-tac-toe/TicTacToe.svelte` | The board for Tic-Tac-Toe. |
 | `four-in-a-row/FourInARow.svelte` | The board for Four in a Row: navy frame, falling discs, ghost disc where yours will land, winning four hop. |
 | `components/SoloHost.svelte` | Hosts any one-player game: loads it, tells it to stop while the Ready alert shows or the page is hidden, and passes the phone's storage for bests. |
+| `snake-and-ladders/SnakeAndLadders.svelte` | The board for Snake and Ladders: squares, ladders and snakes drawn in SVG, the die, and the piece hopping square by square before it climbs or slides. |
 | `snake/Snake.svelte` | Snake: times the steps with `requestAnimationFrame`, draws on one canvas, swipe, keys and the optional arrow pad. |
 | `four-in-a-row/computer.ts`, `ai.worker.ts` | Runs the computer's search in a Web Worker; falls back to the main thread if the phone cannot start one. |
 | `dots-and-boxes/DotsAndBoxes.svelte` | The board for Dots and Boxes, with the box score and the "go again" note. |
