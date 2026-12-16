@@ -1,9 +1,12 @@
 <script lang="ts">
   // Hero in the style of the reference design: a white card with thin circles, a staggered
-  // headline that draws itself in, the phone in the middle and small tiles floating around it.
+  // welcome headline that draws itself in, the phone rising in the middle and small tiles popping
+  // in around it. Everything waits for the opening (--intro). As the visitor scrolls on, the card
+  // falls back and the next section slides over it (--out, see lib/scroll.ts).
   import { onMount } from 'svelte';
   import type { Locale, Messages } from '@hopsira/i18n';
   import { SHOWCASE_BRAND as brand, type ShowState } from '$lib/showcase';
+  import { scrub } from '$lib/scroll';
   import IPhone from '../showcase/IPhone.svelte';
   import VenueScreen from '../showcase/VenueScreen.svelte';
 
@@ -23,36 +26,37 @@
   });
 </script>
 
-<section class="hero card wrap">
+<section class="hero card wrap" use:scrub>
   <div class="circles" aria-hidden="true"></div>
-  <p class="label eyebrow">{m.hero.eyebrow}</p>
+  <p class="label eyebrow rise-in" style:--d="calc(var(--intro) + 0.05s)">{m.hero.eyebrow}</p>
   <h1>
-    <span class="l1"><span class="draw">{m.hero.titleLines[0]}</span></span>
-    <span class="l2"><span class="draw" style:--d="0.3s">{m.hero.titleLines[1]}</span></span>
+    <span class="l1"><span class="draw" style:--d="calc(var(--intro) + 0.1s)">{m.hero.titleLines[0]}</span></span>
+    <span class="l2"><span class="draw" style:--d="calc(var(--intro) + 0.4s)">{m.hero.titleLines[1]}</span></span>
   </h1>
 
   <div class="stage" aria-hidden="true" style:--brand={brand.color} style:--on-brand={brand.onColor}>
     <div class="phone"><IPhone><VenueScreen {m} {locale} {view} live /></IPhone></div>
-    <span class="tile t1 float">
+    <span class="tile t1" style:--n="0" style:--k="-150px">
       <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.3 16a1 1 0 0 0 .9 1.5h13.6a1 1 0 0 0 .9-1.5L18 12.6V9a6 6 0 0 0-6-6Zm-2.2 16a2.3 2.3 0 0 0 4.4 0Z" /></svg>
     </span>
-    <span class="tile t2 float" style:--d="-1.6s"><b class="mark">{brand.name}</b></span>
-    <span class="tile t3 float" style:--d="-3s">
+    <span class="tile t2" style:--n="1" style:--k="-90px"><b class="mark">{brand.name}</b></span>
+    <span class="tile t3" style:--n="2" style:--k="-220px">
       <svg viewBox="0 0 24 24" class="star"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9Z" /></svg>
     </span>
-    <span class="tile t4 float" style:--d="-2.2s"><bdi>{brand.orderNumber}</bdi></span>
+    <span class="tile t4" style:--n="3" style:--k="-60px"><bdi>{brand.orderNumber}</bdi></span>
   </div>
 
-  <div class="left">
+  <div class="left rise-in" style:--d="calc(var(--intro) + 0.9s)">
+    <p class="promise">{m.hero.title}</p>
     <p class="sub">{m.hero.sub}</p>
   </div>
   <div class="right">
-    <p class="proof">{m.hero.proof}</p>
+    <p class="proof rise-in" style:--d="calc(var(--intro) + 1s)">{m.hero.proof}</p>
     <div class="ctas">
-      <a class="btn btn-primary" href="#demo">{m.hero.ctaDemo}</a>
-      <a class="btn btn-dark" href="#contact">{m.hero.ctaRequest}</a>
+      <a class="btn btn-primary pop-in" style:--d="calc(var(--intro) + 1.15s)" href="#demo">{m.hero.ctaDemo}</a>
+      <a class="btn btn-dark pop-in" style:--d="calc(var(--intro) + 1.3s)" href="#contact">{m.hero.ctaRequest}</a>
     </div>
-    <p class="status">{m.hero.status}</p>
+    <p class="status rise-in" style:--d="calc(var(--intro) + 1.4s)">{m.hero.status}</p>
   </div>
 </section>
 
@@ -70,6 +74,11 @@
     column-gap: var(--s5);
     margin-top: var(--s3);
     padding: var(--s7) var(--s6) var(--s6);
+    /* Falls back while the next section slides over it. */
+    translate: 0 calc(var(--out, 0) * 30vh);
+    scale: calc(1 - var(--out, 0) * 0.08);
+    opacity: calc(1 - var(--out, 0) * 0.55);
+    transform-origin: 50% 40%;
   }
   .circles {
     position: absolute;
@@ -77,6 +86,27 @@
     background: repeating-radial-gradient(circle at 50% 64%, transparent 0 139px, var(--line) 139px 140px);
     mask-image: radial-gradient(circle at 50% 64%, #000 25%, transparent 78%);
     pointer-events: none;
+    transform-origin: 50% 64%;
+    animation: circles 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--intro);
+  }
+  @keyframes circles {
+    from {
+      opacity: 0;
+      scale: 0.55;
+    }
+  }
+  .phone {
+    transform: translateY(calc(var(--out, 0) * -90px));
+    animation: phone-up 1.15s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+    animation-delay: calc(var(--intro) + 0.35s);
+  }
+  @keyframes phone-up {
+    from {
+      opacity: 0;
+      translate: 0 38%;
+      rotate: 5deg;
+    }
   }
   .eyebrow {
     grid-area: eyebrow;
@@ -121,6 +151,18 @@
     box-shadow: 0 10px 30px rgb(20 20 60 / 0.14);
     font-weight: 800;
     font-size: clamp(15px, 1.7vw, 22px);
+    /* Pops in after the phone, floats, and drifts at its own speed on scroll. */
+    transform: translateY(calc(var(--out, 0) * var(--k, -100px)));
+    animation:
+      tile-pop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) both,
+      float 5s ease-in-out infinite;
+    animation-delay: calc(var(--intro) + 1s + var(--n) * 0.12s), calc(var(--n) * -1.3s);
+  }
+  @keyframes tile-pop {
+    from {
+      opacity: 0;
+      scale: 0.2;
+    }
   }
   .tile svg {
     width: 46%;
@@ -171,9 +213,14 @@
     text-align: end;
     max-width: 36ch;
   }
+  .promise {
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: var(--w-headline);
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
   .sub {
-    font-size: 18px;
-    font-weight: var(--w-label);
+    color: var(--grey);
   }
   .proof {
     font-weight: var(--w-headline);
@@ -236,6 +283,21 @@
     }
     .t4 {
       right: -20%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero,
+    .phone,
+    .tile {
+      translate: none;
+      scale: none;
+      opacity: 1;
+      transform: none;
+    }
+    .circles,
+    .phone,
+    .tile {
+      animation: none;
     }
   }
 </style>

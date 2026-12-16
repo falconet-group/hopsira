@@ -11,7 +11,7 @@ export const tr = {
   hero: {
     eyebrow: 'Kafe ve restoranlar için QR çağrı sistemi',
     title: 'Sen otur, telefonun seni çağırsın.',
-    titleLines: ['Sen otur,', 'telefonun seni çağırsın.'],
+    titleLines: ['Hopsira’ya', 'hoş geldin.'],
     sub: 'Misafir kasadaki QR kodu okutur ve masasına geçer. Sipariş hazır olunca kendi telefonu çalar. Çağrı cihazı dağıtmak, şarj etmek, kaybetmek yok.',
     proof: 'Uygulama yok · Cihaz yok · Bekleme yok',
     ctaDemo: 'Telefonunu çaldır',

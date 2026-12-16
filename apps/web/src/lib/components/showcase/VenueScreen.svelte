@@ -5,6 +5,7 @@
   import { onMount } from 'svelte';
   import { dirOf, fmt, type Locale, type Messages } from '@hopsira/i18n';
   import { SHOWCASE_BRAND as brand, type ShowState } from '$lib/showcase';
+  import BrandMark from './BrandMark.svelte';
   import GameView from './GameView.svelte';
 
   let { m, locale, view, live = false }: { m: Messages; locale: Locale; view: ShowState; live?: boolean } = $props();
@@ -21,7 +22,7 @@
   const progress = $derived(1 - left / (6 * 60));
 </script>
 
-<div class="vs" class:stripes={brand.stripes} dir={dirOf(locale)} data-state={view} style:--brand={brand.color} style:--on-brand={brand.onColor} style:--brand-dark={brand.dark}>
+<div class="vs" class:stripes={brand.stripes} dir={dirOf(locale)} data-state={view} style:--brand={brand.color} style:--on-brand={brand.onColor} style:--brand-dark={brand.dark} style:--venue-font={brand.font}>
   <div class="bar" dir="ltr">
     <span>9:41</span>
     <span class="sys"><i class="sig"></i><i class="bat"></i></span>
@@ -29,8 +30,8 @@
 
   {#if view === 'enter'}
     <div class="pane enter">
-      <span class="mark big">{brand.name}</span>
-      <p class="h">{m.screen.enterTitle}</p>
+      <div class="top"><BrandMark /></div>
+      <p class="h first">{m.screen.enterTitle}</p>
       <p class="sub">{m.screen.enterHelp}</p>
       <div class="field"><bdi>{brand.orderNumber}</bdi><i class="caret"></i></div>
       <span class="cta">{m.screen.enterCta}</span>
@@ -39,7 +40,7 @@
   {:else if view === 'waiting'}
     <div class="pane waiting">
       <div class="top">
-        <span class="mark">{brand.name}</span>
+        <BrandMark />
         <span class="chip"><small>{m.screen.orderNo}</small><bdi>{brand.orderNumber}</bdi></span>
       </div>
       <p class="h">{m.screen.preparing}<span class="dots"><i></i><i></i><i></i></span></p>
@@ -165,16 +166,11 @@
     letter-spacing: -0.02em;
     direction: ltr;
   }
-  .mark.big {
-    margin-top: 12cqw;
-    height: 20cqw;
-    min-width: 30cqw;
-    font-size: 10cqw;
-    border-radius: 5cqw;
-  }
   .mark.xl {
     background: none;
-    font-size: 13cqw;
+    font-family: var(--venue-font);
+    font-style: italic;
+    font-size: 17cqw;
     height: auto;
   }
   .chip {
@@ -193,12 +189,21 @@
   }
   .chip bdi {
     padding: 0.4cqw 3cqw 1cqw;
-    font-size: 6.4cqw;
+    font-family: var(--venue-font);
+    font-size: 8cqw;
+    line-height: 1;
   }
+  /* Headings, buttons and numbers in the venue's heavy condensed capitals. */
   .h {
-    font-size: 5.6cqw;
+    font-family: var(--venue-font);
+    font-size: 7.4cqw;
     font-weight: 800;
-    letter-spacing: -0.02em;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  .h.first {
+    margin-top: 14cqw;
+    font-size: 9cqw;
   }
   .sub {
     color: var(--grey);
@@ -283,6 +288,7 @@
     font-weight: 800;
     letter-spacing: -0.03em;
     font-variant-numeric: tabular-nums;
+    font-family: var(--venue-font);
   }
   .cta {
     width: 100%;
@@ -292,9 +298,12 @@
     border-radius: 999px;
     background: var(--brand);
     color: var(--on-brand);
-    font-size: 4.6cqw;
     font-weight: 800;
     box-shadow: 0 1.2cqw 0 color-mix(in srgb, var(--brand) 70%, #000);
+    font-family: var(--venue-font);
+    font-size: 6.2cqw;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
   .cta.white {
     margin-top: auto;

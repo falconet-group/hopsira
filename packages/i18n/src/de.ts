@@ -12,7 +12,7 @@ export const de: Messages = {
   hero: {
     eyebrow: 'QR-Abholruf für Cafés und Restaurants',
     title: 'Setz dich. Dein Handy ruft dich.',
-    titleLines: ['Setz dich.', 'Dein Handy ruft dich.'],
+    titleLines: ['Willkommen', 'bei Hopsira'],
     sub: 'Der Gast scannt den QR-Code an der Theke und nimmt Platz. Ist die Bestellung fertig, klingelt sein eigenes Handy. Keine Pager zum Ausgeben, Aufladen oder Verlieren.',
     proof: 'Keine App · Keine Geräte · Kein Warten',
     ctaDemo: 'Lass dein Handy klingeln',

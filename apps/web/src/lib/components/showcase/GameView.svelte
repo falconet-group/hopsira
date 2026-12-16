@@ -2,6 +2,7 @@
   // The game view of the phone illustration. The buzzer shrinks to a chip in the top right
   // corner and keeps counting, so the guest never loses sight of the order.
   import type { Messages } from '@hopsira/i18n';
+  import BrandMark from './BrandMark.svelte';
   import MiniBoard from './MiniBoard.svelte';
 
   let { m, number, clock, progress }: { m: Messages; number: number; clock: string; progress: number } = $props();
@@ -9,7 +10,7 @@
 
 <div class="pane playing">
   <div class="top">
-    <span class="gname">{m.screen.fourInARow}</span>
+    <BrandMark />
     <span class="mini">
       <svg viewBox="0 0 100 100">
         <circle class="track" cx="50" cy="50" r="40" />
@@ -18,6 +19,7 @@
       <span><bdi>{number}</bdi><small dir="ltr">{clock}</small></span>
     </span>
   </div>
+  <p class="gname">{m.screen.fourInARow}</p>
   <div class="boardwrap"><MiniBoard /></div>
   <p class="turn"><i></i>{m.screen.yourTurn}</p>
 </div>
@@ -60,8 +62,13 @@
     stroke-linecap: round;
   }
   .gname {
-    font-size: 5.6cqw;
+    align-self: flex-start;
+    margin-top: 3cqw;
+    font-family: var(--venue-font);
+    font-size: 8cqw;
     font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
   }
   .mini {
     display: flex;
@@ -103,7 +110,6 @@
   }
   .boardwrap {
     width: 100%;
-    margin-top: 8cqw;
   }
   .turn {
     display: flex;

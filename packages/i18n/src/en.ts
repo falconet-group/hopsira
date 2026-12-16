@@ -12,7 +12,7 @@ export const en: Messages = {
   hero: {
     eyebrow: 'QR order calling for cafes and restaurants',
     title: 'Sit down. Your phone will call you.',
-    titleLines: ['Sit down.', 'Your phone will call you.'],
+    titleLines: ['Welcome', 'to Hopsira'],
     sub: 'The guest scans the QR code at the counter and takes a seat. When the order is ready, their own phone rings. No pagers to hand out, charge or lose.',
     proof: 'No app · No devices · No waiting',
     ctaDemo: 'Make your phone ring',

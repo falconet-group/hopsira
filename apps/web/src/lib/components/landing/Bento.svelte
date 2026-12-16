@@ -4,14 +4,15 @@
   import { LANGUAGE_NAMES, LOCALES, type Locale, type Messages } from '@hopsira/i18n';
   import { SHOWCASE_BRAND as brand } from '$lib/showcase';
   import { count, reveal } from '$lib/motion';
+  import { scrub } from '$lib/scroll';
   import IPhone from '../showcase/IPhone.svelte';
   import VenueScreen from '../showcase/VenueScreen.svelte';
 
   let { m, locale }: { m: Messages; locale: Locale } = $props();
 </script>
 
-<section class="bento card wrap" use:reveal>
-  <header>
+<section class="bento card wrap rise" use:scrub>
+  <header use:reveal>
     <h2>
       <span class="draw">{m.bento.title}</span>
       <span class="draw muted" style:--d="0.25s">{m.bento.titleMuted}</span>

@@ -1,101 +1,111 @@
 <script lang="ts">
-  // The example scenario: one order at the showcase venue, step by step. Tapping a step
-  // changes the phone. It advances by itself while on screen, until the visitor picks a step.
+  // The example scenario: one order at the showcase venue, step by step. The scene pins to the
+  // screen and scrolling walks through the four steps while the phone changes; tapping a step
+  // scrolls to it. With reduced motion, or without JavaScript, it is a plain list where a tap
+  // changes the phone.
   import { onMount } from 'svelte';
   import type { Locale, Messages } from '@hopsira/i18n';
   import { SHOWCASE_BRAND as brand, type ShowState } from '$lib/showcase';
   import { reveal } from '$lib/motion';
+  import { docTop, scrollToY, scrub } from '$lib/scroll';
   import IPhone from '../showcase/IPhone.svelte';
   import VenueScreen from '../showcase/VenueScreen.svelte';
   import PillWord from './PillWord.svelte';
 
   let { m, locale }: { m: Messages; locale: Locale } = $props();
   const views: ShowState[] = ['enter', 'waiting', 'playing', 'ready'];
-  const STEP_MS = 4800;
   const GAME_STEP = 2; // games are not built yet: this step carries the "soon" badge
 
   let step = $state(1);
   const view = $derived(views[step] ?? 'waiting');
-  let auto = $state(false);
-  let root: HTMLElement;
-
-  function pick(i: number) {
-    step = i;
-    auto = false;
-  }
+  let pinned = $state(false);
+  let progress = $state(0);
+  let scene = $state<HTMLElement>();
 
   onMount(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let timer: ReturnType<typeof setInterval> | undefined;
-    let stopped = false;
-    const io = new IntersectionObserver(
-      (entries) => {
-        clearInterval(timer);
-        if (stopped) return;
-        auto = entries.some((e) => e.isIntersecting);
-        if (auto) {
-          timer = setInterval(() => {
-            if (!auto) {
-              stopped = true;
-              clearInterval(timer);
-            } else step = (step + 1) % views.length;
-          }, STEP_MS);
-        }
-      },
-      { threshold: 0.35 },
-    );
-    io.observe(root);
-    return () => {
-      io.disconnect();
-      clearInterval(timer);
-    };
+    pinned = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
+
+  function onProgress(p: number) {
+    if (!pinned) return;
+    progress = p;
+    step = Math.min(views.length - 1, Math.floor(p * views.length));
+  }
+
+  function pick(i: number) {
+    if (!pinned || !scene) {
+      step = i;
+      return;
+    }
+    const span = scene.offsetHeight - innerHeight;
+    scrollToY(docTop(scene) + ((i + 0.5) / views.length) * span);
+  }
 </script>
 
-<section class="story card wrap" bind:this={root} use:reveal style:--brand={brand.color} style:--on-brand={brand.onColor}>
-  <header>
+<section class="story card wrap" style:--brand={brand.color} style:--on-brand={brand.onColor} style:--venue-font={brand.font}>
+  <header use:reveal>
+    <span class="stripes pop-in" aria-hidden="true"></span>
     <p class="label eyebrow">{m.kfc.eyebrow}</p>
     <h2>
       <span class="a"><span class="draw">{m.kfc.before}</span></span>
-      <span class="b"><PillWord text={brand.name} tone="brand" />{#if m.kfc.after}<span class="draw" style:--d="0.2s">&nbsp;{m.kfc.after}</span>{/if}</span>
-      <span class="c"><span class="draw" style:--d="0.4s">{m.kfc.last}</span></span>
+      <span class="b"><PillWord text={brand.name} tone="brand" venue />{#if m.kfc.after}<span class="draw" style:--d="0.25s">&nbsp;{m.kfc.after}</span>{/if}</span>
+      <span class="c"><span class="draw" style:--d="0.5s">{m.kfc.last}</span></span>
     </h2>
-    <p class="lead">{m.kfc.lead}</p>
+    <p class="lead rise-in" style:--d="0.7s">{m.kfc.lead}</p>
   </header>
 
-  <div class="body">
-    <ol>
-      {#each m.kfc.steps as s, i (s.title)}
-        <li>
-          <button type="button" class:active={step === i} aria-pressed={step === i} onclick={() => pick(i)} data-testid="story-step-{i}">
-            <span class="no" aria-hidden="true">{i + 1}</span>
-            <span class="t">
-              <b>{s.title}{#if i === GAME_STEP}<span class="pill soon">{m.soon.badge}</span>{/if}</b>
-              <span class="d">{s.text}</span>
-            </span>
-            {#if step === i && auto}<i class="timer" style:--ms="{STEP_MS}ms"></i>{/if}
-          </button>
-        </li>
-      {/each}
-    </ol>
+  <div class="scene" class:pinned bind:this={scene} use:scrub={{ onProgress }}>
+    <div class="stick">
+      <div class="body">
+        <ol>
+          {#each m.kfc.steps as s, i (s.title)}
+            <li>
+              <button type="button" class:active={step === i} class:past={step > i} aria-pressed={step === i} onclick={() => pick(i)} data-testid="story-step-{i}">
+                <span class="no" aria-hidden="true">{i + 1}</span>
+                <span class="t">
+                  <b>{s.title}{#if i === GAME_STEP}<span class="pill soon">{m.soon.badge}</span>{/if}</b>
+                  <span class="d">{s.text}</span>
+                </span>
+              </button>
+            </li>
+          {/each}
+        </ol>
 
-    <div class="phone" role="img" aria-label={m.kfc.alt} data-view={view} data-testid="story-phone">
-      <div aria-hidden="true"><IPhone><VenueScreen {m} {locale} {view} live /></IPhone></div>
+        <div class="phone" role="img" aria-label={m.kfc.alt} data-view={view} data-testid="story-phone">
+          <div aria-hidden="true"><IPhone><VenueScreen {m} {locale} {view} live /></IPhone></div>
+        </div>
+
+        {#key step}
+          <p class="cap" aria-hidden="true">
+            <b>{m.kfc.steps[step]?.title}{#if step === GAME_STEP}<span class="pill soon">{m.soon.badge}</span>{/if}</b>
+            {m.kfc.steps[step]?.text}
+          </p>
+        {/key}
+      </div>
+      <div class="rail" aria-hidden="true"><i style:--p={progress}></i></div>
     </div>
   </div>
 </section>
 
 <style>
   .story {
-    padding: var(--s7) var(--s6);
+    padding: var(--s7) var(--s6) var(--s5);
     display: grid;
-    gap: var(--s7);
+    gap: var(--s6);
   }
   header {
     display: grid;
     gap: var(--s4);
     justify-items: center;
     text-align: center;
+  }
+  /* The venue's stripes, as a small tag above the title. */
+  .stripes {
+    width: 96px;
+    height: 14px;
+    border-radius: 4px;
+    background: repeating-linear-gradient(90deg, var(--brand) 0 8px, var(--white) 8px 16px);
+    box-shadow: 0 0 0 1px var(--line);
   }
   .eyebrow {
     color: var(--orange-dark);
@@ -119,6 +129,20 @@
     max-width: 52ch;
     color: var(--grey);
   }
+
+  /* Pinned: the scene is four screens tall and its content sticks while the steps pass. */
+  .scene.pinned {
+    height: calc(100svh + 3 * 70svh);
+  }
+  .pinned .stick {
+    position: sticky;
+    top: 76px;
+    height: calc(100svh - 92px);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    gap: var(--s3);
+  }
   .body {
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
@@ -133,8 +157,6 @@
     gap: var(--s3);
   }
   button {
-    position: relative;
-    overflow: hidden;
     width: 100%;
     display: flex;
     gap: var(--s4);
@@ -148,14 +170,18 @@
     text-align: start;
     cursor: pointer;
     transition:
-      background 0.3s,
-      box-shadow 0.3s,
-      transform 0.3s;
+      background 0.4s,
+      box-shadow 0.4s,
+      opacity 0.4s,
+      scale 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  .pinned button:not(.active) {
+    opacity: 0.55;
   }
   button.active {
     background: var(--white);
     box-shadow: var(--shadow-sheet);
-    transform: scale(1.015);
+    scale: 1.025;
   }
   .no {
     flex: none;
@@ -166,16 +192,24 @@
     border-radius: 50%;
     background: var(--stone);
     font-weight: var(--w-display);
-    transition: background 0.3s;
+    transition:
+      background 0.3s,
+      color 0.3s;
   }
   .active .no {
-    background: var(--orange);
+    background: var(--brand);
+    color: var(--on-brand);
+  }
+  .past .no {
+    background: var(--ink);
+    color: var(--white);
   }
   .t {
     display: grid;
     gap: 4px;
   }
-  .t b {
+  .t b,
+  .cap b {
     font-size: 19px;
     letter-spacing: -0.02em;
     display: flex;
@@ -192,35 +226,45 @@
     font-size: 12px;
     padding: 3px 10px;
   }
-  .timer {
-    position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    height: 3px;
-    background: var(--orange);
-    transform-origin: left;
-    animation: timer var(--ms) linear both;
-  }
-  :global([dir='rtl']) .timer {
-    transform-origin: right;
-  }
-  @keyframes timer {
-    from {
-      transform: scaleX(0);
-    }
-  }
   .phone {
     justify-self: center;
     width: min(100%, 300px);
   }
+  .pinned .phone {
+    width: min(300px, calc((100svh - 190px) * 0.466));
+  }
+  .cap {
+    display: none;
+  }
+  .rail {
+    display: none;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--stone);
+    overflow: hidden;
+  }
+  .pinned .rail {
+    display: block;
+  }
+  .rail i {
+    display: block;
+    height: 100%;
+    background: var(--brand);
+    transform-origin: left;
+    transform: scaleX(var(--p, 0));
+  }
+  :global([dir='rtl']) .rail i {
+    transform-origin: right;
+  }
+
   @media (max-width: 900px) {
     .story {
-      padding: var(--s6) var(--s4);
-      gap: var(--s6);
+      padding: var(--s6) var(--s4) var(--s4);
+      gap: var(--s5);
     }
     .body {
       grid-template-columns: 1fr;
-      gap: var(--s5);
+      gap: var(--s4);
     }
     .phone {
       order: -1;
@@ -231,6 +275,52 @@
     }
     .c {
       margin-inline-start: 0.6em;
+    }
+    /* Pinned on a phone: the handset, a row of step numbers, and the current step's text. */
+    .pinned .body {
+      justify-items: center;
+      gap: var(--s3);
+    }
+    .pinned .phone {
+      width: min(62vw, 260px, calc((100svh - 330px) * 0.466));
+    }
+    .pinned ol {
+      grid-auto-flow: column;
+      gap: var(--s3);
+    }
+    .pinned button {
+      padding: 6px;
+      border-radius: 50%;
+      opacity: 1;
+    }
+    .pinned .t {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .pinned .cap {
+      display: grid;
+      gap: 4px;
+      min-height: 104px;
+      align-content: start;
+      text-align: center;
+      justify-items: center;
+      color: var(--grey);
+      font-size: 14px;
+      animation: cap-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .pinned .cap b {
+      color: var(--ink);
+      font-size: 18px;
+      justify-content: center;
+    }
+  }
+  @keyframes cap-in {
+    from {
+      opacity: 0;
+      translate: 0 12px;
     }
   }
 </style>
