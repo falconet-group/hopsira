@@ -2,8 +2,9 @@ import { defineConfig, devices } from '@playwright/test';
 
 // E2E runs against the production build on separate ports, with a throwaway in-memory database.
 // Uses the Chrome already installed on this PC (no browser download to C:).
-const WEB = 3100;
-const API = 3101;
+// E2E_WEB_PORT / E2E_API_PORT let two checkouts run their tests at the same time.
+const WEB = Number(process.env.E2E_WEB_PORT) || 3100;
+const API = Number(process.env.E2E_API_PORT) || 3101;
 /** Never fetched: the demo test answers it locally (tests/e2e/demo.spec.ts). */
 export const REVIEW_URL = 'https://g.page/r/hopsira-e2e/review';
 
