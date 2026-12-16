@@ -1,12 +1,14 @@
 <script lang="ts">
   import type { Locale, Messages } from '@hopsira/i18n';
   import { docHref } from '$lib/i18n';
+  import { reveal } from '$lib/motion';
   import Logo from './Logo.svelte';
 
   let { m, locale }: { m: Messages; locale: Locale } = $props();
 </script>
 
 <footer>
+  <div class="wrap big" use:reveal><div class="draw"><Logo fluid /></div></div>
   <div class="wrap grid">
     <div>
       <Logo height={24} />
@@ -28,9 +30,23 @@
 
 <style>
   footer {
-    margin-top: var(--s8);
+    margin-top: var(--s7);
     padding: var(--s7) 0;
-    border-top: 1px solid var(--stone);
+    display: grid;
+    gap: var(--s7);
+  }
+  .big {
+    max-width: 780px;
+    margin-inline: auto;
+    padding-inline: var(--s4);
+  }
+  .big .draw {
+    display: block;
+    animation-duration: 1.3s;
+  }
+  .big .draw::after {
+    animation-duration: 1.3s;
+    height: 4px;
   }
   .grid {
     display: grid;

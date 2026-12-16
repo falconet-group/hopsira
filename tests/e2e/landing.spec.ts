@@ -12,6 +12,24 @@ test('Turkish landing shows the promise, lira prices and honest labels', async (
   await expect(page.getByTestId('whatsapp-placeholder')).toHaveAttribute('aria-disabled', 'true');
 });
 
+test('the example story changes the phone when a step is tapped', async ({ page }) => {
+  await page.goto('/');
+  const phone = page.getByTestId('story-phone');
+  await page.getByTestId('story-step-0').click();
+  await expect(phone).toHaveAttribute('data-view', 'enter');
+  await expect(phone).toContainText('Sipariş numaran?');
+  // While a game is open the buzzer stays as a chip, still counting, with the order number.
+  await page.getByTestId('story-step-2').click();
+  await expect(phone).toHaveAttribute('data-view', 'playing');
+  await expect(phone.locator('.mini')).toContainText('112');
+  await expect(page.getByTestId('story-step-2')).toContainText('Yakında');
+  await page.getByTestId('story-step-3').click();
+  await expect(phone).toContainText('Hop! Sıran geldi.');
+  // Picking a step stops the automatic advance.
+  await page.waitForTimeout(5500);
+  await expect(phone).toHaveAttribute('data-view', 'ready');
+});
+
 test('Arabic is right-to-left and other languages have their own URL', async ({ page }) => {
   await page.goto('/ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
