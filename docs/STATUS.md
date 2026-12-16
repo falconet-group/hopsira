@@ -25,6 +25,15 @@ Last updated: 16 December 2026.
   - Checks: 10 API tests and 10 Playwright browser tests pass. Lighthouse on a throttled phone: performance 92–98, accessibility 100 (`docs/testing/lighthouse-2026-12-16.md`).
   - Screenshots in `docs/testing/phase0-screenshots/`.
   - How to run it: `README.md`, "Run Hopsira on this PC".
+- **Google review after Ready** (16 December 2026): "Geliyorum" on the Ready alert closes it and opens the venue's Google review page; the button is also on the thank-you screen. Spec G-14a.
+- **Landing page redesign** (16 December 2026), in the style of the founders' reference video:
+  - White rounded cards with thin circles, headlines that draw themselves in, a tilted highlighted word with pulsing rings, cards that rise in on scroll, a counting number, a big footer wordmark.
+  - Colours: Hop Orange with dark navy instead of black, and cool greys (`packages/ui/src/tokens.css`). The brand kit in `brand/` still says black ink.
+  - An iPhone drawn in code shows the guest screen as a venue would brand it: order number chip, ring, countdown, "Hazır olunca haber ver", games, and the Ready alert.
+  - Example scenario "Bir KFC siparişi, baştan sona": four steps; tapping a step changes the phone. While a game is open the buzzer stays as a chip in the top right corner.
+  - The example venue is set in one file, `apps/web/src/lib/showcase.ts`. Its red, white, black and stripes follow the KFC brand board the founders supplied. KFC appears as a name in red text only; no logo artwork.
+  - Screenshots: `docs/testing/redesign-screenshots/`. Lighthouse on the three landing pages after the redesign: performance 96 to 97, accessibility 100.
+  - Games on the page are an illustration and carry a "Yakında" badge. The playable game is phase 3.
 
 ## In progress
 
@@ -37,6 +46,12 @@ Last updated: 16 December 2026.
 - Ask a mali müşavir Q1 (is Çağrı outside VUK 483?) and the questions in `docs/research/research-turkiye-pos.md` §9. Needed before selling Çağrı.
 - Start talks with ÖKC vendors (Pavo, Beko/Token, Hugin, PAX, Ingenico). Needed before Kasa.
 - Domain and hosting decision (D9). Needed before the landing page goes public.
+- **KFC on the website.** The page uses KFC's name as an example scenario. Before the site goes public:
+  - KFC's written permission to use its name and logo (normally a clause in the contract).
+  - The official logo file from KFC's brand kit, to replace the red text.
+  - Until both exist, keep the site private, or change the example venue in `apps/web/src/lib/showcase.ts`.
+- Approve two Higgsfield images (about 2 credits each for 2 variants): a hand holding an iPhone for the hero, and a restaurant scene. Prompts are written; nothing has been generated.
+- Decide whether the brand kit moves to dark navy too, or only the website.
 - Phase 0 inputs:
   - The WhatsApp Business number for the contact button.
   - Company name, address and MERSİS number for the footer and the legal pages.
