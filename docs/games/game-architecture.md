@@ -1,0 +1,101 @@
+# Games: architecture
+
+How the mini-games are put together, in plain words first and then file by file.
+Status of each game: `game-development-status.md`. Live play between two phones: `multiplayer-system.md`.
+
+## 1. The idea in one picture
+
+```
+ guest phone (SvelteKit page)                         API (Fastify)
+ ┌───────────────────────────────┐                    ┌──────────────────────────────┐
+ │ /demo/o/[token]  (layout)     │  order SSE         │ demo module (orders, Ready)  │
+ │  GuestSession: order, sound,  │◄───────────────────│                              │
+ │  Ready alert, language        │                    │ games module                 │
+ │   ├─ order screen             │  POST match/move   │  GuestResolver (who is this?)│
+ │   ├─ games library            │───────────────────►│  RoomEngine (rooms, timers)  │
+ │   └─ one game (lazy loaded)   │  room SSE          │  GameResults (database)      │
+ │        uses rules from ───────┼◄───────────────────│   uses rules from            │
+ └────────────────┬──────────────┘                    └──────────────┬───────────────┘
+                  └──────────── packages/games (shared rules) ───────┘
+```
+
+- **One set of rules, used twice.** Each game's rules are plain TypeScript functions in `packages/games`. The server uses them to decide what is legal and who won. The phone uses the same functions to draw the board and to grey out moves that would be refused. The phone never decides a result.
+- **The order comes first.** The guest page is a layout that owns the order connection, the sound and the Ready alert. Games are pages inside that layout, so the alert keeps working while someone plays. When the order is Ready the full-screen card covers the game, whatever the game is doing.
+- **Games load only when opened.** Each game component is a separate bundle loaded on demand, so the order screen stays as light as it was.
+
+## 2. Shared package: `packages/games`
+
+| File | What it holds |
+|---|---|
+| `src/registry.ts` | The list of all eight games: key, solo or 1v1, `playable` or `planned`, build phase. Only games marked `playable` can be started; the server refuses the others (`not_playable`). |
+| `src/rules/types.ts` | The `TurnRules` contract every 1v1 game implements (below). |
+| `src/rules/tic-tac-toe.ts` | Tic-Tac-Toe rules. |
+| `src/rules/index.ts` | `rulesFor(game)`: which rules belong to which key. |
+| `src/protocol.ts` | The shapes the phone and the server exchange: `RoomView`, requests, error codes, end reasons. Checked with zod on the server. |
+| `src/util.ts` | Seeded random numbers (for fair, repeatable dice and decks), a stopwatch, the local best-score store, clock formatting. |
+
+### The `TurnRules` contract
+
+A 1v1 turn-based game is five pure functions and a move schema:
+
+| Part | Meaning |
+|---|---|
+| `initial(first, rng)` | The starting state; `first` is the seat that moves first. |
+| `turn(state)` | Whose turn it is (seat 0 or 1). |
+| `moveSchema` | zod schema of one move, e.g. `{ cell: 0..8 }`. Anything else is refused before the rules run. |
+| `validate(state, seat, move)` | `null` if legal, otherwise a short code such as `cell_taken`. |
+| `apply(state, seat, move)` | The new state. Never changes the old one. |
+| `outcome(state)` | `null` while playing, otherwise winner or draw. |
+| `turnSeconds` | How long a player has for one move. |
+
+Adding a 1v1 game means writing these, adding the key to `VERSUS_RULES`, and marking it `playable` in the registry. The server engine needs no change.
+
+Solo games (Snake, 2048, Memory, Minesweeper) run fully on the phone. They will share a `SoloHost` component (phase 3) and send a finished score to `POST /scores`.
+
+## 3. Server: `apps/api/src/modules/games`
+
+| File | Job |
+|---|---|
+| `identity.ts` | `GuestResolver`: turns the order token in the URL into a player (restaurant, branch, pseudonymous player id, order status). The demo version reads demo orders; the real one will read real orders in phase 1. A player id is a hash of the order id, so no name or phone number ever reaches the games. |
+| `engine.ts` | `RoomEngine`: rooms, matchmaking, private codes, moves, timers, disconnects, rematch, the Ready pause. In memory. Explained in `multiplayer-system.md`. |
+| `results.ts` | `GameResults`: writes finished matches and solo scores to the database and deletes rows older than 30 days. |
+| `routes.ts` | The HTTP and SSE endpoints, with rate limits. |
+
+`app.ts` creates the resolver, engine and results after the demo module, runs `engine.tick()` once a second (timers) and `purgeOld()` once an hour, and stops both when the server closes.
+
+### Database tables (`packages/db`, migration `0001_games.sql`)
+
+| Table | Holds | Personal data |
+|---|---|---|
+| `game_match` | One row per finished 1v1 round: game, restaurant, branch, both player refs, winner seat, end reason, number of moves, start and end time. | None. Player refs are hashes. |
+| `game_score` | One row per finished solo game: game, variant, restaurant, branch, player ref, score, duration, `verified = false`. | None. |
+
+Both are kept 30 days. They are enough for a "today in this venue" leaderboard later. Solo scores come from the phone and cannot be proved, so they are marked unverified and must not decide prizes.
+
+## 4. Web: `apps/web/src/lib/games` and the guest routes
+
+| Path | Job |
+|---|---|
+| `routes/demo/o/[token]/+layout.svelte` | Creates the `GuestSession`, keeps the order SSE open, rings and shows the Ready card on every page below it. On a game page the card also says "YOUR ORDER IS READY" and has a "back to order" button. |
+| `routes/demo/o/[token]/+page.svelte` | The order screen, with a "Play while you wait" card. |
+| `routes/demo/o/[token]/games/+page.svelte` | The library: 1v1 games, then solo games. Planned games are labelled "Yakında" and cannot be opened into a fake game. |
+| `routes/demo/o/[token]/games/[game=game]/+page.svelte` | Opens one game. Unknown keys are a 404 (`params/game.ts`). |
+| `session.svelte.ts` | `GuestSession`: order state, language, sound unlock, Ready ring, ETA. |
+| `sound.ts` | `SoundBus`: short game sounds made in the browser (no files yet), quiet by default, mute remembered, silent while the Ready card is up. |
+| `room.svelte.ts` | `RoomClient`: one live room on the phone (fetch, follow the room SSE, send moves). |
+| `registry.ts` | Which game component to lazy-load for which key, and each seat's mark and colour. |
+| `components/` | Shared pieces: `OrderBar`, `GameCard`, `GameArt`, `Lobby`, `VersusBar`, `ResultPanel`, `VersusHost`. |
+| `tic-tac-toe/TicTacToe.svelte` | The board for Tic-Tac-Toe. |
+
+`VersusHost` runs the whole 1v1 flow for any game: lobby → searching or code → match found → the game's own board → result → rematch or new opponent. A game's component only draws the board and sends moves.
+
+Game text lives in its own catalogue, `packages/i18n/src/games/` (`@hopsira/i18n/games`), in the same five languages as the rest of the site.
+
+## 5. Rules we keep
+
+- The server decides every 1v1 result. The phone only shows it.
+- No names, chat or photos between strangers. The opponent is "Rakip".
+- Guests from different branches or restaurants never meet.
+- The order screen and the Ready alert must keep working whatever a game does.
+- A game that is not built says so. No fake buttons.
+- Files stay under 500 lines.

@@ -27,9 +27,13 @@ Last updated: 16 December 2026. Branch `claude/games-platform-cb1ae2`, not pushe
 | Minesweeper | Solo | Planned, phase 4 |
 | Dots and Boxes | 1v1 | Planned, phase 5 |
 
+## Tests
+
+29 automatic game tests pass: 11 rules tests (`packages/games`), 14 API tests (`apps/api/test/games.test.ts`), 4 browser tests (`tests/e2e/games.spec.ts`). The existing demo and landing browser tests still pass with the guest page rebuilt as a layout. Details and the real-phone checklist: `game-testing.md`. Screenshots: `screenshots/`.
+
 ## Known bugs
 
-None open.
+None open. Not yet tested on real phones.
 
 ## Pending integrations
 
@@ -39,7 +43,7 @@ None open.
 
 ## Required manual actions (founder)
 
-1. Approve or change the game sound list and the artwork list, with costs, in `game-design-system.md` §6. Nothing has been generated.
+1. Look at the game sound list (23 short sounds) and the optional artwork list (8 card pictures) in `game-design-system.md` §6 and say which you want. I then get the exact credit price from each service and show it before generating anything. Nothing has been generated or sent.
 2. Real-phone test of Tic-Tac-Toe on two phones (iPhone Safari, Android Chrome) using `game-testing.md` §4.
 3. Decide whether a guest whose order is Ready may keep playing (current rule: the game pauses, the takeover covers it, the opponent gets 60 seconds, then the match ends with no winner).
 

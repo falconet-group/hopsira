@@ -1,0 +1,62 @@
+# Games: testing
+
+What is tested automatically, how to run it, and the checks only a person with real phones can do.
+
+## 1. Automatic tests
+
+| Where | Tool | Count | What they prove |
+|---|---|---|---|
+| `packages/games/test/tic-tac-toe.test.ts` | Vitest | 5 | Wins on all 8 lines, draws, refused moves (taken cell, wrong turn, after the end), only cells 0–8 accepted, and a property test: 300 seeded random games always end in a consistent win or draw. |
+| `packages/games/test/util.test.ts` | Vitest | 6 | The game list (eight games, four of each mode), the stopwatch pauses, best scores per game and variant, blocked storage, seeded random numbers repeat, clock formatting. |
+| `apps/api/test/games.test.ts` | Vitest + the real API in memory | 14 | Matchmaking only inside the same branch and restaurant; planned games refused; cancel and expiry; private codes (and the same code refused from another branch); code guessing rate-limited; move checks, stale moves, a win saved in `game_match`; rematch swaps who starts; one game at a time; leaving and turn timeout; disconnect grace; the Ready pause ending in `order_ready`; real demo guests with staff pressing Ready; the room stream; solo scores. |
+| `tests/e2e/games.spec.ts` | Playwright, Chrome, Pixel 7 size | 4 | Two real browser pages: library shows 8 games with only Tic-Tac-Toe playable and back-to-order works; quick match, play to a win, rematch, reload puts you back in the game; cancel search, private code, wrong code; Ready during a game shows "YOUR ORDER IS READY" over the board, the opponent is told, and "back to order" keeps the alert. |
+
+Timers in the API tests use a fake clock passed to `RoomEngine`, so a 90-second wait takes no real time.
+
+## 2. Running them
+
+In Git Bash, with pnpm 9 on the path (`export PATH="/d/Tools/pnpm/node_modules/.bin:$PATH"`):
+
+```bash
+pnpm --filter @hopsira/games test        # rules
+pnpm --filter @hopsira/api test          # API, includes games.test.ts
+pnpm -r --if-present check               # TypeScript and Svelte checks
+pnpm build                               # needed before the browser tests
+E2E_WEB_PORT=3200 E2E_API_PORT=3201 pnpm exec playwright test
+```
+
+The browser tests start their own web and API servers. The ports default to 3100/3101; set `E2E_WEB_PORT` and `E2E_API_PORT` to keep clear of other servers (3000/3001 are used by the landing-page work).
+
+To refresh the pictures in `docs/games/screenshots/`:
+
+```bash
+GAME_SHOTS=1 E2E_WEB_PORT=3200 E2E_API_PORT=3201 pnpm exec playwright test games-screenshots
+```
+
+## 3. What every new game must add
+
+- Rules tests: every way to win, draw and refuse; immutability; a random-play property test that the game always ends legally.
+- For 1v1 games, one API test that plays a full round through the HTTP routes.
+- One browser test: open from the library, play to an end, see the result.
+- A check that the Ready card still appears over it (one shared test covers the shell; add one if the game takes over the screen in a new way, e.g. full-screen canvas).
+
+## 4. Real-phone checklist (founder)
+
+Needs two phones: an iPhone with Safari and an Android phone with Chrome. Use the demo: open the Hopsira demo on a computer, create two orders, and open each order's guest link on one phone (scan the QR).
+
+| # | Do | Expect |
+|---|---|---|
+| 1 | On both phones tap "Play while you wait", then Tic-Tac-Toe, then "Find opponent". | Both see "Opponent found" within a couple of seconds. |
+| 2 | Play a full round. | Marks appear on both phones within about a second; you cannot tap on the other player's turn. |
+| 3 | Wait without moving. | The countdown runs; the last 5 seconds tick; at 0 the waiting player wins. |
+| 4 | Lock one phone for 10 seconds, unlock. | The other phone shows "Opponent away", then the game continues where it was. |
+| 5 | Lock one phone for over 30 seconds. | The other player wins (opponent left). |
+| 6 | In the middle of a round, mark one order Ready on the staff screen. | That phone rings and shows "YOUR ORDER IS READY" over the game; the other phone says the opponent's order is ready. |
+| 7 | Tap "Back to order" on the ringing phone. | The order screen with the Ready card; the ring continues until "Geliyorum". |
+| 8 | Create a code on one phone, type it on the other. | They join. A wrong code says it was not found. |
+| 9 | Turn on sound, then mute it with the speaker button. | Game sounds stop; the Ready ring still rings. |
+| 10 | Switch the page to Arabic. | Layout mirrors; text fits; no cut-off buttons. |
+| 11 | Turn on "Reduce motion" (iPhone: Accessibility → Motion). | Marks appear without animation, no confetti. |
+| 12 | Play on mobile data instead of Wi-Fi. | Same as 2. |
+
+Write down the phone model, browser and any step that failed, and put it in `game-development-status.md` under "Known bugs".
