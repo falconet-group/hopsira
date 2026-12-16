@@ -40,8 +40,8 @@ test('the order page opens a game library with all eight games and the order on 
   await expect(page.getByTestId('order-number')).toHaveText(String(o.number));
   // The ready games sit right on the order screen, one tap each; planned ones do not.
   const quick = page.getByTestId('quick-game');
-  await expect(quick).toHaveCount(5);
-  await expect(page.locator('[data-testid="quick-game"][data-game="2048"]')).toHaveCount(0);
+  await expect(quick).toHaveCount(6);
+  await expect(page.locator('[data-testid="quick-game"][data-game="memory-match"]')).toHaveCount(0);
   await page.locator('[data-testid="quick-game"][data-game="snake"]').click();
   await expect(page.getByTestId('snake')).toBeVisible();
   await expect(page.getByTestId('order-bar')).toContainText(String(o.number));
@@ -49,13 +49,13 @@ test('the order page opens a game library with all eight games and the order on 
   await page.getByTestId('open-games').click();
   await expect(page.getByTestId('game-library')).toBeVisible();
   await expect(page.getByTestId('game-card')).toHaveCount(8);
-  await expect(page.getByTestId('play')).toHaveCount(5);
-  await expect(page.locator('article[data-game="2048"]')).toContainText('Yakında');
+  await expect(page.getByTestId('play')).toHaveCount(6);
+  await expect(page.locator('article[data-game="memory-match"]')).toContainText('Yakında');
   await expect(page.getByTestId('order-bar')).toContainText(String(o.number));
   await expect(page.getByTestId('bar-status')).toHaveText('Bekliyor');
 
   // A planned game says so instead of pretending.
-  await page.goto(`/demo/o/${o.guestToken}/games/2048`);
+  await page.goto(`/demo/o/${o.guestToken}/games/minesweeper`);
   await expect(page.getByTestId('game-soon')).toBeVisible();
   // Back to the order keeps the same order.
   await page.getByTestId('back-to-order').click();

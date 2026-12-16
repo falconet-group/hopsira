@@ -63,6 +63,17 @@ export class SoundBus {
     if (this.ctx) for (const n of names) this.load(n);
   }
 
+  /** Starts the sound system now (on a finger down, say), so the first sound of a game does
+   *  not hold up the move that plays it: starting it takes a moment on a slow phone. */
+  warm() {
+    if (this.muted || this.suspended) return;
+    try {
+      this.context();
+    } catch {
+      /* no audio on this device */
+    }
+  }
+
   play(name: Sfx | GameSfx) {
     if (this.muted || this.suspended) return;
     try {

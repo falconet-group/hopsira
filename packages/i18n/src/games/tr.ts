@@ -149,6 +149,23 @@ export const tr = {
     notStarted: 'henüz başlamadı',
     start: 'Başlangıç',
   },
+  g2048: {
+    board: '2048 tahtası. Puan: {score}.',
+    score: 'Puan',
+    best: 'En iyi',
+    newGame: 'Yeni oyun',
+    confirmNew: 'Emin misin?',
+    over: 'Hamle kalmadı',
+    final: '{score} puan',
+    newBest: 'Yeni rekor!',
+    again: 'Yeniden oyna',
+    won: '2048 yaptın!',
+    wonSub: 'İstersen devam et, daha büyüğünü dene.',
+    keepGoing: 'Devam et',
+    hint: 'Tüm taşları kaydırmak için tahtada kaydır ya da ok tuşlarını kullan. Aynı iki sayı birleşip tek taş olur.',
+    row: '{r}. satır: {v}',
+    empty: 'boş',
+  },
 };
 
 export type GameMessages = typeof tr;
