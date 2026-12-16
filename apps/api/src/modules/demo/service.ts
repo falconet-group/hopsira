@@ -38,6 +38,7 @@ export class DemoService {
     private db: Db,
     private bus: Bus,
     private ttlMinutes: number,
+    private reviewUrl: string | null = null,
   ) {}
 
   async create(locale: Locale) {
@@ -84,6 +85,7 @@ export class DemoService {
       acknowledgedAt: iso(row.acknowledgedAt),
       expiresAt: row.expiresAt.toISOString(),
       pickupPoint: DEMO_PICKUP_POINT,
+      reviewUrl: this.reviewUrl,
       ...(withPresence ? { guestsOnline: this.presence.get(row.id) ?? 0 } : {}),
     };
   }

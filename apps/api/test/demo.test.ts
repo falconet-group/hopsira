@@ -35,6 +35,29 @@ describe('demo orders', () => {
     expect(bad.statusCode).toBe(404);
   });
 
+  it('gives the guest page the Google review link only when it is a real Google review link', async () => {
+    t = await testApp();
+    let o = await create(t.app);
+    let g = await t.app.inject({ url: `/api/v1/public/demo/guest/${o.guestToken}` });
+    expect(g.json().reviewUrl).toBeNull();
+    await t.close();
+
+    t = await testApp({ DEMO_GOOGLE_REVIEW_URL: 'https://g.page/r/demo-venue/review' });
+    o = await create(t.app);
+    g = await t.app.inject({ url: `/api/v1/public/demo/guest/${o.guestToken}` });
+    expect(g.json().reviewUrl).toBe('https://g.page/r/demo-venue/review');
+    await t.close();
+
+    for (const bad of ['http://g.page/r/x/review', 'https://g.page.evil.example/r', 'https://example.com/review', 'javascript:alert(1)']) {
+      t = await testApp({ DEMO_GOOGLE_REVIEW_URL: bad });
+      o = await create(t.app);
+      g = await t.app.inject({ url: `/api/v1/public/demo/guest/${o.guestToken}` });
+      expect(g.json().reviewUrl).toBeNull();
+      await t.close();
+    }
+    t = await testApp();
+  }, 30_000);
+
   it('follows the lifecycle, rejects invalid moves and records the guest acknowledgement', async () => {
     t = await testApp();
     const o = await create(t.app);

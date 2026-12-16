@@ -1,5 +1,8 @@
 <script lang="ts">
   // Full-screen Ready card (spec 08 §1.4). Covers everything, takes focus, is announced.
+  // With a review link, "Geliyorum" is a link: it closes the card and opens the venue's
+  // Google review page in a new tab (founder decision, 16 Dec 2026). A real link, not
+  // window.open after a network call, so phones never block it as a pop-up.
   import { fmt, type Messages } from '@hopsira/i18n';
   import { onMount } from 'svelte';
 
@@ -7,7 +10,7 @@
     m,
     number,
     pickupPoint,
-    acknowledged,
+    reviewUrl,
     ringing,
     onComing,
     onMute,
@@ -15,7 +18,7 @@
     m: Messages;
     number: number;
     pickupPoint: string;
-    acknowledged: boolean;
+    reviewUrl: string | null;
     ringing: boolean;
     onComing: () => void;
     onMute: () => void;
@@ -42,10 +45,19 @@
     <p id="ready-pickup" class="pickup">{fmt(m.guest.pickup, { point: pickupPoint })}</p>
   </div>
   <div class="actions">
-    {#if acknowledged}
-      <p class="ack" role="status">✓ {m.guest.acknowledged}</p>
+    {#if reviewUrl}
+      <a
+        class="btn coming"
+        href={reviewUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-describedby="review-hint"
+        onclick={onComing}
+        data-testid="coming">{m.guest.coming}</a
+      >
+      <p id="review-hint" class="hint">{m.guest.reviewHint}</p>
     {:else}
-      <button class="btn coming" onclick={onComing}>{m.guest.coming}</button>
+      <button class="btn coming" onclick={onComing} data-testid="coming">{m.guest.coming}</button>
     {/if}
     {#if ringing}
       <button class="btn btn-quiet mute" onclick={onMute}>{m.guest.mute}</button>
@@ -120,8 +132,8 @@
     min-height: 48px;
     color: var(--ink);
   }
-  .ack {
-    font-size: 20px;
-    font-weight: var(--w-headline);
+  .hint {
+    font-size: 15px;
+    font-weight: var(--w-label);
   }
 </style>

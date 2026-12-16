@@ -59,6 +59,7 @@ Pill turns orange, one soft chime (if unlocked), text "Neredeyse hazır, takipte
 - Android: `navigator.vibrate([400,150,400,150,800])` with the same repeats. iPhone: no vibration is possible from the web [F]; the screen also flashes between orange and white twice (reduced-motion: no flash, static).
 - Title updates to "57 HAZIR · Hopsira" so a guest on another tab sees it. Favicon shows a dot.
 - Number-only sessions see the same takeover without "Geliyorum".
+- "Geliyorum" closes the takeover and, when the branch has a review link, opens the Google review page in a new tab; the line "Google yorum sayfası açılır" · "Opens our Google review page" sits under the button so it is not a surprise. The guest page stays open behind it with the acknowledgement and a "Google'da değerlendir" button. Same for every guest, no rating question, no reward. [R G-14a, founders 16 Dec 2026]
 - Accessibility: `role="alertdialog"`, focus moves to the dialog, announced by screen readers.
 
 ### 1.5 Thank-you (after Completed)

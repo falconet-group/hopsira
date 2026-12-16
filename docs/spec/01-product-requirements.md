@@ -63,6 +63,7 @@ IDs are referenced from the other spec files and from tests.
 | G-12 | Unlock button ("Sesi aç") unlocks audio and starts Wake Lock; honest guidance per platform | R (layers), P (wording) |
 | G-13 | Web Push offered on Android; "Ana ekrana ekle" offered on iPhone for regulars | R (fallbacks) |
 | G-14 | After Completed: thank-you, branding, Google review button for every guest, loyalty offer | R |
+| G-14a | On the Ready takeover, "Geliyorum" closes the card and opens the branch's Google review page in a new tab, for every guest (no rating question first, no reward). The card says so under the button. Without a review link, "Geliyorum" only closes the card | R (founders, 16 Dec 2026) |
 | G-15 | Guest page in TR, EN, AR (RTL), RU, DE; picked from the phone language, switchable | R |
 | G-16 | Connection loss is shown in large type with "watch the board" guidance | P |
 | G-17 | Games open from the tracking screen and never hide or delay Ready | R |
