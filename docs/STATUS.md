@@ -46,7 +46,10 @@ Last updated: 16 December 2026.
   - Eight platform cards with moving pictures. Order tracking and the Ready alert say "Bugün hazır"; till, kitchen display, loyalty card, rewards, reports and games say "Yakında". This replaces the old "Sırada ne var" list.
   - Closing statement "Restoranın. Tek akıllı sistem." with a call to action.
   - Testimonials section with three marked placeholders. There are no customers yet, so no reviews are shown.
-  - Hero: a photo of a hand holding a phone, with the live guest screen laid over the phone's display. The photo was generated with Higgsfield after the founders approved it (`apps/web/static/img/README.md`).
+  - Hero: a photo of a hand holding a phone, with the live guest screen laid over the phone's display. The photo was generated with Higgsfield after the founders approved it (`apps/web/static/img/README.md`). It is cut out of its backdrop (`scripts/prep_hand_photo.py`) so it casts a real shadow, with a glass reflection and a light line on the metal edge drawn over it.
+  - The hero phone shows Hopsira's own logo and colours (`HOPSIRA_BRAND` in `apps/web/src/lib/showcase.ts`). KFC stays as the example in the story section and the feature cards.
+  - Example story: a generated, brand-free restaurant photo above the steps (`story-scene.webp`, Higgsfield, approved 16 December 2026).
+  - Footer: "Powered by TheFalconetGroup" and an Instagram icon. The icon is dimmed and not a link until `PUBLIC_INSTAGRAM_URL` is set.
   - Hover feedback on buttons, cards and footer links. Footer has page navigation. No social icons: Hopsira has no social accounts to link to yet.
   - Lighthouse after this change: landing pages 92 to 94 performance, 100 accessibility.
 
@@ -65,7 +68,8 @@ Last updated: 16 December 2026.
   - KFC's written permission to use its name and logo (normally a clause in the contract).
   - The official logo file from KFC's brand kit, to replace the red text.
   - Until both exist, keep the site private, or change the example venue in `apps/web/src/lib/showcase.ts`.
-- Approve the second Higgsfield image, a logo-free restaurant scene (about 2 credits for 2 variants). The hero hand photo was approved and generated on 16 December 2026.
+- Give Hopsira's Instagram address (goes in `PUBLIC_INSTAGRAM_URL`), so the footer icon becomes a link.
+- Confirm the exact spelling and any link for "TheFalconetGroup" in the footer.
 - Decide whether the brand kit moves to dark navy too, or only the website.
 - Phase 0 inputs:
   - The WhatsApp Business number for the contact button.
