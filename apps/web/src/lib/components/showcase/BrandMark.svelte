@@ -5,7 +5,7 @@
 </script>
 
 {#if brand.logo}
-  <img class="bm" src={brand.logo} alt="" />
+  <img class="bm" src={brand.logo} alt="" width="221" height="70" />
 {:else}
   <span class="bm text">{brand.name}</span>
 {/if}

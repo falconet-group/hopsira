@@ -1,7 +1,7 @@
 // The example venue shown inside the phone on the landing page. One place to change it.
-// No logo artwork is drawn here. Until the brand owner supplies its logo file, the name is set
-// as text. To use the real logo: put the file in apps/web/static/brands/ and set `logo` below
-// (see docs/STATUS.md, "Waiting on the founders").
+// No logo artwork is drawn here. The wordmark file comes from Wikimedia Commons (see
+// apps/web/static/brands/README.md); swap it for the brand owner's own file when they supply
+// one. Set `logo` to null to show the name as text instead.
 import '@fontsource/barlow-condensed/800.css';
 import '@fontsource/barlow-condensed/800-italic.css';
 
@@ -13,7 +13,7 @@ export const SHOWCASE_BRAND = {
   dark: '#000000',
   stripes: true,
   /** Path under /static to the official logo file, or null to show the name as text. */
-  logo: null as string | null,
+  logo: '/brands/kfc-wordmark.svg' as string | null,
   /** Heavy condensed display face in the venue's style. The venue's own typeface is licensed;
    *  this is the closest open one (Barlow Condensed, SIL Open Font License). */
   font: "'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif",

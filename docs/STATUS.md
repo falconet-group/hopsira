@@ -39,7 +39,7 @@ Last updated: 16 December 2026.
   - The hero is now "Hopsira'ya hoş geldin"; the promise sits under it. Its parts arrive one after another.
   - Gliding wheel scroll (the `lenis` package), sections that grow into place as you scroll, the next section sliding over the hero.
   - The KFC story pins to the screen: scrolling walks through the four steps and the phone changes.
-  - Phone screens use a heavy condensed face (Barlow Condensed, open licence) in KFC's style. KFC's own typeface is licensed, so it is not used. A logo slot sits top left of every screen; it shows "KFC" as text until the official file is set in `apps/web/src/lib/showcase.ts`.
+  - Phone screens use a heavy condensed face (Barlow Condensed, open licence) in KFC's style. KFC's own typeface is licensed, so it is not used. The KFC wordmark sits top left of every phone screen. The file was downloaded from Wikimedia Commons at the founders' request (`apps/web/static/brands/README.md`); replace it with KFC's own file when they supply it.
   - With "reduce motion" switched on in the device, all of this is off and the page is still.
   - Lighthouse after this change: landing pages 92 to 94 performance, 100 accessibility.
 
