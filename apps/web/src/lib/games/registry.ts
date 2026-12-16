@@ -24,6 +24,7 @@ export const SOLO_LOADERS: Partial<Record<GameKey, Loader<SoloGameProps>>> = {
   snake: () => import('./snake/Snake.svelte'),
   '2048': () => import('./2048/Game2048.svelte'),
   'memory-match': () => import('./memory-match/MemoryMatch.svelte'),
+  minesweeper: () => import('./minesweeper/Minesweeper.svelte'),
 };
 
 export const isPlayable = (meta: GameMeta) =>

@@ -38,10 +38,9 @@ test('the order page opens a game library with all eight games and the order on 
   const o = await demoOrder(request);
   await page.goto(`/demo/o/${o.guestToken}`);
   await expect(page.getByTestId('order-number')).toHaveText(String(o.number));
-  // The ready games sit right on the order screen, one tap each; planned ones do not.
+  // The ready games sit right on the order screen, one tap each: all eight are built now.
   const quick = page.getByTestId('quick-game');
-  await expect(quick).toHaveCount(7);
-  await expect(page.locator('[data-testid="quick-game"][data-game="minesweeper"]')).toHaveCount(0);
+  await expect(quick).toHaveCount(8);
   await page.locator('[data-testid="quick-game"][data-game="snake"]').click();
   await expect(page.getByTestId('snake')).toBeVisible();
   await expect(page.getByTestId('order-bar')).toContainText(String(o.number));
@@ -49,14 +48,14 @@ test('the order page opens a game library with all eight games and the order on 
   await page.getByTestId('open-games').click();
   await expect(page.getByTestId('game-library')).toBeVisible();
   await expect(page.getByTestId('game-card')).toHaveCount(8);
-  await expect(page.getByTestId('play')).toHaveCount(7);
-  await expect(page.locator('article[data-game="minesweeper"]')).toContainText('Yakında');
+  await expect(page.getByTestId('play')).toHaveCount(8);
+  await expect(page.getByTestId('game-library')).not.toContainText('Yakında');
   await expect(page.getByTestId('order-bar')).toContainText(String(o.number));
   await expect(page.getByTestId('bar-status')).toHaveText('Bekliyor');
 
-  // A planned game says so instead of pretending.
+  // The last game built opens from its own link too.
   await page.goto(`/demo/o/${o.guestToken}/games/minesweeper`);
-  await expect(page.getByTestId('game-soon')).toBeVisible();
+  await expect(page.getByTestId('ms')).toBeVisible();
   // Back to the order keeps the same order.
   await page.getByTestId('back-to-order').click();
   await expect(page.getByTestId('order-number')).toHaveText(String(o.number));
