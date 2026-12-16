@@ -58,7 +58,6 @@
   .prog {
     stroke: var(--orange);
     stroke-linecap: round;
-    transition: stroke-dasharray 1s linear;
   }
   .gname {
     font-size: 5.6cqw;
