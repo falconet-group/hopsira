@@ -1,6 +1,7 @@
 <script lang="ts">
   // The order screen of the guest page. State and the Ready alert live in the layout.
   import LangSwitcher from '$lib/components/LangSwitcher.svelte';
+  import LoyaltyPanel from '$lib/components/LoyaltyPanel.svelte';
   import TrackingCard from '$lib/components/TrackingCard.svelte';
   import GameArt from '$lib/games/components/GameArt.svelte';
   import { isPlayable } from '$lib/games/registry';
@@ -63,6 +64,8 @@
         {/if}
       </TrackingCard>
     {/if}
+
+    {#if s.order}<LoyaltyPanel {s} />{/if}
 
     {#if showGames}
       <a class="games" href={s.href('/games')} data-testid="open-games">

@@ -1,7 +1,7 @@
 <script lang="ts">
-  // The loyalty card, shown as a design: a large card and the same card on the guest's phone.
-  // It is not built yet; the section says it is a design example.
-  import type { Messages } from '@hopsira/i18n';
+  // The loyalty card: a large card and the same card on the guest's phone. The numbers here are
+  // an example; the working card is in the live demo, which the link under the text opens.
+  import { fmt, type Messages } from '@hopsira/i18n';
   import { reveal, tilt } from '$lib/motion';
   import { scrub } from '$lib/scroll';
   import IPhone from '../showcase/IPhone.svelte';
@@ -16,7 +16,7 @@
   <div class="txt" use:reveal>
     <h2><span class="draw">{m.loyalty.title}</span></h2>
     <p class="lead">{m.loyalty.sub}</p>
-    <p class="note">{m.loyalty.sample}</p>
+    <a class="note" href="#demo" data-testid="loyalty-try">{m.loyalty.tryIt} <span class="arr" aria-hidden="true">→</span></a>
   </div>
 
   <div class="stage" use:reveal={{ delay: 120 }}>
@@ -28,8 +28,8 @@
           <p class="h">{m.loyalty.card}</p>
           <LoyaltyCard {m} filled={FILLED} total={TOTAL} />
           <div class="bar"><i style:width="{(FILLED / TOTAL) * 100}%"></i></div>
-          <p class="left">{m.loyalty.left}</p>
-          <p class="reward">{m.loyalty.reward}</p>
+          <p class="left">{fmt(m.loyalty.left, { n: TOTAL - FILLED })}</p>
+          <p class="reward">{fmt(m.loyalty.reward, { n: TOTAL })}</p>
         </div>
       </IPhone>
     </div>
@@ -62,9 +62,15 @@
     max-width: 40ch;
   }
   .note {
-    font-size: 14px;
-    color: var(--grey);
-    max-width: 44ch;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--orange-dark);
+  }
+  .arr {
+    display: inline-block;
+  }
+  :global([dir='rtl']) .arr {
+    transform: scaleX(-1);
   }
   .stage {
     position: relative;

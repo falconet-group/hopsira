@@ -4,6 +4,7 @@
   import { fmt, type Messages } from '@hopsira/i18n';
   import type { DemoOrderState, DemoStatus } from '@hopsira/contracts';
   import { follow, type ConnectionStatus, type Follower } from '@hopsira/realtime-client';
+  import StaffLoyalty from './StaffLoyalty.svelte';
 
   let { m, token, compact = false }: { m: Messages; token: string; compact?: boolean } = $props();
 
@@ -14,6 +15,7 @@
   let error = $state('');
   let notFound = $state(false);
   let now = $state(Date.now());
+  let loyaltyTick = $state(0);
   let follower: Follower | undefined;
   let tick: ReturnType<typeof setInterval> | undefined;
 
@@ -23,13 +25,15 @@
     follower = follow<DemoOrderState>({
       stateUrl: base,
       streamUrl: `${base}/stream`,
-      eventTypes: ['order.status', 'order.scheduled', 'order.acknowledged', 'presence'],
+      eventTypes: ['order.status', 'order.scheduled', 'order.acknowledged', 'presence', 'loyalty'],
       onState: (s) => {
         order = s;
+        loyaltyTick++; // a status change may have added a stamp
         if (typeof s.guestsOnline === 'number') guests = s.guestsOnline;
       },
       onEvent: (type, data) => {
         if (type === 'presence') guests = (data as { presence: number }).presence;
+        if (type === 'loyalty') loyaltyTick++;
       },
       onConnection: (c) => (conn = c),
       onNotFound: () => (notFound = true),
@@ -98,6 +102,7 @@
       </p>
     {/if}
     {#if error}<p class="error" role="alert">{error}</p>{/if}
+    <StaffLoyalty {m} {base} tick={loyaltyTick} />
     {#if conn === 'offline'}<p class="error" role="status">{m.guest.offline}</p>{/if}
   {/if}
 </div>

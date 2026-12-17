@@ -30,6 +30,8 @@ export class GuestSession {
   dismissed = $state(false);
   now = $state(Date.now());
   ios = $state(false);
+  /** Goes up whenever the stamp card may have changed; the card on the order screen fetches again. */
+  loyaltyTick = $state(0);
 
   readonly alerter = new Alerter();
   readonly sound = new SoundBus();
@@ -72,8 +74,14 @@ export class GuestSession {
     this.follower = follow<DemoOrderState>({
       stateUrl: this.orderApi,
       streamUrl: `${this.orderApi}/stream`,
-      eventTypes: ['order.status', 'order.scheduled', 'order.acknowledged'],
-      onState: (s) => (this.order = s),
+      eventTypes: ['order.status', 'order.scheduled', 'order.acknowledged', 'loyalty'],
+      onState: (s, source) => {
+        this.order = s;
+        if (source !== 'event') this.loyaltyTick++; // first load, reconnect, back to the foreground
+      },
+      onEvent: (type) => {
+        if (type === 'loyalty') this.loyaltyTick++;
+      },
       onConnection: (c) => (this.conn = c),
       onNotFound: () => (this.notFound = true),
     });

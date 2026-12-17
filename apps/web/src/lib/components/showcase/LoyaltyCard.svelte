@@ -1,10 +1,15 @@
 <script lang="ts">
   // A Hopsira-branded stamp card, drawn as if Hopsira were a restaurant using its own product.
-  // A design only: nothing is stored. Sizes are in cqw, so the card scales with its box.
-  import type { Messages } from '@hopsira/i18n';
+  // The landing page shows it as a picture; the guest page feeds it the real card.
+  // Sizes are in cqw, so the card scales with its box.
+  import { untrack } from 'svelte';
+  import { fmt, type Messages } from '@hopsira/i18n';
 
-  let { m, filled = 5, total = 8 }: { m: Messages; filled?: number; total?: number } = $props();
+  /** `reward`: the venue's own reward line; without it the default wording for `total` stamps. */
+  let { m, filled = 5, total = 8, reward = '' }: { m: Messages; filled?: number; total?: number; reward?: string } = $props();
   const slots = $derived(Array.from({ length: total }, (_, i) => i));
+  /** Stamps already there when the card appears arrive one after another; a stamp earned later lands at once. */
+  const initial = untrack(() => filled);
 </script>
 
 <div class="card" role="img" aria-label="{m.loyalty.card}: {filled}/{total} {m.loyalty.stamps}">
@@ -16,7 +21,7 @@
   </div>
   <div class="slots">
     {#each slots as i (i)}
-      <span class="slot" class:on={i < filled} class:last={i === filled - 1} class:gift={i === total - 1} style:--i={i}>
+      <span class="slot" class:on={i < filled} class:last={i === filled - 1} class:gift={i === total - 1} style:--i={i < initial ? i : 0}>
         {#if i < filled}
           <img src="/brands/hopsira-mark-reversed.svg" alt="" />
         {:else if i === total - 1}
@@ -27,7 +32,7 @@
   </div>
   <div class="foot">
     <span class="count"><b>{filled}</b>/{total} {m.loyalty.stamps}</span>
-    <span class="reward">{m.loyalty.reward}</span>
+    <span class="reward">{reward || fmt(m.loyalty.reward, { n: total })}</span>
   </div>
   </div>
 </div>
@@ -118,6 +123,9 @@
   .slot.gift {
     border-style: solid;
     border-color: rgb(255 90 32 / 0.8);
+  }
+  .slot.on.gift {
+    border: 0;
   }
   .slot svg {
     width: 5.6cqw;
