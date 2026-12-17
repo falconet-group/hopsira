@@ -9,9 +9,7 @@
   import SiteFooter from '$lib/components/SiteFooter.svelte';
   import SiteHeader from '$lib/components/SiteHeader.svelte';
   import Closing from '$lib/components/landing/Closing.svelte';
-  import Platform from '$lib/components/landing/Platform.svelte';
   import Loyalty from '$lib/components/landing/Loyalty.svelte';
-  import Voices from '$lib/components/landing/Voices.svelte';
   import Bento from '$lib/components/landing/Bento.svelte';
   import Hero from '$lib/components/landing/Hero.svelte';
   import Intro from '$lib/components/landing/Intro.svelte';
@@ -93,7 +91,7 @@
 
     <Story {m} {locale} />
 
-    <Platform {m} />
+    <Closing {m} />
 
     <Loyalty {m} />
 
@@ -123,10 +121,6 @@
       <p class="lead">{m.pricing.lead}</p>
       <Pricing {m} {locale} />
     </section>
-
-    <Closing {m} />
-
-    <Voices {m} />
 
     <section id="contact" class="card wrap section contact rise" use:scrub>
       <div>

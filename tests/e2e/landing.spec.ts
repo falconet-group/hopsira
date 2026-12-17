@@ -11,21 +11,17 @@ test('Turkish landing shows the promise, lira prices and honest labels', async (
   await expect(page.getByTestId('plan-enterprise')).toContainText('Teklif ile');
   // Order tracking, the Ready alert and the games are built and say so.
   // The stamp card works in the demo: its section no longer calls itself a design example and
-  // points to the demo. Its platform card stays unmarked while its text still promises Apple Wallet.
+  // points to the demo.
   await expect(page.getByText('Yakında', { exact: true })).toHaveCount(0);
   await expect(page.getByTestId('loyalty-section')).not.toContainText('Tasarım örneği');
   await expect(page.getByTestId('loyalty-section')).toContainText('3 damga kaldı');
   await expect(page.getByTestId('loyalty-section')).toContainText('8. damgada içeceğin bizden');
   await expect(page.getByTestId('loyalty-try')).toHaveAttribute('href', '#demo');
-  await expect(page.getByTestId('feature-track')).toContainText('Bugün hazır');
-  await expect(page.getByTestId('feature-loyalty')).not.toContainText('Bugün hazır');
-  await expect(page.getByTestId('feature-games')).toContainText('Bugün hazır');
-  await expect(page.getByTestId('feature-pos')).toHaveCount(0);
-  await expect(page.getByTestId('feature-kds')).toHaveCount(0);
+  // The platform cards and the venue-reviews placeholders were removed (founder, 17 Dec 2026).
+  await expect(page.locator('#platform')).toHaveCount(0);
+  await expect(page.locator('[data-testid^="feature-"]')).toHaveCount(0);
   await expect(page.getByTestId('bento-games')).not.toContainText('Yakında');
-  // No invented reviews: the three cards are marked as placeholders.
-  await expect(page.getByTestId('voice-placeholder')).toHaveCount(3);
-  await expect(page.getByTestId('voice-placeholder').first()).toContainText('Yer tutucu');
+  await expect(page.getByTestId('voice-placeholder')).toHaveCount(0);
   await expect(page.getByTestId('whatsapp-placeholder')).toHaveAttribute('aria-disabled', 'true');
 });
 
