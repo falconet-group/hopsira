@@ -9,6 +9,7 @@ import {
   primaryKey,
   text,
   timestamp,
+  uniqueIndex,
   uuid,
 } from 'drizzle-orm/pg-core';
 
@@ -123,3 +124,66 @@ export const gameScore = pgTable(
     index('game_score_created_idx').on(t.createdAt),
   ],
 );
+
+/** A venue's stamp card rule (spec 05 §3.5): how many stamps fill the card and what the reward is.
+ *  `rewardText` is the venue's own wording per language; null shows Hopsira's default wording. */
+export const loyaltyProgram = pgTable('loyalty_program', {
+  id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+  restaurantId: text('restaurant_id').notNull().unique(),
+  stampsRequired: integer('stamps_required').notNull(),
+  rewardText: jsonb('reward_text').$type<Record<string, string> | null>(),
+  active: boolean('active').notNull().default(true),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** A guest's stamp card at one venue. No personal data: the card is a random token kept on the
+ *  phone, stored here only as a SHA-256 hash. Deleted when unused for a long time. */
+export const loyaltyCard = pgTable(
+  'loyalty_card',
+  {
+    id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+    restaurantId: text('restaurant_id').notNull(),
+    programId: uuid('program_id')
+      .notNull()
+      .references(() => loyaltyProgram.id, { onDelete: 'cascade' }),
+    tokenHash: text('token_hash').notNull().unique(),
+    status: text('status').notNull().default('active'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    lastUsedAt: timestamp('last_used_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('loyalty_card_last_used_idx').on(t.lastUsedAt)],
+);
+
+/** Append-only stamp ledger. The balance of a card is the sum of `delta`: +1 per earn,
+ *  minus the stamps a reward costs per redeem. One earn per order, whatever the card. */
+export const stampEntry = pgTable(
+  'stamp_entry',
+  {
+    id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+    restaurantId: text('restaurant_id').notNull(),
+    cardId: uuid('card_id')
+      .notNull()
+      .references(() => loyaltyCard.id, { onDelete: 'cascade' }),
+    /** The order that earned the stamp, or the order the reward was used on. Not a foreign key:
+     *  demo orders are deleted after they expire, the stamp stays. */
+    orderId: uuid('order_id'),
+    kind: text('kind').notNull(),
+    delta: integer('delta').notNull(),
+    idempotencyKey: text('idempotency_key').notNull().unique(),
+    at: timestamp('at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('stamp_entry_one_earn_per_order').on(t.orderId).where(sql`${t.kind} = 'earn'`),
+    index('stamp_entry_card_idx').on(t.cardId, t.at),
+  ],
+);
+
+/** Which card an order's stamp goes to. One card per order; the first phone to link wins. */
+export const orderCardLink = pgTable('order_card_link', {
+  orderId: uuid('order_id').primaryKey(),
+  cardId: uuid('card_id')
+    .notNull()
+    .references(() => loyaltyCard.id, { onDelete: 'cascade' }),
+  method: text('method').notNull().default('guest_claim'),
+  at: timestamp('at', { withTimezone: true }).notNull().defaultNow(),
+});

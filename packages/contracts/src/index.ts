@@ -67,6 +67,27 @@ export interface OrderEvent {
   state: DemoOrderState;
 }
 
+/** A guest's stamp card as the guest page and the staff screen see it. */
+export const LoyaltyState = z.object({
+  /** Stamps that fill the card: a venue setting. */
+  stampsRequired: z.number().int(),
+  /** The venue's own reward wording per language (`default` = every language); null = Hopsira's wording. */
+  rewardText: z.record(z.string()).nullable(),
+  /** null: this phone has no card yet (guest), or no card is linked to the order (staff). */
+  card: z
+    .object({
+      /** Current balance. Can be above `stampsRequired` while a reward waits to be used. */
+      stamps: z.number().int(),
+      rewardReady: z.boolean(),
+      /** Guest view: did this order stamp this card, will it at Ready, or is it on another phone's card. */
+      order: z.enum(['earned', 'pending', 'other_card']).optional(),
+    })
+    .nullable(),
+});
+export type LoyaltyState = z.infer<typeof LoyaltyState>;
+
+export const LoyaltySyncRequest = z.object({ join: z.boolean().optional() }).default({});
+
 export const DemoConfigResponse = z.object({
   /** Origin to put in the guest QR code, or null to use the page's own origin. */
   publicOrigin: z.string().nullable(),

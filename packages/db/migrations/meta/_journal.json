@@ -15,6 +15,13 @@
       "when": 1797430816940,
       "tag": "0001_games",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797465509795,
+      "tag": "0002_loyalty",
+      "breakpoints": true
     }
   ]
 }
