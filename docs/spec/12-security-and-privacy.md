@@ -107,7 +107,7 @@ No special-category data. No precise location stored (wallet location relevance 
 
 Data subject requests: a venue can find a card by short code and delete it; guests can delete their web card on the device and request deletion through the venue. [P]
 
-Cross-border transfer: depends on the hosting decision (D9). If hosting is outside Türkiye, KVKK md. 9 transfer formalities (standard contract notified to the Authority) must be in place before production. [Q4]
+Cross-border transfer: servers are in Türkiye (D9), so the main database needs no KVKK md. 9 transfer formalities. Foreign services that touch personal data (Apple and Google push and wallet, e-mail, error tracking) still need the lawyer to confirm the transfer route (standard contract notified to the Authority) before production. [Q4]
 
 ## 8. İYS and messages
 

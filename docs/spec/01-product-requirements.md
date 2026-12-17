@@ -23,7 +23,8 @@ These answer the brief's section 12 step 3. They are requirements from now on. [
 | D6 | Pricing and currency | **Lira, per product, at QRtake's prices converted to TL:** Ücretsiz 0 TL, Başlangıç 1,049 TL, Pro 2,699 TL per month + VAT, Kurumsal by quote (rate and rule in `02-business-model.md` §3). Reviewed quarterly. Loyalty is a Pro feature; Kasa is a separate per-branch plan |
 | D7 | First phase | **Landing page with a live demo first, then Çağrı** |
 | D8 | Budget for paid services | **Up to €500 a month** during build and pilot. Each paid action still needs a separate yes |
-| D9 | Domain and hosting | **Decide later.** The spec is host-neutral; the decision is needed before the first public deployment |
+| D9 | Hosting | **Decided (18 December 2026): one shared system for all venues**, kept apart by row-level security, not a server per venue. Start on **one VPS from a Türkiye-based provider**, move the database to its own machine as venues grow, and keep **nightly backups with a different provider**. Provider not chosen yet; renting needs a separate yes. Plan in `04-system-architecture.md` §10. The domain is a separate open item (D14) |
+| D14 | Domain | **Open.** hopsira.com / hopsira.com.tr after a trademark check. Needed before the landing page goes public |
 | D10 | Staff sign-in | **E-mail and password (optional TOTP) for owners and managers; personal PIN on a paired device for cashiers and kitchen staff; mandatory TOTP for Hopsira admins** |
 | D11 | Stack | **Approved:** TypeScript modular monolith, SvelteKit, Fastify, PostgreSQL with row-level security, Redis, self-hosted SSE and WebSocket, Web Push |
 | D12 | Plan approval | **Specification and phase plan approved** (16 December 2026) |
@@ -188,7 +189,7 @@ Payments of any kind inside Hopsira (D3). Hopsira as fiscal record (D1). Native 
 | Q1 | Is Çağrı (numbers and statuses only, no prices) outside VUK 483's "order or sales software" duty? Get it in writing | Mali müşavir |
 | Q2 | Remaining fiscal questions in `research/research-turkiye-pos.md` §9 | Mali müşavir |
 | Q3 | Service Provider agreement wording between Hopsira and a venue for Apple passes | Lawyer |
-| Q4 | Hosting region and KVKK transfer route | Founders (D9), lawyer |
+| Q4 | ~~Hosting region~~ Answered: D9, servers in Türkiye. Still open: KVKK transfer route for foreign services that touch personal data (Apple and Google push and wallet, e-mail, error tracking) | Lawyer |
 | Q5 | ~~Exact lira prices~~ Answered: D6 | — |
 | Q6 | First ÖKC vendor to partner with | Founders after vendor talks |
 | Q7 | Brand name of the three products | Founders |

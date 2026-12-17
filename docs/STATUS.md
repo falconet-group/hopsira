@@ -7,6 +7,7 @@ Last updated: 17 December 2026.
 - Business plan, market research, product plan, go-to-market, financial plan, open decisions (`docs/01`–`06`).
 - Brand kit, one-word logo, write-on reveal (`brand/`).
 - Master brief for the full platform (`docs/08-master-brief.md`).
+- Hosting decided (D9, 18 December 2026): one shared system for all venues, starting on one Türkiye-based VPS with nightly backups at a second provider (spec 04 §10.1). Nothing rented yet.
 - Discovery research with primary sources (`docs/research/`): notifications, wallets, Türkiye POS and fiscal rules, the reference product.
 - Discovery report (`docs/09-discovery-report.md`).
 - Founder decisions D1–D11 recorded in `docs/spec/01-product-requirements.md` §1.
@@ -90,7 +91,8 @@ Last updated: 17 December 2026.
 - Approval to push the local commits to GitHub.
 - Ask a mali müşavir Q1 (is Çağrı outside VUK 483?) and the questions in `docs/research/research-turkiye-pos.md` §9. Needed before selling Çağrı.
 - Start talks with ÖKC vendors (Pavo, Beko/Token, Hugin, PAX, Ingenico). Needed before Kasa.
-- Domain and hosting decision (D9). Needed before the landing page goes public.
+- Domain choice (D14). Needed before the landing page goes public.
+- Pick a Türkiye-based VPS provider and say yes to renting it and the off-site backup storage (D9 is decided: one shared system, one VPS to start). Needed before the landing page goes public.
 - **KFC on the website.** The page uses KFC's name as an example scenario. Before the site goes public:
   - KFC's written permission to use its name and logo (normally a clause in the contract).
   - The official logo file from KFC's brand kit, to replace the red text.

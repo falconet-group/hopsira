@@ -34,7 +34,7 @@ Likelihood and impact: L/M/H. [P]
 | R11 | Five languages add QA load and translation mistakes | M | M | Turkish source, native review before launch, `needs-review` flag in catalogues, RTL visual tests | Founders + engineering |
 | R12 | WebKit regressions (e.g. reported iOS 26.3 WebSocket hang) | M | M | SSE for guests, resume logic, watch WebKit release notes each release | Engineering |
 | R13 | Cheap Android phones too slow for games | M | L | Budgets, lazy loading, 60 fps tests with CPU throttling | Engineering |
-| R14 | KVKK transfer issues if hosted abroad | M | M | Decide D9 with the lawyer before production | Founders |
+| R14 | KVKK transfer issues for foreign services (servers are in Türkiye, D9) | L | M | Lawyer confirms the transfer route for push, wallet, e-mail and error tracking before production (Q4) | Founders |
 | R15 | Lira devaluation erodes euro-anchored prices | H | M | Quarterly review written into the terms (docs/05) | Founders |
 | R16 | A POS or QR-menu competitor copies the feature | M | M | Speed, loyalty and the honest alert story; integration API for partners | Founders |
 | R17 | Offline Kasa data conflicts | L | M | Device number blocks, idempotency keys, seq checks, replay tests | Engineering |

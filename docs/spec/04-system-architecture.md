@@ -1,6 +1,6 @@
 # 04 · System architecture
 
-Stack approved by the founders (D11). Hosting region open (D9): everything below runs on any provider that offers containers, managed Postgres and Redis.
+Stack approved by the founders (D11). Hosting decided (D9): one shared system for all venues, starting on one VPS in Türkiye (§10). Everything below runs in containers, so it can move between providers.
 
 ## 1. Shape
 
@@ -192,7 +192,25 @@ BullMQ queues on Redis. [P]
 | `SMTP_*` | E-mail |
 | `SENTRY_DSN` | Errors |
 
-## 10. Deployment (host-neutral)
+## 10. Deployment
+
+### 10.1 Hosting plan (D9, decided 18 December 2026)
+
+One shared, multi-tenant system serves every venue; row-level security keeps each venue's data apart (spec 05). No venue gets its own server; a dedicated setup is only a possible Kurumsal option later. [R D9]
+
+| Stage | Machines | What runs where |
+|---|---|---|
+| Launch to ~50 venues | 1 VPS (about 4 vCPU, 8 GB RAM, SSD) | Web, API, worker, Postgres, Redis and the signer in Docker Compose, the signer on an internal network only |
+| ~50 to ~300 venues | 2–3 VPS | Postgres on its own machine (or managed Postgres); web, API and worker on one or two machines |
+| Beyond | More app machines behind a load balancer | Added when the metrics in §11 show the need |
+
+- **Provider:** Türkiye-based VPS, so guest personal data stays in the country and KVKK md. 9 transfer formalities are not needed for the servers themselves (spec 12 §7). Provider not chosen yet. [P]
+- **VPS, not a dedicated server:** lower cost, resized in minutes, provider handles hardware faults, snapshots built in. A dedicated server is reconsidered only under steady heavy load. [P]
+- **Backups:** nightly encrypted Postgres dump plus WAL archiving to object storage at a **different provider**; a restore is tested monthly. [R]
+- **Single-machine risk:** at stage 1 a machine fault stops every venue. Mitigation: provider snapshots, the off-site backup, and a written restore runbook targeting under 2 hours. Stage 2 removes the database from the same failure. [P]
+- **Cost:** stage 1 including backups stays well within the €500/month budget (D8). Each rental needs the founders' yes.
+
+### 10.2 Target shape (stage 2 onward)
 
 | Piece | Requirement |
 |---|---|
@@ -201,7 +219,7 @@ BullMQ queues on Redis. [P]
 | Redis | Managed, persistence on (queues) |
 | TLS | Everywhere; HTTP/2 for SSE multiplexing |
 | Load balancer | Must support long-lived connections (SSE/WS idle timeout ≥ 60 s) |
-| Region | One region close to Türkiye (decision D9) |
+| Region | Türkiye (D9) |
 
 Environments: `local` (Docker Compose on D:), `staging`, `production`. Deploys only with the founders' yes. [R §10]
 
