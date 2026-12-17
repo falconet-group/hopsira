@@ -38,8 +38,8 @@
   <div class="pulses" aria-hidden="true"><i></i><i></i><i></i></div>
   <p class="label eyebrow rise-in" style:--d="calc(var(--intro) + 0.05s)">{m.hero.eyebrow}</p>
   <h1>
-    <span class="l1"><span class="draw line" style:--d="calc(var(--intro) + 0.1s)">{@render line(m.hero.titleLines[0] ?? '')}</span></span>
-    <span class="l2"><span class="draw line" style:--d="calc(var(--intro) + 0.4s)">{@render line(m.hero.titleLines[1] ?? '')}</span></span>
+    <span class="l1"><span class="draw" style:--d="calc(var(--intro) + 0.1s)">{@render line(m.hero.titleLines[0] ?? '')}</span></span>
+    <span class="l2"><span class="draw" style:--d="calc(var(--intro) + 0.4s)">{@render line(m.hero.titleLines[1] ?? '')}</span></span>
   </h1>
 
   <div class="stage" aria-hidden="true" style:--brand={brand.color} style:--on-brand={brand.onColor}>

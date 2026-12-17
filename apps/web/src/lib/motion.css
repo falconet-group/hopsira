@@ -1,31 +1,15 @@
 /* Motion shared by the landing page. Everything is visible without JavaScript;
    `use:reveal` (lib/motion.ts) only holds an element back until it scrolls into view. */
 
-/* Text that wipes itself in (right to left in RTL). Add `line` for the thin orange line that
-   leads the wipe; only the hero headline uses it. */
+/* Text that wipes itself in (right to left in RTL). */
 .draw {
   position: relative;
   display: inline-block;
   animation: draw-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   animation-delay: var(--d, 0s);
 }
-.draw.line::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  top: 56%;
-  height: max(2px, 0.045em);
-  background: var(--orange);
-  transform-origin: left;
-  animation: draw-line 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: var(--d, 0s);
-  pointer-events: none;
-}
 [dir='rtl'] .draw {
   animation-name: draw-in-rtl;
-}
-[dir='rtl'] .draw.line::after {
-  transform-origin: right;
 }
 @keyframes draw-in {
   from {
@@ -43,21 +27,6 @@
     clip-path: inset(-20% -10% -20% -10%);
   }
 }
-@keyframes draw-line {
-  0% {
-    transform: scaleX(0);
-    opacity: 1;
-  }
-  70% {
-    transform: scaleX(1);
-    opacity: 1;
-  }
-  100% {
-    transform: scaleX(1);
-    opacity: 0;
-  }
-}
-
 /* Held back by use:reveal until scrolled into view, then rises into place. */
 .pre {
   opacity: 0;
@@ -72,8 +41,7 @@
     translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
     box-shadow 0.35s ease;
 }
-.pre:not(.in) .draw,
-.pre:not(.in) .draw::after {
+.pre:not(.in) .draw {
   animation: none;
   clip-path: inset(0 100% 0 0);
 }
