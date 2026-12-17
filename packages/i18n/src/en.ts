@@ -65,7 +65,7 @@ export const en: Messages = {
     tryIt: 'Try it in the live demo',
     start: 'Start my card',
     startNote: 'No sign-up. We ask for no name, phone number or e-mail. The card stays in this phone’s browser.',
-    pending: 'This order’s stamp is added when the order is ready.',
+    pending: 'This order’s stamp is added when the order is handed over.',
     earned: 'You earned 1 stamp with this order.',
     otherCard: 'This order’s stamp went to a card on another phone.',
     rewardReady: 'Your reward is ready!',

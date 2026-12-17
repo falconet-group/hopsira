@@ -64,7 +64,7 @@ export const de: Messages = {
     tryIt: 'In der Live-Demo ausprobieren',
     start: 'Meine Karte starten',
     startNote: 'Keine Anmeldung. Wir fragen weder Name noch Telefonnummer noch E-Mail. Die Karte bleibt im Browser dieses Handys.',
-    pending: 'Der Stempel für diese Bestellung kommt, sobald sie fertig ist.',
+    pending: 'Der Stempel für diese Bestellung kommt, sobald sie übergeben wurde.',
     earned: 'Mit dieser Bestellung hast du 1 Stempel bekommen.',
     otherCard: 'Der Stempel dieser Bestellung ging an eine Karte auf einem anderen Handy.',
     rewardReady: 'Deine Prämie ist bereit!',

@@ -1,6 +1,6 @@
 // Stamp cards (spec 09 §1–3, spec 05 §3.5). A card is a random token kept on the guest's phone;
 // only its hash is stored, with no name, phone number or e-mail. Stamps live in an append-only
-// ledger: +1 when a linked order turns Ready, minus a full card when staff mark the reward used.
+// ledger: +1 when a linked order is marked Delivered, minus a full card when staff mark the reward used.
 // The server alone decides a stamp, and the database allows one earn per order, so a refresh,
 // a reconnect or a second phone can never add a second one.
 import { and, eq, lt, sql } from 'drizzle-orm';
@@ -16,8 +16,8 @@ type Card = typeof loyaltyCard.$inferSelect;
 
 export const STAMPS_MIN = 2;
 export const STAMPS_MAX = 30;
-/** Order statuses that earn the stamp: Ready, or already handed over. */
-const EARNING = ['ready', 'completed'];
+/** The stamp is earned when staff mark the order Delivered ("Teslim edildi"), not at Ready. */
+const EARNING = ['completed'];
 
 export class LoyaltyError extends Error {
   constructor(
@@ -124,13 +124,13 @@ export class LoyaltyService {
 
   /**
    * The guest page calls this on every load. With a card on the phone it links this order to the
-   * card (first phone wins) and adds the stamp if the order is already Ready. With `join` and no
+   * card (first phone wins) and adds the stamp if the order is already Delivered. With `join` and no
    * card it creates one. Returns the new card token only when a card was created.
    */
   async sync(orderId: string, cardToken: string | null, join: boolean): Promise<{ state: LoyaltyState; newToken: string | null; hasCard: boolean }> {
     const program = await this.program();
     const result = await this.db.transaction(async (tx) => {
-      // Lock the order so a Ready press cannot slip between reading its status and linking.
+      // Lock the order so a Delivered press cannot slip between reading its status and linking.
       const [order] = await tx.select().from(demoOrder).where(eq(demoOrder.id, orderId)).for('update');
       if (!order) throw new LoyaltyError('no_card', 404);
 

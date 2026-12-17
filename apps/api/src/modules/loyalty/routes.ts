@@ -11,13 +11,15 @@ import type { LoyaltyService } from './service.ts';
 
 export const CARD_COOKIE = 'hopsira_card';
 const COOKIE_PATH = '/api/v1/public/demo/guest';
-/** Browsers keep a cookie 400 days at most; every visit renews it. */
-const COOKIE_MAX_AGE = 400 * 86_400;
+/** Browsers keep a cookie 400 days at most. */
+const COOKIE_MAX_DAYS = 400;
 
 interface Deps {
   demo: DemoService;
   loyalty: LoyaltyService;
   limiter: RateLimiter;
+  /** The card cookie lives as long as an unused card is kept; every visit renews both. */
+  cookieDays: number;
 }
 
 const TokenParams = z.object({ token: z.string() });
@@ -33,14 +35,15 @@ export function readCardCookie(req: FastifyRequest): string | null {
   return null;
 }
 
-function setCardCookie(req: FastifyRequest, reply: FastifyReply, token: string | null) {
-  const attrs = [`${CARD_COOKIE}=${token ?? ''}`, `Path=${COOKIE_PATH}`, `Max-Age=${token ? COOKIE_MAX_AGE : 0}`, 'HttpOnly', 'SameSite=Lax'];
+function setCardCookie(req: FastifyRequest, reply: FastifyReply, token: string | null, maxAge = 0) {
+  const attrs = [`${CARD_COOKIE}=${token ?? ''}`, `Path=${COOKIE_PATH}`, `Max-Age=${token ? maxAge : 0}`, 'HttpOnly', 'SameSite=Lax'];
   // Secure on https. Over plain http (a phone on the home Wi-Fi during testing) it must be left out.
   if (req.protocol === 'https') attrs.push('Secure');
   reply.header('set-cookie', attrs.join('; '));
 }
 
-export async function loyaltyRoutes(app: FastifyInstance, { demo, loyalty, limiter }: Deps) {
+export async function loyaltyRoutes(app: FastifyInstance, { demo, loyalty, limiter, cookieDays }: Deps) {
+  const maxAge = Math.min(COOKIE_MAX_DAYS, Math.max(1, cookieDays)) * 86_400;
   const load = async (role: 'guest' | 'staff', req: FastifyRequest) => {
     const { token } = TokenParams.parse(req.params);
     if (!isTokenShape(token)) throw new DemoError('not_found', 404);
@@ -55,8 +58,8 @@ export async function loyaltyRoutes(app: FastifyInstance, { demo, loyalty, limit
     const { join } = LoyaltySyncRequest.parse(req.body ?? {});
     const cookie = readCardCookie(req);
     const { state, newToken, hasCard } = await loyalty.sync(row.id, cookie, join === true);
-    if (newToken) setCardCookie(req, reply, newToken);
-    else if (hasCard && cookie) setCardCookie(req, reply, cookie);
+    if (newToken) setCardCookie(req, reply, newToken, maxAge);
+    else if (hasCard && cookie) setCardCookie(req, reply, cookie, maxAge);
     else if (cookie) setCardCookie(req, reply, null); // the card no longer exists
     reply.header('cache-control', 'no-store');
     return state;

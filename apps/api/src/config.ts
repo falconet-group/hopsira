@@ -52,7 +52,7 @@ export function readConfig(env = process.env): Config {
     demoReviewUrl: env.DEMO_GOOGLE_REVIEW_URL && isGoogleReviewUrl(env.DEMO_GOOGLE_REVIEW_URL) ? env.DEMO_GOOGLE_REVIEW_URL : null,
     demoLoyaltyStamps: int(env.DEMO_LOYALTY_STAMPS, 8),
     demoLoyaltyReward: env.DEMO_LOYALTY_REWARD?.trim().slice(0, 80) || null,
-    loyaltyInactiveDays: int(env.LOYALTY_INACTIVE_DAYS, 400),
+    loyaltyInactiveDays: int(env.LOYALTY_INACTIVE_DAYS, 60),
     lanHint: env.NODE_ENV !== 'production' && env.DEMO_LAN_HINT !== '0',
     webPort: int(env.WEB_PORT, 3000),
     logLevel: env.LOG_LEVEL || 'info',

@@ -173,7 +173,7 @@ Award flow (one transaction): lock the order row → check status = completed an
 | `game_room` | 30 days | Deleted |
 | `order` and items (Çağrı) | 2 years [P, Q2] | Deleted; daily aggregates stay |
 | `order`, items, `fiscal_receipt` (Kasa) | As the müşavir advises (VUK record periods) [Q2] | — |
-| `stamp_entry`, `loyalty_card` | While the card is active; inactive 24 months → card and entries deleted | — |
+| `stamp_entry`, `loyalty_card` | While the card is active; 60 days without a visit → card and entries deleted (founder decision, 18 December 2026) | — |
 | `audit_log` | 2 years [P] | Deleted |
 | `lead` | 12 months unless converted | Deleted |
 

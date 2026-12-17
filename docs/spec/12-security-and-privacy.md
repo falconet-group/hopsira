@@ -95,7 +95,7 @@ Roles: the **venue is the data controller** for its guests and staff; **Hopsira 
 |---|---|---|---|---|
 | Guest session, order number, timestamps, UA family | Pseudonymous at most | Run the alert | Contract performance / legitimate interest | 30 days |
 | Push subscription endpoint | Pseudonymous | Deliver the alert | Explicit permission in the browser | With the session |
-| Loyalty card token, stamps | Pseudonymous | Loyalty | Contract (programme terms shown at creation) | Until 24 months inactive |
+| Loyalty card token, stamps | Pseudonymous | Loyalty | Contract (programme terms shown at creation) | Until 60 days without a visit (founder decision, 18 December 2026) |
 | Apple pass device registration (device library id, push token) | Pseudonymous | Pass updates | Contract | Until unregistered |
 | Phone number for SMS/WhatsApp (phase 7) | **Yes** | One alert | Explicit consent | Deleted when the order closes |
 | Staff name, e-mail, PIN hash | Yes | Accounts | Contract | Account life + 1 year |

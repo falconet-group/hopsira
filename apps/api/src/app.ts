@@ -92,7 +92,7 @@ export async function buildApp({ db, config, bus = memoryBus(), logger = true, g
       await demoRoutes(api, { demo, bus, limiter, config });
       await leadRoutes(api, { db, limiter, config });
       await gameRoutes(api, { engine, resolver, results, limiter, bus });
-      await loyaltyRoutes(api, { demo, loyalty, limiter });
+      await loyaltyRoutes(api, { demo, loyalty, limiter, cookieDays: config.loyaltyInactiveDays });
     },
     { prefix: '/api/v1' },
   );

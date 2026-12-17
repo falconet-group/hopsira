@@ -64,7 +64,7 @@ export const tr = {
     tryIt: 'Canlı demoda dene',
     start: 'Kartımı başlat',
     startNote: 'Üyelik yok. İsim, telefon ya da e-posta istemiyoruz. Kart bu telefonun tarayıcısında durur.',
-    pending: 'Bu siparişin damgası, sipariş hazır olunca eklenir.',
+    pending: 'Bu siparişin damgası, sipariş teslim edilince eklenir.',
     earned: 'Bu siparişten 1 damga kazandın.',
     otherCard: 'Bu siparişin damgası başka bir telefondaki karta gitti.',
     rewardReady: 'Ödülün hazır!',

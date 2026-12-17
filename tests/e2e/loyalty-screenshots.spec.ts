@@ -7,8 +7,12 @@ const API = '/api/v1/public/demo';
 type Order = { guestToken: string; staffToken: string };
 
 const newOrder = async (c: BrowserContext) => (await (await c.request.post(`${API}/orders`, { data: { locale: 'tr' } })).json()) as Order;
-const ready = (c: BrowserContext, o: Order) => c.request.post(`${API}/staff/${o.staffToken}/status`, { data: { status: 'ready' } });
-const ack = (c: BrowserContext, o: Order) => c.request.post(`${API}/guest/${o.guestToken}/ack`);
+const status = (c: BrowserContext, o: Order, s: string) => c.request.post(`${API}/staff/${o.staffToken}/status`, { data: { status: s } });
+/** Ready, then Delivered: the stamp comes with the second one. */
+const deliver = async (c: BrowserContext, o: Order) => {
+  await status(c, o, 'ready');
+  await status(c, o, 'completed');
+};
 
 test('shots', async ({ context, browser }) => {
   test.setTimeout(120_000);
@@ -25,8 +29,7 @@ test('shots', async ({ context, browser }) => {
   await expect(card).toHaveAttribute('data-stamps', '0');
   await guest.waitForTimeout(500);
   await guest.screenshot({ path: `${dir}/02-card-started.png`, fullPage: true });
-  await ready(context, o);
-  await ack(context, o);
+  await deliver(context, o);
   await expect(card).toHaveAttribute('data-stamps', '1');
   await guest.waitForTimeout(450); // mid-landing: the stamp is still growing in
   await card.screenshot({ path: `${dir}/03-first-stamp-landing.png` });
@@ -37,8 +40,7 @@ test('shots', async ({ context, browser }) => {
   for (let i = 0; i < 4; i++) {
     o = await newOrder(context);
     await context.request.post(`${API}/guest/${o.guestToken}/loyalty`, { data: {} });
-    await ready(context, o);
-    await ack(context, o);
+    await deliver(context, o);
   }
   await guest.goto(`/demo/o/${o.guestToken}`);
   await expect(card).toHaveAttribute('data-stamps', '5');
@@ -49,8 +51,7 @@ test('shots', async ({ context, browser }) => {
   for (let i = 0; i < 2; i++) {
     o = await newOrder(context);
     await context.request.post(`${API}/guest/${o.guestToken}/loyalty`, { data: {} });
-    await ready(context, o);
-    await ack(context, o);
+    await deliver(context, o);
   }
   o = await newOrder(context);
   await guest.goto(`/demo/o/${o.guestToken}`);
@@ -58,8 +59,7 @@ test('shots', async ({ context, browser }) => {
   await expect(staff.getByTestId('staff-stamps')).toHaveText('7/8');
   await staff.waitForTimeout(400);
   await staff.screenshot({ path: `${dir}/07-staff-seven-of-eight.png`, fullPage: true });
-  await ready(context, o);
-  await ack(context, o);
+  await deliver(context, o);
   await expect(card).toHaveAttribute('data-reward', 'true');
   await guest.waitForTimeout(2600);
   await guest.screenshot({ path: `${dir}/08-reward-ready.png`, fullPage: true });
@@ -76,8 +76,7 @@ test('shots', async ({ context, browser }) => {
   for (let i = 0; i < 3; i++) {
     o = await newOrder(ar);
     await ar.request.post(`${API}/guest/${o.guestToken}/loyalty`, { data: { join: true } });
-    await ready(ar, o);
-    await ack(ar, o);
+    await deliver(ar, o);
   }
   const arPage = await ar.newPage();
   await arPage.goto(`/demo/o/${o.guestToken}?lang=ar`);
