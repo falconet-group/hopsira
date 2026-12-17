@@ -1,6 +1,6 @@
 # Hopsira status
 
-Last updated: 16 December 2026.
+Last updated: 17 December 2026.
 
 ## Done
 
@@ -65,6 +65,19 @@ Last updated: 16 December 2026.
   - Footer: "Powered by TheFalconetGroup" and an Instagram icon. The icon links to https://www.instagram.com/hopsira.tr/ and opens in a new tab.
   - Hover feedback on buttons, cards and footer links. Footer has page navigation. No social icons: Hopsira has no social accounts to link to yet.
   - Lighthouse after this change: landing pages 92 to 94 performance, 100 accessibility.
+- **Working stamp card in the demo** (17 December 2026, branch `claude/loyalty-card-741ec6`, not merged or pushed):
+  - On the guest order page the guest sees the approved Hopsira card (`LoyaltyCard.svelte`, unchanged look). One tap on "Kartımı başlat" starts it; a returning phone sees its card with no tap.
+  - One stamp per order, added by the server in the same database step that turns the order Ready. The database refuses a second stamp for the same order, so refresh, reconnect, "Teslim edildi" or a second phone add nothing. A card started after Ready still gets that order's stamp.
+  - The newest stamp pops in and keeps a soft ring, as on the design. Full card: "Ödülün hazır!" on the phone; the staff demo screen shows the card (for example 7/8) and, when full, "Ödül verildi". After that the card starts again; a stamp earned while a reward waits carries over.
+  - How the phone is recognised: a random card number in a cookie that the server sets and page scripts cannot read. No name, phone or e-mail. Only a hash of the number is stored. Clearing the browser's cookies, private browsing, or another browser or phone means a new empty card; the old stamps cannot be recovered (there is nothing to prove whose they were). A cookie was chosen over browser storage because iPhone Safari wipes script storage after 7 days without a visit; this still needs a check on a real iPhone.
+  - "Kartımı sil" on the guest page deletes the card and its stamps at once. Cards nobody opens for 400 days are deleted (`LOYALTY_INACTIVE_DAYS`).
+  - Venue settings: number of stamps (2 to 30) and the reward line. Demo defaults: 8 and "8. damgada içeceğin bizden" (`DEMO_LOYALTY_STAMPS`, `DEMO_LOYALTY_REWARD` in `.env.example`); stored in a `loyalty_program` row per venue, ready for a settings screen later.
+  - Database: migration `0002_loyalty` (programme, card, stamp ledger, order link), following spec 05 §3.5. Server: `apps/api/src/modules/loyalty`.
+  - Texts in five languages; Arabic right to left. AR/RU/DE wording needs the native check like the rest.
+  - Landing page: the "design example" note is gone; the section links to the live demo. The loyalty platform card is **not** marked "Bugün hazır", because its text also promises Apple Wallet, which is not built.
+  - Checks: 79 rule, 43 server (15 new) and 38 browser tests (4 new) pass; `pnpm check` clean. Screenshots: `docs/testing/loyalty-screenshots/`.
+  - Not built, on purpose: Apple Wallet and Google Wallet passes (need paid developer accounts, spec 09 §4), the 6-character card code and cashier scan, reversing a stamp on refund, the "one stamp per card per 10 minutes" abuse limit (it would block trying the demo), a venue settings screen.
+  - Different from the spec, to decide: the stamp is given at Ready (spec 09 §2 says at Completed); unused cards are deleted after 400 days, the longest a browser keeps the cookie (spec 12 §7 says 24 months).
 
 ## In progress
 
@@ -83,6 +96,13 @@ Last updated: 16 December 2026.
   - Until both exist, keep the site private, or change the example venue in `apps/web/src/lib/showcase.ts`.
 - Confirm the exact spelling and any link for "TheFalconetGroup" in the footer.
 - Decide whether the brand kit moves to dark navy too, or only the website.
+- **Stamp card decisions** (the card works in the demo with the defaults below):
+  - The rule: how many stamps (now 8) and what the reward is (now "your drink is on us at the 8th stamp"). Both are placeholder wording.
+  - Is the reward handed over on the visit that fills the card, or on the next one? The text can be read both ways.
+  - One tap to start the card (now), or a card for every guest automatically? One tap is the safer reading of KVKK and keeps the cookie "asked for by the guest".
+  - Stamp at Ready (now) or only at "Teslim edildi"?
+  - The loyalty platform card and the Pro plan text mention Apple Wallet. Reword them, or keep them unmarked until Wallet exists?
+  - For the lawyer (KVKK): (1) is a random card number with visit times personal data here, and on which legal basis (the spec assumes "contract, terms shown at creation"); (2) the cookie draft says "This site sets no cookies" and the privacy and KVKK drafts say the demo keeps nothing after 30 minutes: all three need a line about the stamp card cookie and stamps (not changed, drafts are the lawyer's); (3) is the one sentence under "Kartımı başlat" enough notice, or must it link to the KVKK text; (4) retention: 400 days without a visit, or another period; (5) for real venues the venue is the data controller and Hopsira the processor: the venue contract must say so; (6) one card per venue, never one Hopsira-wide card, so guests cannot be followed across venues.
 - Phase 0 inputs:
   - The WhatsApp Business number for the contact button.
   - Company name, address and MERSİS number for the footer and the legal pages.
