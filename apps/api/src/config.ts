@@ -28,6 +28,11 @@ export interface Config {
   demoPublicOrigin: string | null;
   /** Google review link the demo opens after "Geliyorum"; null if unset or not a Google review link. */
   demoReviewUrl: string | null;
+  /** Demo venue's stamp card: stamps that fill it, and its own reward wording (null = Hopsira's default text). */
+  demoLoyaltyStamps: number;
+  demoLoyaltyReward: string | null;
+  /** A card nobody opens for this many days is deleted with its stamps. */
+  loyaltyInactiveDays: number;
   lanHint: boolean;
   webPort: number;
   logLevel: string;
@@ -45,6 +50,9 @@ export function readConfig(env = process.env): Config {
     demoTtlMinutes: int(env.DEMO_TTL_MINUTES, 30),
     demoPublicOrigin: env.DEMO_PUBLIC_ORIGIN?.replace(/\/$/, '') || null,
     demoReviewUrl: env.DEMO_GOOGLE_REVIEW_URL && isGoogleReviewUrl(env.DEMO_GOOGLE_REVIEW_URL) ? env.DEMO_GOOGLE_REVIEW_URL : null,
+    demoLoyaltyStamps: int(env.DEMO_LOYALTY_STAMPS, 8),
+    demoLoyaltyReward: env.DEMO_LOYALTY_REWARD?.trim().slice(0, 80) || null,
+    loyaltyInactiveDays: int(env.LOYALTY_INACTIVE_DAYS, 400),
     lanHint: env.NODE_ENV !== 'production' && env.DEMO_LAN_HINT !== '0',
     webPort: int(env.WEB_PORT, 3000),
     logLevel: env.LOG_LEVEL || 'info',

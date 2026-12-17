@@ -90,6 +90,8 @@ export async function demoRoutes(app: FastifyInstance, { demo, bus, limiter, con
         if (role === 'staff') sse.send('presence', msg);
         return;
       }
+      // Stamp card changed: the page fetches it again. Not replayed; pages also fetch on reconnect.
+      if (msg && typeof msg === 'object' && 'loyalty' in msg) return sse.send('loyalty', {});
       const ev = msg as OrderEvent;
       if (replaying) queued.push(ev);
       else deliver(ev);

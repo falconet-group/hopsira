@@ -5,12 +5,14 @@ import type { Config } from './config.ts';
 import { memoryBus, type Bus } from './lib/bus.ts';
 import { RateLimiter } from './lib/rate-limit.ts';
 import { demoRoutes } from './modules/demo/routes.ts';
-import { DemoError, DemoService } from './modules/demo/service.ts';
+import { DEMO_VENUE, DemoError, DemoService, orderChannel } from './modules/demo/service.ts';
 import { GameError, RoomEngine, type EngineOptions } from './modules/games/engine.ts';
 import { demoGuestResolver, type GuestResolver } from './modules/games/identity.ts';
 import { GameResults } from './modules/games/results.ts';
 import { gameRoutes } from './modules/games/routes.ts';
 import { leadRoutes } from './modules/leads/routes.ts';
+import { loyaltyRoutes } from './modules/loyalty/routes.ts';
+import { LoyaltyError, LoyaltyService } from './modules/loyalty/service.ts';
 
 /** Tokens sit in demo URLs: never let them reach the logs. */
 const redactUrl = (url: string) =>
@@ -46,7 +48,20 @@ export async function buildApp({ db, config, bus = memoryBus(), logger = true, g
       : false,
   });
   const limiter = new RateLimiter();
-  const demo = new DemoService(db, bus, config.demoTtlMinutes, config.demoReviewUrl);
+  const loyalty = new LoyaltyService(
+    db,
+    bus,
+    {
+      restaurantId: DEMO_VENUE.restaurantId,
+      stampsRequired: config.demoLoyaltyStamps,
+      rewardText: config.demoLoyaltyReward ? { default: config.demoLoyaltyReward } : null,
+    },
+    config.loyaltyInactiveDays,
+    orderChannel,
+  );
+  const demo = new DemoService(db, bus, config.demoTtlMinutes, config.demoReviewUrl, (tx, id, status) =>
+    loyalty.onOrderStatus(tx, id, status),
+  );
   const resolver = resolverOpt ?? demoGuestResolver(demo, bus);
   const results = new GameResults(db);
   const engine = new RoomEngine(
@@ -61,7 +76,7 @@ export async function buildApp({ db, config, bus = memoryBus(), logger = true, g
       const fields = [...new Set(err.issues.map((i) => String(i.path[0] ?? '')))].filter(Boolean);
       return reply.code(400).send({ error: 'invalid', fields });
     }
-    if (err instanceof DemoError) return reply.code(err.status).send({ error: err.code });
+    if (err instanceof DemoError || err instanceof LoyaltyError) return reply.code(err.status).send({ error: err.code });
     if (err instanceof GameError) {
       if (typeof err.extra.retryAfter === 'number') reply.header('retry-after', String(err.extra.retryAfter));
       return reply.code(err.status).send({ error: err.code, ...err.extra });
@@ -77,6 +92,7 @@ export async function buildApp({ db, config, bus = memoryBus(), logger = true, g
       await demoRoutes(api, { demo, bus, limiter, config });
       await leadRoutes(api, { db, limiter, config });
       await gameRoutes(api, { engine, resolver, results, limiter, bus });
+      await loyaltyRoutes(api, { demo, loyalty, limiter });
     },
     { prefix: '/api/v1' },
   );
@@ -87,7 +103,9 @@ export async function buildApp({ db, config, bus = memoryBus(), logger = true, g
   // Game timers (turns, disconnects, the Ready pause) and the 30-day clean-up of results.
   const rooms = setInterval(() => engine.tick(), 1000);
   const gamePurge = setInterval(() => results.purgeOld().catch((e) => app.log.error(e)), 3_600_000);
+  const cardPurge = setInterval(() => loyalty.purgeInactive().catch((e) => app.log.error(e)), 3_600_000);
   app.addHook('onClose', async () => {
+    clearInterval(cardPurge);
     clearInterval(due);
     clearInterval(purge);
     clearInterval(rooms);
@@ -95,5 +113,5 @@ export async function buildApp({ db, config, bus = memoryBus(), logger = true, g
     limiter.close();
   });
 
-  return { app, demo, games: { engine, results } };
+  return { app, demo, loyalty, games: { engine, results } };
 }

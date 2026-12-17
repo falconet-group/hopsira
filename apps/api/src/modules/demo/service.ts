@@ -15,6 +15,7 @@ import type { Bus } from '../../lib/bus.ts';
 import { demoNumber, hashToken, newToken } from '../../lib/tokens.ts';
 
 export type DemoOrderRow = typeof demoOrder.$inferSelect;
+type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
 
 export const DEMO_ETA_SECONDS = 180;
 export const DEMO_PICKUP_POINT = 'Bar';
@@ -42,6 +43,8 @@ export class DemoService {
     private bus: Bus,
     private ttlMinutes: number,
     private reviewUrl: string | null = null,
+    /** Runs inside the transaction of every status change (the stamp card earns its stamp here). */
+    private onStatusTx: (tx: Tx, orderId: string, status: string) => Promise<void> = async () => {},
   ) {}
 
   async create(locale: Locale) {
@@ -131,6 +134,7 @@ export class DemoService {
         .where(and(...where))
         .returning();
       if (!o) throw new DemoError('conflict', 409);
+      if (changes.status) await this.onStatusTx(tx, o.id, o.status);
       await tx
         .insert(demoOrderEvent)
         .values({ orderId: o.id, seq: o.seq, type, data: this.toState(o) });
