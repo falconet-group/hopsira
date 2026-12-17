@@ -5,20 +5,25 @@ type Order = { guestToken: string; staffToken: string; number: number };
 
 const newOrder = async (request: APIRequestContext) =>
   (await (await request.post(`${API}/orders`, { data: { locale: 'tr' } })).json()) as Order;
-const pressReady = (request: APIRequestContext, o: Order) =>
-  request.post(`${API}/staff/${o.staffToken}/status`, { data: { status: 'ready' } });
+const setStatus = (request: APIRequestContext, o: Order, status: string) =>
+  request.post(`${API}/staff/${o.staffToken}/status`, { data: { status } });
+/** Staff press Ready, then "Teslim edildi" (Delivered): only the second one gives the stamp. */
+async function deliver(request: APIRequestContext, o: Order) {
+  await setStatus(request, o, 'ready');
+  await setStatus(request, o, 'completed');
+}
 
 /** A finished visit without the screen: the context's request shares the phone's card cookie. */
 async function quickVisit(context: BrowserContext) {
   const o = await newOrder(context.request);
   await context.request.post(`${API}/guest/${o.guestToken}/loyalty`, { data: { join: true } });
-  await pressReady(context.request, o);
+  await deliver(context.request, o);
 }
 
 const card = (p: Page) => p.getByTestId('loyalty');
 const stamps = (p: Page) => card(p).locator('.slot.on');
 
-test('earning a stamp: start the card, staff press Ready, the stamp lands', async ({ page, context }) => {
+test('earning a stamp: start the card, no stamp at Ready, the stamp lands at Delivered', async ({ page, context }) => {
   const o = await newOrder(context.request);
   await page.goto(`/demo/s/${o.staffToken}`);
   await expect(page.getByTestId('staff-loyalty')).toContainText('Misafir kart başlatmadı.');
@@ -39,8 +44,16 @@ test('earning a stamp: start the card, staff press Ready, the stamp lands', asyn
   expect(cookie).toMatchObject({ httpOnly: true, sameSite: 'Lax', path: '/api/v1/public/demo/guest' });
   expect(await guest.evaluate(() => document.cookie + JSON.stringify(localStorage))).not.toContain(cookie!.value);
 
+  // Ready rings the phone but gives no stamp yet.
   await page.getByTestId('press-ready').click();
   await expect(guest.getByRole('alertdialog')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Teslim edildi' })).toBeVisible();
+  await expect(card(guest)).toHaveAttribute('data-stamps', '0');
+  await expect(guest.getByTestId('loyalty-order')).toHaveAttribute('data-order', 'pending');
+  await expect(page.getByTestId('staff-stamps')).toHaveText('0/8');
+
+  await page.getByRole('button', { name: 'Teslim edildi' }).click();
+  await expect(guest.getByTestId('thanks')).toBeVisible();
   await expect(card(guest)).toHaveAttribute('data-stamps', '1', { timeout: 3000 });
   await expect(stamps(guest)).toHaveCount(1);
   // The newest stamp is the one that animates in and keeps the ring.
@@ -52,13 +65,18 @@ test('earning a stamp: start the card, staff press Ready, the stamp lands', asyn
   await expect(page.getByTestId('staff-stamps')).toHaveText('1/8');
 });
 
-test('no double stamp: refresh, reconnect, Delivered and a second phone add nothing', async ({ page, context, browser }) => {
+test('no double stamp: refresh, reconnect and a second phone add nothing', async ({ page, context, browser }) => {
   const o = await newOrder(context.request);
   const guest = await context.newPage();
   await guest.goto(`/demo/o/${o.guestToken}`);
   await guest.getByTestId('loyalty-start').click();
   await expect(card(guest)).toHaveAttribute('data-stamps', '0');
-  await pressReady(context.request, o);
+  await setStatus(context.request, o, 'ready');
+  await expect(guest.getByRole('alertdialog')).toBeVisible();
+  await expect(card(guest)).toHaveAttribute('data-stamps', '0');
+  await page.goto(`/demo/s/${o.staffToken}`);
+  await page.getByRole('button', { name: 'Teslim edildi' }).click();
+  await expect(guest.getByTestId('thanks')).toBeVisible();
   await expect(card(guest)).toHaveAttribute('data-stamps', '1');
 
   for (let i = 0; i < 2; i++) {
@@ -67,9 +85,7 @@ test('no double stamp: refresh, reconnect, Delivered and a second phone add noth
   }
   // Back from the background: the page reconnects and asks again.
   await guest.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow')));
-  await page.goto(`/demo/s/${o.staffToken}`);
-  await page.getByRole('button', { name: 'Teslim edildi' }).click();
-  await expect(guest.getByTestId('thanks')).toBeVisible();
+  await page.reload();
   await expect(card(guest)).toHaveAttribute('data-stamps', '1');
   await expect(stamps(guest)).toHaveCount(1);
   await expect(page.getByTestId('staff-stamps')).toHaveText('1/8');
@@ -101,6 +117,7 @@ test('full card: the reward shows, staff mark it used, the card starts again', a
   await expect(page.getByTestId('staff-stamps')).toHaveText('7/8');
   await expect(page.getByTestId('redeem')).toHaveCount(0);
   await page.getByTestId('press-ready').click();
+  await page.getByRole('button', { name: 'Teslim edildi' }).click();
 
   await expect(card(guest)).toHaveAttribute('data-reward', 'true');
   await expect(stamps(guest)).toHaveCount(8);

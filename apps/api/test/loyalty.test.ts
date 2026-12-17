@@ -46,11 +46,12 @@ const redeem = (app: T['app'], staffToken: string) =>
 const staffCard = async (app: T['app'], staffToken: string) =>
   (await app.inject({ url: `${API}/staff/${staffToken}/loyalty` })).json();
 
-/** One full visit on this phone: order, open the guest page, staff presses Ready. */
+/** One full visit on this phone: order, open the guest page, staff press Ready and then Delivered. */
 async function visit(app: T['app'], p: ReturnType<typeof phone>) {
   const o = await order(app);
   await p.sync(o.guestToken, true);
   await setStatus(app, o.staffToken, 'ready');
+  await setStatus(app, o.staffToken, 'completed');
   return o;
 }
 
@@ -66,7 +67,8 @@ describe('stamp card', () => {
     const joined = await p.sync(o.guestToken, true);
     expect(joined.json().card).toEqual({ stamps: 0, rewardReady: false, order: 'pending' });
     const set = String(joined.headers['set-cookie']);
-    expect(set).toMatch(/^hopsira_card=[A-Za-z0-9_-]{32}; Path=\/api\/v1\/public\/demo\/guest; Max-Age=\d+; HttpOnly; SameSite=Lax$/);
+    // The cookie lasts as long as an unused card is kept: 60 days.
+    expect(set).toMatch(/^hopsira_card=[A-Za-z0-9_-]{32}; Path=\/api\/v1\/public\/demo\/guest; Max-Age=5184000; HttpOnly; SameSite=Lax$/);
 
     // Only a hash of the card token is stored, and nothing about the person.
     const [card] = await t.db.select().from(loyaltyCard);
@@ -74,7 +76,7 @@ describe('stamp card', () => {
     expect(set).not.toContain(card!.tokenHash);
   });
 
-  it('adds one stamp when the order turns Ready, decided by the server', async () => {
+  it('adds one stamp when the order is marked Delivered, not at Ready, decided by the server', async () => {
     t = await testApp();
     const p = phone(t.app);
     const o = await order(t.app);
@@ -83,17 +85,21 @@ describe('stamp card', () => {
     expect((await p.sync(o.guestToken)).json().card).toMatchObject({ stamps: 0, order: 'pending' });
 
     await setStatus(t.app, o.staffToken, 'ready');
+    await t.app.inject({ method: 'POST', url: `${API}/guest/${o.guestToken}/ack` });
+    expect((await p.sync(o.guestToken)).json().card).toMatchObject({ stamps: 0, order: 'pending' });
+    expect(await t.db.select().from(stampEntry)).toHaveLength(0);
+
+    await setStatus(t.app, o.staffToken, 'completed');
     expect((await p.sync(o.guestToken)).json().card).toEqual({ stamps: 1, rewardReady: false, order: 'earned' });
     expect(await staffCard(t.app, o.staffToken)).toMatchObject({ card: { stamps: 1, rewardReady: false } });
   });
 
-  it('never gives the same order two stamps: refresh, reconnect, Completed, a second phone', async () => {
+  it('never gives the same order two stamps: refresh, reconnect, a second Delivered press, a second phone', async () => {
     t = await testApp();
     const p = phone(t.app);
     const o = await visit(t.app, p);
     for (let i = 0; i < 5; i++) await p.sync(o.guestToken, i % 2 === 0); // refreshes and reconnects
-    await setStatus(t.app, o.staffToken, 'completed');
-    await t.app.inject({ method: 'POST', url: `${API}/guest/${o.guestToken}/ack` });
+    expect((await setStatus(t.app, o.staffToken, 'completed')).statusCode).toBe(409);
     expect((await p.sync(o.guestToken)).json().card).toMatchObject({ stamps: 1, order: 'earned' });
 
     // Someone else opens the same order link: their card gets nothing from it.
@@ -103,14 +109,15 @@ describe('stamp card', () => {
     expect(await t.db.select().from(orderCardLink)).toHaveLength(1);
   });
 
-  it('holds when requests race: many joins and a Ready press at once still make one stamp', async () => {
+  it('holds when requests race: many joins and a Delivered press at once still make one stamp', async () => {
     t = await testApp();
     const p = phone(t.app);
     const o = await order(t.app);
     await p.sync(o.guestToken, true);
+    await setStatus(t.app, o.staffToken, 'ready');
     await Promise.all([
       p.sync(o.guestToken),
-      setStatus(t.app, o.staffToken, 'ready'),
+      setStatus(t.app, o.staffToken, 'completed'),
       p.sync(o.guestToken),
       p.sync(o.guestToken),
     ]);
@@ -118,11 +125,12 @@ describe('stamp card', () => {
     expect(await t.db.select().from(stampEntry)).toHaveLength(1);
   });
 
-  it('still stamps a card started after the order was already Ready', async () => {
+  it('still stamps a card started after the order was already Delivered', async () => {
     t = await testApp();
     const p = phone(t.app);
     const o = await order(t.app);
     await setStatus(t.app, o.staffToken, 'ready');
+    await setStatus(t.app, o.staffToken, 'completed');
     expect((await p.sync(o.guestToken, true)).json().card).toEqual({ stamps: 1, rewardReady: false, order: 'earned' });
   });
 
@@ -217,8 +225,8 @@ describe('stamp card', () => {
     expect(String(res.headers['set-cookie'])).toContain('Max-Age=0');
   });
 
-  it('deletes cards nobody has opened for the retention period', async () => {
-    t = await testApp({ LOYALTY_INACTIVE_DAYS: '400' });
+  it('deletes cards nobody has opened for 60 days, with their stamps', async () => {
+    t = await testApp();
     const active = phone(t.app);
     const stale = phone(t.app);
     await visit(t.app, active);
@@ -226,8 +234,13 @@ describe('stamp card', () => {
     const cards = await t.db.select().from(loyaltyCard);
     await t.db
       .update(loyaltyCard)
-      .set({ lastUsedAt: new Date(Date.now() - 401 * 86_400_000) })
+      .set({ lastUsedAt: new Date(Date.now() - 61 * 86_400_000) })
       .where(eq(loyaltyCard.id, cards[1]!.id));
+    // 59 days is still inside the period: that card stays.
+    await t.db
+      .update(loyaltyCard)
+      .set({ lastUsedAt: new Date(Date.now() - 59 * 86_400_000) })
+      .where(eq(loyaltyCard.id, cards[0]!.id));
     await t.loyalty.purgeInactive();
     expect((await t.db.select().from(loyaltyCard)).map((c) => c.id)).toEqual([cards[0]!.id]);
     expect(await t.db.select().from(stampEntry)).toHaveLength(1);
