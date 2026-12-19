@@ -58,9 +58,11 @@ export async function demoRoutes(app: FastifyInstance, { demo, bus, limiter, con
 
   for (const role of ['guest', 'staff'] as const) {
     app.get(`/public/demo/${role}/:token`, async (req, reply) => {
-      const { row } = await load(role, req);
+      const { token, row } = await load(role, req);
       reply.header('cache-control', 'no-store');
-      return demo.toState(row, role === 'staff');
+      const state = demo.toState(row, role === 'staff');
+      if (role === 'guest' && !(await demo.findGuest(token)).verified) return { ...state, reduced: true };
+      return state;
     });
 
     app.get(`/public/demo/${role}/:token/stream`, async (req, reply) => {
@@ -118,6 +120,8 @@ export async function demoRoutes(app: FastifyInstance, { demo, bus, limiter, con
 
   app.post('/public/demo/guest/:token/ack', async (req, reply) => {
     const { token, row } = await load('guest', req);
+    // A number-only session may watch but not answer for the guest (spec 12 §5).
+    if (!(await demo.findGuest(token)).verified) throw new DemoError('reduced', 403);
     const r = limiter.hit(`ack:${token}`, 20, 60_000);
     if (!r.ok) return tooMany(reply, r.retryAfterSeconds);
     return demo.toState(await demo.acknowledge(row));

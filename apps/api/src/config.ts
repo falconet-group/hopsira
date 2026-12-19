@@ -25,6 +25,8 @@ export interface Config {
   demoOrderLimitPerHour: number;
   leadLimitPerHour: number;
   demoTtlMinutes: number;
+  /** How long a demo counter (venue QR) and its orders are kept. */
+  demoVenueTtlHours: number;
   demoPublicOrigin: string | null;
   /** Google review link the demo opens after "Geliyorum"; null if unset or not a Google review link. */
   demoReviewUrl: string | null;
@@ -48,6 +50,7 @@ export function readConfig(env = process.env): Config {
     demoOrderLimitPerHour: int(env.DEMO_ORDER_LIMIT_PER_HOUR, 5),
     leadLimitPerHour: int(env.LEAD_LIMIT_PER_HOUR, 5),
     demoTtlMinutes: int(env.DEMO_TTL_MINUTES, 30),
+    demoVenueTtlHours: int(env.DEMO_VENUE_TTL_HOURS, 36),
     demoPublicOrigin: env.DEMO_PUBLIC_ORIGIN?.replace(/\/$/, '') || null,
     demoReviewUrl: env.DEMO_GOOGLE_REVIEW_URL && isGoogleReviewUrl(env.DEMO_GOOGLE_REVIEW_URL) ? env.DEMO_GOOGLE_REVIEW_URL : null,
     demoLoyaltyStamps: int(env.DEMO_LOYALTY_STAMPS, 8),

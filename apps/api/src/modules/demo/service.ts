@@ -10,7 +10,7 @@ import {
   type OrderEvent,
   type OrderEventType,
 } from '@hopsira/contracts';
-import { demoOrder, demoOrderEvent, type Db } from '@hopsira/db';
+import { demoGuestSession, demoOrder, demoOrderEvent, type Db } from '@hopsira/db';
 import type { Bus } from '../../lib/bus.ts';
 import { demoNumber, hashToken, newToken } from '../../lib/tokens.ts';
 
@@ -25,7 +25,16 @@ export const DEMO_VENUE = { restaurantId: 'hopsira-demo', branchId: 'hopsira-dem
 
 export class DemoError extends Error {
   constructor(
-    public code: 'not_found' | 'invalid_transition' | 'conflict' | 'not_ready',
+    public code:
+      | 'not_found'
+      | 'invalid_transition'
+      | 'conflict'
+      | 'not_ready'
+      | 'reduced'
+      | 'number_open'
+      | 'numbers_full'
+      | 'collected'
+      | 'other_day',
     public status: number,
   ) {
     super(code);
@@ -67,14 +76,31 @@ export class DemoService {
   }
 
   async find(role: 'guest' | 'staff', token: string): Promise<DemoOrderRow> {
-    const col = role === 'guest' ? demoOrder.guestTokenHash : demoOrder.staffTokenHash;
+    if (role === 'guest') return (await this.findGuest(token)).row;
     const [row] = await this.db
       .select()
       .from(demoOrder)
-      .where(and(eq(col, hashToken(token)), gt(demoOrder.expiresAt, new Date())))
+      .where(and(eq(demoOrder.staffTokenHash, hashToken(token)), gt(demoOrder.expiresAt, new Date())))
       .limit(1);
     if (!row) throw new DemoError('not_found', 404);
     return row;
+  }
+
+  /** A guest reaches an order by its own QR token (verified), or by a session opened from the
+   *  counter QR by typing the number. A number-only session is not verified: it may only watch. */
+  async findGuest(token: string): Promise<{ row: DemoOrderRow; verified: boolean }> {
+    const hash = hashToken(token);
+    const alive = gt(demoOrder.expiresAt, new Date());
+    const [own] = await this.db.select().from(demoOrder).where(and(eq(demoOrder.guestTokenHash, hash), alive)).limit(1);
+    if (own) return { row: own, verified: true };
+    const [typed] = await this.db
+      .select({ row: demoOrder, verified: demoGuestSession.verified })
+      .from(demoGuestSession)
+      .innerJoin(demoOrder, eq(demoOrder.id, demoGuestSession.orderId))
+      .where(and(eq(demoGuestSession.tokenHash, hash), alive))
+      .limit(1);
+    if (!typed) throw new DemoError('not_found', 404);
+    return typed;
   }
 
   toState(row: DemoOrderRow, withPresence = false): DemoOrderState {

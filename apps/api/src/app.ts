@@ -13,10 +13,12 @@ import { gameRoutes } from './modules/games/routes.ts';
 import { leadRoutes } from './modules/leads/routes.ts';
 import { loyaltyRoutes } from './modules/loyalty/routes.ts';
 import { LoyaltyError, LoyaltyService } from './modules/loyalty/service.ts';
+import { venueRoutes } from './modules/venue/routes.ts';
+import { VenueService } from './modules/venue/service.ts';
 
 /** Tokens sit in demo URLs: never let them reach the logs. */
 const redactUrl = (url: string) =>
-  url.replace(/\/(guest|staff)\/[^/?]+/, '/$1/[token]').replace(/\?.*$/, '');
+  url.replace(/\/(guest|staff|counter)\/[^/?]+/, '/$1/[token]').replace(/\?.*$/, '');
 
 export interface BuildOptions {
   db: Db;
@@ -27,9 +29,11 @@ export interface BuildOptions {
   games?: EngineOptions;
   /** Tests replace the demo resolver to simulate guests at different branches. */
   resolver?: GuestResolver;
+  /** Tests move the clock that decides the business day. */
+  now?: () => number;
 }
 
-export async function buildApp({ db, config, bus = memoryBus(), logger = true, games: gameOpts, resolver: resolverOpt }: BuildOptions) {
+export async function buildApp({ db, config, bus = memoryBus(), logger = true, games: gameOpts, resolver: resolverOpt, now }: BuildOptions) {
   const app = Fastify({
     // The web server on this machine is the only proxy we trust for X-Forwarded-For.
     trustProxy: ['127.0.0.1', '::1'],
@@ -62,6 +66,7 @@ export async function buildApp({ db, config, bus = memoryBus(), logger = true, g
   const demo = new DemoService(db, bus, config.demoTtlMinutes, config.demoReviewUrl, (tx, id, status) =>
     loyalty.onOrderStatus(tx, id, status),
   );
+  const venues = new VenueService(db, config.demoVenueTtlHours, now);
   const resolver = resolverOpt ?? demoGuestResolver(demo, bus);
   const results = new GameResults(db);
   const engine = new RoomEngine(
@@ -93,13 +98,17 @@ export async function buildApp({ db, config, bus = memoryBus(), logger = true, g
       await leadRoutes(api, { db, limiter, config });
       await gameRoutes(api, { engine, resolver, results, limiter, bus });
       await loyaltyRoutes(api, { demo, loyalty, limiter, cookieDays: config.loyaltyInactiveDays });
+      await venueRoutes(api, { demo, venues, limiter, config });
     },
     { prefix: '/api/v1' },
   );
 
   // Background work: scheduled Ready presses and expiry of sandbox orders.
   const due = setInterval(() => demo.runDue().catch((e) => app.log.error(e)), 1000);
-  const purge = setInterval(() => demo.purgeExpired().catch((e) => app.log.error(e)), 60_000);
+  const purge = setInterval(
+    () => void demo.purgeExpired().then(() => venues.purgeExpired()).catch((e) => app.log.error(e)),
+    60_000,
+  );
   // Game timers (turns, disconnects, the Ready pause) and the 30-day clean-up of results.
   const rooms = setInterval(() => engine.tick(), 1000);
   const gamePurge = setInterval(() => results.purgeOld().catch((e) => app.log.error(e)), 3_600_000);
@@ -113,5 +122,5 @@ export async function buildApp({ db, config, bus = memoryBus(), logger = true, g
     limiter.close();
   });
 
-  return { app, demo, loyalty, games: { engine, results } };
+  return { app, demo, loyalty, venues, games: { engine, results } };
 }

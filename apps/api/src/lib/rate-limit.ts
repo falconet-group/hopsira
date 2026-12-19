@@ -28,6 +28,15 @@ export class RateLimiter {
     return { ok: true, retryAfterSeconds: 0 };
   }
 
+  /** Would the next hit pass? Counts nothing: used to count only failed tries. */
+  peek(key: string, limit: number, windowMs: number): LimitResult {
+    const t = this.now();
+    const list = (this.hits.get(key) ?? []).filter((x) => x > t - windowMs);
+    if (list.length < limit) return { ok: true, retryAfterSeconds: 0 };
+    const oldest = list[0] ?? t;
+    return { ok: false, retryAfterSeconds: Math.max(1, Math.ceil((oldest + windowMs - t) / 1000)) };
+  }
+
   private prune() {
     const cutoff = this.now() - 3_600_000;
     for (const [k, list] of this.hits) {

@@ -47,7 +47,11 @@ export async function loyaltyRoutes(app: FastifyInstance, { demo, loyalty, limit
   const load = async (role: 'guest' | 'staff', req: FastifyRequest) => {
     const { token } = TokenParams.parse(req.params);
     if (!isTokenShape(token)) throw new DemoError('not_found', 404);
-    return { token, row: await demo.find(role, token) };
+    if (role === 'staff') return { token, row: await demo.find(role, token) };
+    // The stamp card is for verified sessions only: the order's own QR, or number + check code.
+    const { row, verified } = await demo.findGuest(token);
+    if (!verified) throw new DemoError('reduced', 403);
+    return { token, row };
   };
 
   // Guest: read the card, link this order to it, and with `join` start a card on this phone.

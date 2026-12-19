@@ -43,6 +43,8 @@ export const DemoOrderState = z.object({
   reviewUrl: z.string().nullable(),
   /** Staff view only: number of open guest pages for this order. */
   guestsOnline: z.number().int().optional(),
+  /** Guest state fetch only: true for a session opened by number alone, which may only watch. */
+  reduced: z.boolean().optional(),
 });
 export type DemoOrderState = z.infer<typeof DemoOrderState>;
 
@@ -87,6 +89,62 @@ export const LoyaltyState = z.object({
 export type LoyaltyState = z.infer<typeof LoyaltyState>;
 
 export const LoyaltySyncRequest = z.object({ join: z.boolean().optional() }).default({});
+
+/** Branch setting for the counter QR (spec 05 `typed_number_policy`). */
+export const TYPED_NUMBER_POLICIES = ['with_code', 'number_only'] as const;
+export const TypedNumberPolicy = z.enum(TYPED_NUMBER_POLICIES);
+export type TypedNumberPolicy = z.infer<typeof TypedNumberPolicy>;
+
+/** Order numbers run 1 to 999 inside a business day (spec 05 §4). */
+export const ORDER_NUMBER_MAX = 999;
+/** 32 characters that are hard to mix up: no I, O, 0 or 1. */
+export const CHECK_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+export const CreateVenueRequest = z.object({ locale: Locale.default('tr'), checkCode: z.boolean().default(true) }).default({});
+export const CreateVenueResponse = z.object({ slug: z.string(), staffToken: z.string(), expiresAt: z.string() });
+export type CreateVenueResponse = z.infer<typeof CreateVenueResponse>;
+
+/** What the counter QR page needs before the guest types anything. */
+export const VenueInfo = z.object({ slug: z.string(), needsCode: z.boolean() });
+export type VenueInfo = z.infer<typeof VenueInfo>;
+
+export const VenueLookupRequest = z.object({
+  number: z.coerce.number().int().min(1).max(ORDER_NUMBER_MAX),
+  code: z.string().trim().max(8).optional(),
+  /** Random id kept in the browser, used only to count wrong tries (spec 12 §5). */
+  clientKey: z.string().regex(/^[A-Za-z0-9_-]{8,64}$/).optional(),
+});
+export const VenueLookupResponse = z.object({ guestToken: z.string(), reduced: z.boolean() });
+export type VenueLookupResponse = z.infer<typeof VenueLookupResponse>;
+
+export const CounterOrder = z.object({
+  orderId: z.string().uuid(),
+  number: z.number().int(),
+  checkCode: z.string().nullable(),
+  status: DemoStatus,
+  typed: z.boolean(),
+  acknowledgedAt: z.string().nullable(),
+  createdAt: z.string(),
+});
+export type CounterOrder = z.infer<typeof CounterOrder>;
+
+export const CounterState = z.object({
+  slug: z.string(),
+  policy: TypedNumberPolicy,
+  businessDay: z.string(),
+  expiresAt: z.string(),
+  orders: z.array(CounterOrder),
+});
+export type CounterState = z.infer<typeof CounterState>;
+
+export const CounterCreateOrderRequest = z
+  .object({ number: z.coerce.number().int().min(1).max(ORDER_NUMBER_MAX).optional() })
+  .default({});
+/** The tokens are shown once, so the counter can also offer the order's own QR. */
+export const CounterCreateOrderResponse = z.object({ order: CounterOrder, guestToken: z.string(), staffToken: z.string() });
+export type CounterCreateOrderResponse = z.infer<typeof CounterCreateOrderResponse>;
+
+export const CounterSettingsRequest = z.object({ policy: TypedNumberPolicy });
 
 export const DemoConfigResponse = z.object({
   /** Origin to put in the guest QR code, or null to use the page's own origin. */

@@ -13,6 +13,23 @@ import {
   uuid,
 } from 'drizzle-orm/pg-core';
 
+/** A throwaway demo branch with one counter QR: guests scan it and type their order number
+ *  (spec 08 §1.1). `typedNumberPolicy` is the branch setting from spec 05: `with_code` asks for
+ *  the 2-character check code too, `number_only` gives the reduced view. */
+export const demoVenue = pgTable(
+  'demo_venue',
+  {
+    id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+    slug: text('slug').notNull().unique(),
+    staffTokenHash: text('staff_token_hash').notNull().unique(),
+    typedNumberPolicy: text('typed_number_policy').notNull().default('with_code'),
+    locale: text('locale').notNull().default('tr'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [index('demo_venue_expires_idx').on(t.expiresAt)],
+);
+
 /** A sandbox order on the Hopsira demo branch. Deleted after it expires. */
 export const demoOrder = pgTable(
   'demo_order',
@@ -32,11 +49,38 @@ export const demoOrder = pgTable(
     acknowledgedAt: timestamp('acknowledged_at', { withTimezone: true }),
     completedAt: timestamp('completed_at', { withTimezone: true }),
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    /** Set for orders made on a demo counter; null for the single-order demo. */
+    venueId: uuid('venue_id').references(() => demoVenue.id, { onDelete: 'cascade' }),
+    /** The branch's business day the order belongs to, as YYYY-MM-DD (spec 05 §4). */
+    businessDay: text('business_day'),
+    /** 2 characters the guest types with the number where the branch uses check codes. */
+    checkCode: text('check_code'),
+    /** `issued` by Hopsira or `typed` by the cashier from the till receipt. */
+    numberSource: text('number_source'),
   },
   (t) => [
     index('demo_order_expires_idx').on(t.expiresAt),
     index('demo_order_scheduled_idx').on(t.scheduledReadyAt),
+    // A number is unique among the open orders of one branch and business day.
+    uniqueIndex('demo_order_open_number')
+      .on(t.venueId, t.businessDay, t.number)
+      .where(sql`${t.venueId} is not null and ${t.status} in ('waiting', 'preparing', 'ready')`),
   ],
+);
+
+/** A guest who reached an order by typing its number. The raw token is never stored.
+ *  `verified` is false for number-only lookups: those get the reduced view (spec 12 §5). */
+export const demoGuestSession = pgTable(
+  'demo_guest_session',
+  {
+    tokenHash: text('token_hash').primaryKey(),
+    orderId: uuid('order_id')
+      .notNull()
+      .references(() => demoOrder.id, { onDelete: 'cascade' }),
+    verified: boolean('verified').notNull().default(false),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('demo_guest_session_order_idx').on(t.orderId)],
 );
 
 /** Append-only event log per order; `seq` lets a reconnecting client replay what it missed. */
