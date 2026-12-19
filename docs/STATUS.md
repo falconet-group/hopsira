@@ -1,6 +1,6 @@
 # Hopsira status
 
-Last updated: 17 December 2026.
+Last updated: 19 December 2026.
 
 ## Done
 
@@ -67,7 +67,19 @@ Last updated: 17 December 2026.
   - Footer: "Powered by TheFalconetGroup" and an Instagram icon. The icon links to https://www.instagram.com/hopsira.tr/ and opens in a new tab.
   - Hover feedback on buttons, cards and footer links. Footer has page navigation. No social icons: Hopsira has no social accounts to link to yet.
   - Lighthouse after this change: landing pages 92 to 94 performance, 100 accessibility.
-- **Working stamp card in the demo** (17 December 2026, branch `claude/loyalty-card-741ec6`, not merged or pushed):
+- **One QR on the counter, the guest types the order number** (19 December 2026, founder approved; on `main`, not pushed):
+  - How to try it: on the landing page demo, "Tek QR ile dene" opens a counter screen for a throwaway test venue (deleted after 36 hours, `DEMO_VENUE_TTL_HOURS`).
+  - Guest page `/v/{branch}` (spec 08 §1.1): "Sipariş numaranı gir", a large number field, "Takip et". Five languages, Arabic right to left; numbers and codes stay left to right.
+  - Counter screen: "Yeni sipariş" gives the next free number of the business day (1 to 999, wraps to 1, skips numbers still open). Or the cashier types the number from the till receipt; a number that is still open is refused with "Bu numara açık". Then "Hazır" rings the guest and "Teslim edildi" closes the order. The list refreshes every 4 seconds.
+  - The typed number opens the same waiting page as the order's own QR: status, Ready alert, games, stamp card. The order's own QR is still made for every order and shown on the counter screen right after "Yeni sipariş" (no typing).
+  - Check code, a setting per branch (on by default in the demo): each order gets 2 characters ("42 · KM") that the guest types with the number. With the code the guest gets the full page.
+  - **Without the code the guest gets a reduced page**: status, Ready alert and games, but no "Geliyorum" sent to staff and no stamp card, with the line "Tam takip için kasadaki QR'ı okut". This follows spec 03 §1.2 and spec 12 §5: anyone can guess a number from 1 to 999, so a number alone must not be able to take another guest's stamp. The request for this work asked for the full page after typing; that holds with the check code on. Founders to confirm (see below).
+  - Protections: only today's open orders open a session. Messages for the rest: "Bu numarayı bulamadık. Fişteki numarayı kontrol et." (also for a wrong check code, so a guesser learns nothing), "Bu sipariş teslim edildi.", "Bu sipariş bugüne ait değil." Five wrong tries in a minute from one browser: a wait with a countdown. 30 tries a minute per address and 600 per branch. The business day ends at 05:00 Istanbul time. The stamp still comes only at "Teslim edildi".
+  - Database: migration `0003_venue_typed_number` (test venue, business day, check code and number source on the order, a guest session per typed lookup; the database itself refuses two open orders with one number). Server: `apps/api/src/modules/venue`.
+  - Checks: 79 rule, 52 server (9 new) and 41 browser tests (3 new) pass; `pnpm check` clean.
+  - Not built, on purpose: real venues and staff sign-in (PIN, paired device: phase 1), so the counter is a test venue anyone can open; a printable poster of the counter QR; printing the check code on a ticket (the till receipt does not carry it, so with codes on the cashier shows or tells the 2 characters); venue name and logo on the guest page (it says "Demo Kafe"); a prep-time choice per order; live push to the counter screen (it polls).
+  - AR/RU/DE wording needs the native check like the rest.
+- **Working stamp card in the demo** (17 December 2026, merged into `main` and pushed on 18 December 2026):
   - On the guest order page the guest sees the approved Hopsira card (`LoyaltyCard.svelte`, unchanged look). One tap on "Kartımı başlat" starts it; a returning phone sees its card with no tap.
   - One stamp per order, given only when staff mark the order "Teslim edildi" (Delivered), not at Ready (founder decision, 18 December 2026). The server adds it in the same database step that marks the order delivered. The database refuses a second stamp for the same order, so refresh, reconnect or a second phone add nothing. A card started after delivery still gets that order's stamp. An order that staff never mark delivered gives no stamp.
   - The newest stamp pops in and keeps a soft ring, as on the design. Full card: "Ödülün hazır!" on the phone; the staff demo screen shows the card (for example 7/8) and, when full, "Ödül verildi". After that the card starts again; a stamp earned while a reward waits carries over.
@@ -99,6 +111,9 @@ Last updated: 17 December 2026.
   - Until both exist, keep the site private, or change the example venue in `apps/web/src/lib/showcase.ts`.
 - Confirm the exact spelling and any link for "TheFalconetGroup" in the footer.
 - Decide whether the brand kit moves to dark navy too, or only the website.
+- **Counter QR decisions:**
+  - Check code on or off as the default for a venue? On: the guest types number + 2 characters and gets the full page with the stamp card, but the cashier must show or tell the 2 characters (the till receipt does not have them). Off: the number alone is enough, but the guest only watches and is rung; no "Geliyorum", no stamp card.
+  - Or accept the risk and give the full page for a number alone? Then anyone who guesses a number could start a card on another guest's order and take its stamp. Not recommended.
 - **Stamp card decisions** (the card works in the demo with the defaults below):
   - The rule: how many stamps (now 8) and what the reward is (now "your drink is on us at the 8th stamp"). Both are placeholder wording.
   - Is the reward handed over on the visit that fills the card, or on the next one? The text can be read both ways.
