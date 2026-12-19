@@ -30,6 +30,8 @@ export class GuestSession {
   dismissed = $state(false);
   now = $state(Date.now());
   ios = $state(false);
+  /** Opened by number alone at the counter QR: status and the Ready alert only (spec 12 §5). */
+  reduced = $state(false);
   /** Goes up whenever the stamp card may have changed; the card on the order screen fetches again. */
   loyaltyTick = $state(0);
 
@@ -77,7 +79,10 @@ export class GuestSession {
       eventTypes: ['order.status', 'order.scheduled', 'order.acknowledged', 'loyalty'],
       onState: (s, source) => {
         this.order = s;
-        if (source !== 'event') this.loyaltyTick++; // first load, reconnect, back to the foreground
+        if (source !== 'event') {
+          this.reduced = s.reduced === true; // only the state fetch says so; stream events never do
+          this.loyaltyTick++; // first load, reconnect, back to the foreground
+        }
       },
       onEvent: (type) => {
         if (type === 'loyalty') this.loyaltyTick++;
@@ -112,6 +117,7 @@ export class GuestSession {
   async coming() {
     this.dismissed = true;
     this.stopRing();
+    if (this.reduced) return; // a number-only session closes the card on this phone only
     const res = await fetch(`${this.orderApi}/ack`, { method: 'POST', keepalive: true }).catch(() => null);
     if (res?.ok) this.order = (await res.json()) as DemoOrderState;
     else if (res?.status !== 409) this.dismissed = false; // not recorded: bring the card back to try again

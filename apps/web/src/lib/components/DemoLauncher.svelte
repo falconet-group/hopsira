@@ -1,7 +1,7 @@
 <script lang="ts">
   // "Make your phone ring": a real sandbox order, a QR for the phone, and the staff panel
   // on this screen as the second screen (spec 01 W-3, spec 06 §2.6).
-  import type { CreateDemoOrderResponse, Locale } from '@hopsira/contracts';
+  import type { CreateDemoOrderResponse, CreateVenueResponse, Locale } from '@hopsira/contracts';
   import type { Messages } from '@hopsira/i18n';
   import StaffPanel from './StaffPanel.svelte';
 
@@ -46,6 +46,27 @@
     }
   }
 
+  /** The other way in: one QR on the counter, the guest types the order number. */
+  let counterBusy = $state(false);
+  async function startCounter() {
+    counterBusy = true;
+    try {
+      const res = await fetch('/api/v1/public/demo/venues', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ locale }),
+      });
+      if (res.status === 429) throw new Error(m.demo.rateLimited);
+      if (!res.ok) throw new Error(m.demo.error);
+      const { staffToken } = (await res.json()) as CreateVenueResponse;
+      location.assign(`/demo/c/${staffToken}?lang=${locale}`);
+    } catch (e) {
+      errorText = e instanceof Error && e.message ? e.message : m.demo.error;
+      phase = 'error';
+      counterBusy = false;
+    }
+  }
+
   const localGuestHref = $derived(order ? `/demo/o/${order.guestToken}?lang=${locale}` : '#');
   const staffHref = $derived(order ? `/demo/s/${order.staffToken}?lang=${locale}` : '#');
 </script>
@@ -54,6 +75,9 @@
   {#if phase !== 'ready'}
     <button class="btn btn-primary start" onclick={start} disabled={phase === 'creating'} data-testid="start-demo">
       {phase === 'creating' ? m.demo.starting : m.demo.start}
+    </button>
+    <button class="btn btn-secondary" onclick={startCounter} disabled={counterBusy || phase === 'creating'} data-testid="start-counter">
+      {m.counter.start}
     </button>
     {#if phase === 'error'}<p class="error" role="alert">{errorText}</p>{/if}
     <p class="small">{m.demo.expires}</p>

@@ -65,7 +65,11 @@
       </TrackingCard>
     {/if}
 
-    {#if s.order}<LoyaltyPanel {s} />{/if}
+    {#if s.order && s.reduced}
+      <p class="reduced" data-testid="reduced-note">{m.venue.reduced}</p>
+    {:else if s.order}
+      <LoyaltyPanel {s} />
+    {/if}
 
     {#if showGames}
       <a class="games" href={s.href('/games')} data-testid="open-games">
@@ -122,6 +126,11 @@
     display: grid;
     align-content: start;
     gap: var(--s4);
+  }
+  .reduced {
+    text-align: center;
+    font-size: 15px;
+    color: var(--grey);
   }
   .unlock {
     display: grid;
