@@ -36,7 +36,6 @@
     </article>
   {/each}
 </div>
-<p class="note">{m.pricing.note}</p>
 
 <style>
   .plans {
@@ -81,11 +80,5 @@
     display: grid;
     gap: 6px;
     font-size: 15px;
-  }
-  .note {
-    margin-top: var(--s4);
-    color: var(--grey);
-    font-size: 14px;
-    max-width: 70ch;
   }
 </style>

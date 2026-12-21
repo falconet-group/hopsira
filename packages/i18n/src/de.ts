@@ -44,7 +44,6 @@ export const de: Messages = {
     again: 'Neue Testbestellung',
     error: 'Die Testbestellung konnte nicht erstellt werden. Bitte gleich noch einmal versuchen.',
     rateLimited: 'Zu viele Versuche. Bitte später erneut versuchen.',
-    expires: 'Testbestellungen werden nach 30 Minuten gelöscht.',
   },
   why: {
     title: 'Pager oder Handy?',
@@ -167,12 +166,11 @@ export const de: Messages = {
     yearly: 'Jährlich {price} + MwSt. (12 Monate, 10 bezahlen)',
     free: 'Kostenlos',
     quote: 'Auf Anfrage',
-    note: 'Hopsira ist noch nicht im Verkauf; die Paketinhalte stehen zum Start fest. Tägliche Bestelllimits sind weich: Zur Stoßzeit hält nichts an. Hopsira nimmt keine Zahlungen an; Zahlungen bleiben an Ihrer Kasse.',
     cta: 'Demo anfragen',
     plans: {
-      free: { name: 'Kostenlos', features: ['1 Filiale · 50 Bestellungen am Tag · 1 Personalgerät', 'Gastseite und Fertig-Alarm', 'Personal-Bildschirm', 'Google-Bewertungsknopf', 'Vier gewinnt (gegen den Computer)'] },
-      starter: { name: 'Başlangıç', features: ['1 Filiale · 250 Bestellungen am Tag · 2 Personalgeräte', 'Alles aus Kostenlos', 'TV-Nummernanzeige', 'Ihr Logo und Ihre Farben', 'Alle Spiele, Basisberichte'] },
-      pro: { name: 'Pro', features: ['1 Filiale · 1.000 Bestellungen am Tag · 10 Personalgeräte', 'Alles aus Başlangıç', 'Treuekarte (Web und Apple Wallet)', 'Berichte und Export', 'Bevorzugter Support'] },
+      free: { name: 'Kostenlos', features: ['1 Filiale · 50 Bestellungen am Tag', 'Gastseite und Fertig-Alarm', 'Personal-Bildschirm', 'Google-Bewertungsknopf', 'Vier gewinnt (gegen den Computer)'] },
+      starter: { name: 'Başlangıç', features: ['1 Filiale · 250 Bestellungen am Tag', 'Alles aus Kostenlos', 'TV-Nummernanzeige', 'Ihr Logo und Ihre Farben', 'Alle Spiele, Basisberichte'] },
+      pro: { name: 'Pro', features: ['1 Filiale · 1.000 Bestellungen am Tag', 'Alles aus Başlangıç', 'Treuekarte (Web und Apple Wallet)', 'Berichte und Export', 'Bevorzugter Support'] },
       enterprise: { name: 'Unternehmen', features: ['Mehrere Filialen, eigene Limits', 'Filialvergleiche', 'Service-Level-Vereinbarung (SLA)', 'Einrichtungshilfe und API'] },
     },
   },

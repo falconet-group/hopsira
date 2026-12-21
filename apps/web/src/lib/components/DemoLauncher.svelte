@@ -80,7 +80,6 @@
       {m.counter.start}
     </button>
     {#if phase === 'error'}<p class="error" role="alert">{errorText}</p>{/if}
-    <p class="small">{m.demo.expires}</p>
   {:else if order}
     <div class="grid">
       <div class="panel scan">

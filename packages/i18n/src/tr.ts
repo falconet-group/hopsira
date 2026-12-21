@@ -44,7 +44,6 @@ export const tr = {
     again: 'Yeni deneme siparişi',
     error: 'Deneme siparişi oluşturulamadı. Biraz sonra tekrar dene.',
     rateLimited: 'Çok fazla deneme. Biraz sonra tekrar dene.',
-    expires: 'Deneme siparişleri 30 dakika sonra silinir.',
   },
   why: {
     title: 'Çağrı cihazı mı, telefon mu?',
@@ -167,12 +166,11 @@ export const tr = {
     yearly: 'Yıllık {price} + KDV (12 ay, 10 ay öde)',
     free: 'Ücretsiz',
     quote: 'Teklif ile',
-    note: 'Hopsira henüz satışta değil; paket içerikleri lansmanda kesinleşir. Günlük sipariş limitleri esnektir: yoğun saatte hiçbir şey durmaz. Hopsira ödeme almaz; ödemeler sizin kasanızda kalır.',
     cta: 'Demo iste',
     plans: {
-      free: { name: 'Ücretsiz', features: ['1 şube · günde 50 sipariş · 1 personel cihazı', 'Misafir sayfası ve Hazır uyarısı', 'Personel ekranı', 'Google yorum butonu', 'Dört Taş (bilgisayara karşı)'] },
-      starter: { name: 'Başlangıç', features: ['1 şube · günde 250 sipariş · 2 personel cihazı', 'Ücretsiz paketteki her şey', 'TV numara ekranı', 'İşletmenizin logosu ve renkleri', 'Tüm oyunlar, temel raporlar'] },
-      pro: { name: 'Pro', features: ['1 şube · günde 1.000 sipariş · 10 personel cihazı', 'Başlangıç paketindeki her şey', 'Sadakat kartı (web ve Apple Wallet)', 'Raporlar ve dışa aktarma', 'Öncelikli destek'] },
+      free: { name: 'Ücretsiz', features: ['1 şube · günde 50 sipariş', 'Misafir sayfası ve Hazır uyarısı', 'Personel ekranı', 'Google yorum butonu', 'Dört Taş (bilgisayara karşı)'] },
+      starter: { name: 'Başlangıç', features: ['1 şube · günde 250 sipariş', 'Ücretsiz paketteki her şey', 'TV numara ekranı', 'İşletmenizin logosu ve renkleri', 'Tüm oyunlar, temel raporlar'] },
+      pro: { name: 'Pro', features: ['1 şube · günde 1.000 sipariş', 'Başlangıç paketindeki her şey', 'Sadakat kartı (web ve Apple Wallet)', 'Raporlar ve dışa aktarma', 'Öncelikli destek'] },
       enterprise: { name: 'Kurumsal', features: ['Çok şube, özel limitler', 'Şube karşılaştırma görünümleri', 'Hizmet seviyesi sözleşmesi (SLA)', 'Kurulum desteği ve API'] },
     },
   },

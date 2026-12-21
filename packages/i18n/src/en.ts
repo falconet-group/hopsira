@@ -45,7 +45,6 @@ export const en: Messages = {
     again: 'New test order',
     error: 'Could not create a test order. Please try again shortly.',
     rateLimited: 'Too many tries. Please try again later.',
-    expires: 'Test orders are deleted after 30 minutes.',
   },
   why: {
     title: 'Pager or phone?',
@@ -168,12 +167,11 @@ export const en: Messages = {
     yearly: 'Yearly {price} + VAT (12 months, pay for 10)',
     free: 'Free',
     quote: 'On request',
-    note: 'Hopsira is not on sale yet; plan contents are final at launch. Daily order limits are soft: nothing stops in a rush. Hopsira takes no payments; payments stay at your till.',
     cta: 'Request a demo',
     plans: {
-      free: { name: 'Free', features: ['1 branch · 50 orders a day · 1 staff device', 'Guest page and Ready alert', 'Staff screen', 'Google review button', 'Four in a Row (against the computer)'] },
-      starter: { name: 'Başlangıç', features: ['1 branch · 250 orders a day · 2 staff devices', 'Everything in Free', 'TV number board', 'Your logo and colours', 'All games, basic reports'] },
-      pro: { name: 'Pro', features: ['1 branch · 1,000 orders a day · 10 staff devices', 'Everything in Başlangıç', 'Loyalty card (web and Apple Wallet)', 'Reports and export', 'Priority support'] },
+      free: { name: 'Free', features: ['1 branch · 50 orders a day', 'Guest page and Ready alert', 'Staff screen', 'Google review button', 'Four in a Row (against the computer)'] },
+      starter: { name: 'Başlangıç', features: ['1 branch · 250 orders a day', 'Everything in Free', 'TV number board', 'Your logo and colours', 'All games, basic reports'] },
+      pro: { name: 'Pro', features: ['1 branch · 1,000 orders a day', 'Everything in Başlangıç', 'Loyalty card (web and Apple Wallet)', 'Reports and export', 'Priority support'] },
       enterprise: { name: 'Enterprise', features: ['Multiple branches, custom limits', 'Branch comparison views', 'Service level agreement (SLA)', 'Onboarding support and API'] },
     },
   },
