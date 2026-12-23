@@ -27,6 +27,7 @@ Last updated: 21 December 2026.
   - Screenshots in `docs/testing/phase0-screenshots/`.
   - How to run it: `README.md`, "Run Hopsira on this PC".
 - **Google review after Ready** (16 December 2026): "Geliyorum" on the Ready alert closes it and opens the venue's Google review page; the button is also on the thank-you screen. Spec G-14a.
+- **KFC removed from the landing page** (24 December 2026, founder): every phone on the page now shows Hopsira's own logo and colours (`SHOWCASE_BRAND` is `HOPSIRA_BRAND` in `apps/web/src/lib/showcase.ts`). The example is "Bir Hopsira siparişi, baştan sona" in a café; the KFC wordmark file is deleted and the text key is `story` in all five languages. A browser test fails if "KFC" appears on the page. This replaces the KFC notes further down. The phone screens are still drawn in code (they follow the visitor's language and react to taps); they are not screenshots of the live guest page. The `@fontsource/barlow-condensed` package is no longer used and can be removed.
 - **Landing page redesign** (16 December 2026), in the style of the founders' reference video:
   - White rounded cards with thin circles, headlines that draw themselves in, a tilted highlighted word with pulsing rings, cards that rise in on scroll, a counting number, a big footer wordmark.
   - Colours: Hop Orange with dark navy instead of black, and cool greys (`packages/ui/src/tokens.css`). The brand kit in `brand/` still says black ink.
@@ -106,10 +107,7 @@ Last updated: 21 December 2026.
 - Start talks with ÖKC vendors (Pavo, Beko/Token, Hugin, PAX, Ingenico). Needed before Kasa.
 - Domain choice (D14). Needed before the landing page goes public.
 - Pick a Türkiye-based VPS provider and say yes to renting it and the off-site backup storage (D9 is decided: one shared system, one VPS to start). Needed before the landing page goes public.
-- **KFC on the website.** The page uses KFC's name as an example scenario. Before the site goes public:
-  - KFC's written permission to use its name and logo (normally a clause in the contract).
-  - The official logo file from KFC's brand kit, to replace the red text.
-  - Until both exist, keep the site private, or change the example venue in `apps/web/src/lib/showcase.ts`.
+- **KFC material that is left.** The website no longer needs KFC's permission. What remains: the two earlier ad cuts with KFC screens (`brand/motion/ad-01/hopsira-ad-01-kfc-9x16.mp4` and its scripts and captures, never committed or published) and the KFC wordmark file and texts in the git history, which is already on GitHub. Do not publish the KFC ad cuts without KFC's written permission. Say if the history should be cleaned too.
 - Confirm the exact spelling and any link for "TheFalconetGroup" in the footer.
 - Decide whether the brand kit moves to dark navy too, or only the website.
 - **Counter QR decisions:**

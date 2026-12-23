@@ -26,9 +26,9 @@ We take its motion and level of finish, not its brand, text, pictures or exact l
 | Opening | Hopsira logo writes itself on, then flies to the header | One-off |
 | Hero with phone and floating tiles | Welcome section; the phone shows the real guest screen | Staggered text, continuous floating, scroll parallax |
 | Section sliding over the hero | Everything after the hero rides on one sheet | Scroll-linked |
-| Title with tilted pill and rings | "Nasıl çalışır", KFC story, closing statement | Staggered text, pop-in, continuous pulse |
+| Title with tilted pill and rings | "Nasıl çalışır", example story, closing statement | Staggered text, pop-in, continuous pulse |
 | Feature grid | Benefit tiles, and the eight platform cards with moving pictures | Scroll-triggered, continuous loops, hover |
-| Product story | KFC example pinned to the screen; scrolling changes the phone | Scroll-linked, interactive |
+| Product story | Example story pinned to the screen; scrolling changes the phone | Scroll-linked, interactive |
 | Large statement with floating tiles | "Restoranın. Tek akıllı sistem." | Staggered text, floating, scroll-linked tiles |
 | Call to action | One paragraph and two buttons under the statement | Pop-in, hover |
 | Testimonials | Three clearly marked placeholders (there are no customers yet) | Scroll-triggered, hover, swipe on phones |

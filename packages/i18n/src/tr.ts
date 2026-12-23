@@ -130,19 +130,19 @@ export const tr = {
     noAppTitle: 'Uygulama yok. Kayıt yok.',
     noAppText: 'Sayfa telefonun tarayıcısında açılır. İsim, telefon numarası ya da e-posta istemez.',
   },
-  kfc: {
+  story: {
     eyebrow: 'Örnek senaryo',
     before: 'Bir',
     after: 'siparişi,',
     last: 'baştan sona.',
-    lead: 'Hopsira bir KFC restoranında böyle çalışır. Adımlara dokun, telefon değişsin.',
+    lead: 'Hopsira bir kafede böyle çalışır. Adımlara dokun, telefon değişsin.',
     steps: [
       { title: 'Siparişini ver, QR’ı okut', text: 'Kasada siparişini verirsin, tezgâhtaki QR’ı okutur ve fişindeki numarayı yazarsın. Uygulama indirmek yok.' },
-      { title: 'Otur, ekrandan takip et', text: 'Sipariş numaran ve tahmini süre ekranda, KFC’nin renkleriyle. “Hazır olunca haber ver”e bir kez dokunman yeter.' },
+      { title: 'Otur, ekrandan takip et', text: 'Sipariş numaran ve tahmini süre ekranda. “Hazır olunca haber ver”e bir kez dokunman yeter.' },
       { title: 'Beklerken oyna', text: 'Dört Taş’ı aç. Çağrı küçülür, sağ üst köşede saymaya devam eder; sıranı kaçırmazsın.' },
       { title: 'Hop! Sıran geldi.', text: 'Personel Hazır’a basar. Telefonun çalar, titrer, ekran turuncu olur. “Geliyorum”a dokununca Google yorum sayfası açılır.' },
     ],
-    alt: 'KFC renklerinde Hopsira misafir ekranını gösteren bir iPhone: sipariş numarası 112, tahmini kalan süre, oyunlar ve Hazır uyarısı.',
+    alt: 'Hopsira misafir ekranını gösteren bir iPhone: sipariş numarası 112, tahmini kalan süre, oyunlar ve Hazır uyarısı.',
   },
   screen: {
     orderNo: 'Sipariş no',

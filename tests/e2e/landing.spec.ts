@@ -71,7 +71,10 @@ test('hero phone wears Hopsira branding; footer credits the group and links to I
   // The word Hopsira in the headline is the real logo, with the text kept for screen readers.
   await expect(page.locator('.hero h1 img[src="/brands/hopsira-logo.svg"]')).toHaveCount(1);
   await expect(page.locator('.rim:has(.progress)')).toHaveCSS('position', 'fixed');
-  await expect(page.locator('.hero img[src*="kfc"]')).toHaveCount(0);
+  // No other company's name or logo anywhere on the page: the phones show Hopsira's own brand.
+  await expect(page.locator('img[src*="kfc"]')).toHaveCount(0);
+  await expect(page.locator('body')).not.toContainText('KFC');
+  await expect(page.getByTestId('story-phone').locator('img[src^="/brands/hopsira"]').first()).toBeAttached();
   await expect(page.locator('footer')).toContainText('Powered by TheFalconetGroup');
   await expect(page.getByTestId('instagram-link')).toHaveAttribute('href', 'https://www.instagram.com/hopsira.tr/');
 });

@@ -45,11 +45,11 @@
   <header use:reveal>
     <span class="stripes pop-in" aria-hidden="true"></span>
     <h2>
-      <span class="a"><span class="draw">{m.kfc.before}</span></span>
-      <span class="b"><PillWord text={brand.name} tone="brand" venue />{#if m.kfc.after}<span class="draw" style:--d="0.25s">&nbsp;{m.kfc.after}</span>{/if}</span>
-      <span class="c"><span class="draw" style:--d="0.5s">{m.kfc.last}</span></span>
+      <span class="a"><span class="draw">{m.story.before}</span></span>
+      <span class="b"><PillWord text={brand.name} tone="brand" venue />{#if m.story.after}<span class="draw" style:--d="0.25s">&nbsp;{m.story.after}</span>{/if}</span>
+      <span class="c"><span class="draw" style:--d="0.5s">{m.story.last}</span></span>
     </h2>
-    <p class="lead rise-in" style:--d="0.7s">{m.kfc.lead}</p>
+    <p class="lead rise-in" style:--d="0.7s">{m.story.lead}</p>
   </header>
 
   <!-- A generated, brand-free scene: guests seated with their phones instead of queuing. -->
@@ -61,7 +61,7 @@
     <div class="stick">
       <div class="body">
         <ol>
-          {#each m.kfc.steps as s, i (s.title)}
+          {#each m.story.steps as s, i (s.title)}
             <li>
               <button type="button" class:active={step === i} class:past={step > i} aria-pressed={step === i} onclick={() => pick(i)} data-testid="story-step-{i}">
                 <span class="no" aria-hidden="true">{i + 1}</span>
@@ -74,14 +74,14 @@
           {/each}
         </ol>
 
-        <div class="phone" role="img" aria-label={m.kfc.alt} data-view={view} data-testid="story-phone">
+        <div class="phone" role="img" aria-label={m.story.alt} data-view={view} data-testid="story-phone">
           <div aria-hidden="true"><IPhone><VenueScreen {m} {locale} {view} live /></IPhone></div>
         </div>
 
         {#key step}
           <p class="cap" aria-hidden="true">
-            <b>{m.kfc.steps[step]?.title}</b>
-            {m.kfc.steps[step]?.text}
+            <b>{m.story.steps[step]?.title}</b>
+            {m.story.steps[step]?.text}
           </p>
         {/key}
       </div>

@@ -130,19 +130,19 @@ export const de: Messages = {
     noAppTitle: 'Keine App. Keine Anmeldung.',
     noAppText: 'Die Seite öffnet sich im Browser des Handys. Sie fragt nie nach Name, Telefonnummer oder E-Mail.',
   },
-  kfc: {
+  story: {
     eyebrow: 'Beispielszenario',
     before: 'Eine Bestellung bei',
     after: '',
     last: 'von Anfang bis Ende.',
-    lead: 'So funktioniert Hopsira in einem KFC-Restaurant. Tippe auf einen Schritt, und das Handy wechselt.',
+    lead: 'So funktioniert Hopsira in einem Café. Tippe auf einen Schritt, und das Handy wechselt.',
     steps: [
       { title: 'Bestellen, dann QR scannen', text: 'Du bestellst an der Kasse, scannst den QR-Code am Tresen und tippst die Nummer vom Bon ein. Kein Download.' },
-      { title: 'Hinsetzen und am Bildschirm verfolgen', text: 'Bestellnummer und voraussichtliche Zeit stehen auf dem Bildschirm, in den Farben von KFC. Ein Tipp auf „Benachrichtige mich“ genügt.' },
+      { title: 'Hinsetzen und am Bildschirm verfolgen', text: 'Bestellnummer und voraussichtliche Zeit stehen auf dem Bildschirm. Ein Tipp auf „Benachrichtige mich“ genügt.' },
       { title: 'Beim Warten spielen', text: 'Öffne Vier gewinnt. Der Buzzer wird klein und zählt oben rechts weiter, so verpasst du deinen Aufruf nicht.' },
       { title: 'Hop! Du bist dran.', text: 'Das Personal drückt Fertig. Dein Handy klingelt und vibriert, der Bildschirm wird orange. Tippe auf „Komme“, und die Google-Bewertungsseite öffnet sich.' },
     ],
-    alt: 'Ein iPhone mit dem Hopsira-Gastbildschirm in den Farben von KFC: Bestellnummer 112, voraussichtliche Restzeit, Spiele und der Fertig-Alarm.',
+    alt: 'Ein iPhone mit dem Hopsira-Gastbildschirm: Bestellnummer 112, voraussichtliche Restzeit, Spiele und der Fertig-Alarm.',
   },
   screen: {
     orderNo: 'Bestell-Nr.',

@@ -131,19 +131,19 @@ export const en: Messages = {
     noAppTitle: 'No app. No sign-up.',
     noAppText: 'The page opens in the phone’s browser. It never asks for a name, phone number or email.',
   },
-  kfc: {
+  story: {
     eyebrow: 'Example scenario',
     before: 'One',
     after: 'order,',
     last: 'start to finish.',
-    lead: 'This is how Hopsira works in a KFC restaurant. Tap a step and the phone changes.',
+    lead: 'This is how Hopsira works in a café. Tap a step and the phone changes.',
     steps: [
       { title: 'Order, then scan the QR', text: 'You order at the counter, scan the QR on the counter and type the number on your receipt. Nothing to download.' },
-      { title: 'Sit down and follow on screen', text: 'Your order number and the estimated time are on screen, in KFC’s colours. One tap on “Notify me when it’s ready” is enough.' },
+      { title: 'Sit down and follow on screen', text: 'Your order number and the estimated time are on screen. One tap on “Notify me when it’s ready” is enough.' },
       { title: 'Play while you wait', text: 'Open Four in a Row. The buzzer shrinks and keeps counting in the top right corner, so you never miss your turn.' },
       { title: 'Hop! It’s your turn.', text: 'Staff press Ready. Your phone rings and vibrates and the screen turns orange. Tap “On my way” and the Google review page opens.' },
     ],
-    alt: 'An iPhone showing the Hopsira guest screen in KFC’s colours: order number 112, estimated time left, games and the Ready alert.',
+    alt: 'An iPhone showing the Hopsira guest screen: order number 112, estimated time left, games and the Ready alert.',
   },
   screen: {
     orderNo: 'Order no.',
