@@ -65,7 +65,7 @@ def shot4(c, t):
              a=norm(t, 0.96, 1.04), radius=48)
     if t >= 1.20:
         p = OUT(norm(t, 1.20, 1.64))
-        tile(c, "p3b.png", lerp(-230, TL[0], p) - 300 * zoom, TL[1], TL[2], TL[3], rot=lerp(-18, -6, p), radius=36)
+        tile(c, "stand_card.png", lerp(-230, TL[0], p) - 300 * zoom, TL[1], TL[2], TL[3], rot=lerp(-18, -6, p), radius=36)
     s1 = _fit("telefonun seni çağırsın.", 80, 690)
     rise(c, "Sen otur,", 84, 240, 104, OUT(norm(t, 1.00, 1.30)))
     rise(c, "telefonun seni çağırsın.", 84, 240 + s1 * 1.22, s1, OUT(norm(t, 1.08, 1.38)), color=GREY, weight=700)
