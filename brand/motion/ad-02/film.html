@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Hopsira ad 02</title>
+<style>
+@font-face { font-family: Manrope; src: url('../../fonts/Manrope%5Bwght%5D.ttf'); font-weight: 200 800; }
+html, body { margin: 0; background: #F7F6F2; }
+#film { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #F7F6F2;
+  font-family: Manrope, sans-serif; color: #111111; font-weight: 800; letter-spacing: -0.02em; }
+#film * { position: absolute; box-sizing: border-box; margin: 0; }
+.t { white-space: nowrap; line-height: 1; left: 0; top: 0; }
+.ln { left: 80px; font-size: 132px; }
+.cap { left: 0; width: 1080px; text-align: center; top: 236px; font-size: 88px; }
+#logo { left: 140px; top: 780px; width: 800px; height: 249.9px; overflow: visible; }
+#claims { left: 0; width: 1080px; text-align: center; top: 1120px; font-size: 45px; font-weight: 700; letter-spacing: 0; }
+#soon { left: 0; width: 1080px; text-align: center; top: 1218px; font-size: 66px; font-weight: 600; letter-spacing: 0; }
+#phone { left: 222px; top: 440px; width: 636px; height: 1334px; border-radius: 96px; background: #111111; transform-origin: 318px 667px; }
+#scr { left: 18px; top: 18px; width: 600px; height: 1298px; border-radius: 80px; overflow: hidden; background: #F5F5F9; }
+#scr img { left: 0; top: 0; width: 600px; display: block; }
+#hl { border: 8px solid #FF5A20; border-radius: 30px; }
+#dim { left: 0; top: 0; width: 600px; height: 1298px; background: #000; }
+#island { left: 223px; top: 36px; width: 190px; height: 56px; border-radius: 28px; background: #111111; }
+#arcs { left: 0; top: 0; width: 1080px; height: 1920px; }
+#arcs path { fill: none; stroke: #111111; stroke-width: 12; stroke-linecap: round; }
+#tap { left: 0; top: 0; border-radius: 50%; border: 0 solid #FF5A20; }
+#dot { left: 0; top: 0; background: #FF5A20; }
+</style></head>
+<body>
+<div id="film">
+  <svg width="0" height="0"><defs>
+    <filter id="fdot" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur id="fdotb" stdDeviation="0 0"/></filter>
+  </defs></svg>
+  <div id="logoHost"></div>
+  <div id="claims" class="t">Uygulama yok · Cihaz yok · Bekleme yok</div>
+  <div id="soon" class="t">çok yakında</div>
+  <div id="h1" class="t ln" style="top:560px">Sen otur,</div>
+  <div id="h2" class="t ln" style="top:712px">telefonun seni</div>
+  <div id="h3" class="t ln" style="top:864px">çağırsın.</div>
+  <div id="cA" class="t cap">QR'ı okut, numaranı yaz.</div>
+  <div id="cB" class="t cap">Sen otur.</div>
+  <div id="cC" class="t cap">Beklerken oyna.</div>
+  <div id="cD" class="t cap">Telefonun seni çağırır.</div>
+  <div id="cE" class="t cap">Her siparişe bir damga.</div>
+  <div id="cF" class="t cap">Kartın cüzdanında.</div>
+  <div id="cG" class="t cap">Ödülün hazır.</div>
+  <svg id="arcs" viewBox="0 0 1080 1920">
+    <path class="arc" pathLength="1" d="M176 960 Q130 1107 176 1254"/><path class="arc" pathLength="1" d="M112 880 Q40 1107 112 1334"/>
+    <path class="arc" pathLength="1" d="M904 960 Q950 1107 904 1254"/><path class="arc" pathLength="1" d="M968 880 Q1040 1107 968 1334"/>
+  </svg>
+  <div id="phone">
+    <div id="scr">
+      <img id="sEntry"><img id="sWait" src="assets/screens/wait_full.png"><img id="sHub" src="assets/screens/hub.png">
+      <div id="hl"></div>
+      <img id="sGame"><img id="sReady" src="assets/screens/ready.png">
+      <img id="sAdd" src="assets/screens/wallet_add.png"><img id="sWal">
+      <div id="dim"></div><img id="sSheet" src="assets/screens/wallet_sheet.png">
+      <img id="sLock" src="assets/screens/wallet_reward.png">
+    </div>
+    <div id="island"></div>
+  </div>
+  <div id="tap"></div>
+  <div id="dot"></div>
+</div>
+<script src="logo.js"></script><script src="engine.js"></script><script src="scenes.js"></script>
+</body></html>
