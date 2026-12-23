@@ -14,3 +14,6 @@ playwright-report/
 .lighthouse/
 *.tsbuildinfo
 !.env.example
+
+# ad-01 working files
+brand/motion/ad-01/_fonts/
