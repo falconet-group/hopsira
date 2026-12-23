@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Hopsira intro 01</title>
+<style>
+@font-face { font-family: Manrope; src: url('../../fonts/Manrope%5Bwght%5D.ttf'); font-weight: 200 800; }
+html, body { margin: 0; background: #F7F6F2; }
+#film { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #F7F6F2;
+  font-family: Manrope, sans-serif; color: #111111; font-weight: 800; letter-spacing: -0.02em; }
+#film * { position: absolute; box-sizing: border-box; margin: 0; }
+.t { white-space: nowrap; line-height: 1; left: 0; top: 0; }
+#intro { left: 0; top: 622px; width: 1080px; height: 96px; font-size: 92px; font-weight: 600; letter-spacing: 0; }
+#intro span { top: 0; line-height: 1; white-space: pre; }
+#logo { left: 140px; top: 780px; width: 800px; height: 249.9px; overflow: visible; }
+#soon { left: 0; width: 1080px; text-align: center; top: 1112px; font-size: 66px; font-weight: 600; letter-spacing: 0; }
+.sh { left: 70px; transform-origin: 0 50%; }
+#n42 { font-size: 520px; transform-origin: 0 0; }
+#goo { left: 0; top: 0; width: 1080px; height: 1920px; }
+#gdot { border-radius: 50%; background: #FF5A20; }
+#qr { left: 218px; top: 538px; width: 644px; height: 644px; }
+#qr i { width: 28px; height: 28px; }
+.br { width: 110px; height: 110px; border: 12px solid #111111; }
+#scan { left: 180px; width: 720px; height: 10px; background: #FF5A20; border-radius: 5px; }
+.cap { left: 0; width: 1080px; text-align: center; font-size: 124px; }
+.ln { left: 80px; font-size: 116px; }
+#persp { left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2300px; perspective-origin: 540px 760px; }
+#stage { left: 0; top: 0; width: 1080px; height: 1920px; transform-style: preserve-3d; }
+#table { left: -260px; top: 200px; width: 1600px; height: 1600px; border-radius: 50%; background: #FFFFFF; }
+#saucer { left: -170px; top: 380px; width: 330px; height: 330px; border-radius: 50%; background: #F7F6F2; border: 8px solid #111111; }
+#cup { left: -105px; top: 445px; width: 200px; height: 200px; border-radius: 50%; background: #111111; border: 22px solid #FFFFFF; outline: 8px solid #111111; }
+#shadow { left: 240px; top: 400px; width: 600px; height: 1200px; border-radius: 90px; background: rgba(17,17,17,0.14); }
+.ext { left: 240px; top: 400px; width: 600px; height: 1200px; border-radius: 90px; background: #111111; }
+#btn { overflow: hidden; }
+#btnfill { left: 0; top: 0; width: 100%; height: 100%; background: #FF5A20; }
+#btntxt { left: 0; top: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 84px; }
+#screen { left: 262px; top: 422px; width: 556px; height: 1156px; border-radius: 70px; background: #F7F6F2; overflow: hidden; }
+#flood { left: 0; top: 0; width: 100%; height: 100%; background: #FF5A20; }
+#island { left: 450px; top: 446px; width: 180px; height: 50px; border-radius: 25px; background: #111111; }
+#card { border: 8px solid #111111; overflow: hidden; }
+#digits { top: 0; height: 100%; display: flex; align-items: center; font-size: 150px; }
+#digits span { position: static; display: block; line-height: 1; }
+#ring { left: 430px; top: 900px; width: 220px; height: 220px; overflow: visible; }
+#hop { left: 262px; width: 556px; text-align: center; top: 872px; font-size: 150px; color: #FFFFFF; }
+#sira { left: 262px; width: 556px; text-align: center; top: 1062px; font-size: 76px; color: #FFFFFF; }
+#anchor { border-radius: 50%; }
+#arcs { left: 0; top: 0; width: 1080px; height: 1920px; }
+#arcs path { fill: none; stroke: #111111; stroke-width: 12; stroke-linecap: round; }
+#dot { left: 0; top: 0; background: #FF5A20; }
+</style></head>
+<body>
+<div id="film">
+  <svg width="0" height="0"><defs>
+    <filter id="fdot" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur id="fdotb" stdDeviation="0 0"/></filter>
+    <filter id="fgoo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="fgoob" in="SourceGraphic" stdDeviation="0"/>
+      <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11"/></filter>
+  </defs></svg>
+  <div id="intro"></div>
+  <div id="logoHost"></div>
+  <div id="soon" class="t">çok yakında</div>
+  <div id="sh1" class="t sh" style="top:560px;font-size:96px">42 numara!</div>
+  <div id="sh2" class="t sh" style="top:700px;font-size:128px">42 numara!</div>
+  <div id="num3" class="t sh" style="top:880px;font-size:165px">numara!</div>
+  <div id="goo"><div id="n42" class="t">42</div><div id="gdot"></div></div>
+  <div id="qr"></div>
+  <div id="b0" class="br" style="border-right:0;border-bottom:0"></div><div id="b1" class="br" style="border-left:0;border-bottom:0"></div>
+  <div id="b2" class="br" style="border-right:0;border-top:0"></div><div id="b3" class="br" style="border-left:0;border-top:0"></div>
+  <div id="scan"></div>
+  <div id="capQr" class="t cap" style="top:1290px">QR'ı okut.</div>
+  <div id="capNum" class="t cap" style="top:540px">Numaranı yaz.</div>
+  <div id="l1" class="t ln" style="top:220px">Sen otur,</div>
+  <div id="l2" class="t ln" style="top:352px">telefonun seni</div>
+  <div id="l3" class="t ln" style="top:484px">çağırsın.</div>
+  <div id="c1" class="t ln" style="top:220px">Uygulama yok</div>
+  <div id="c2" class="t ln" style="top:352px">Cihaz yok</div>
+  <div id="c3" class="t ln" style="top:484px">Bekleme yok</div>
+  <svg id="arcs" viewBox="0 0 1080 1920">
+    <path class="arc" pathLength="1" d="M150 870 Q98 1000 150 1130"/><path class="arc" pathLength="1" d="M92 800 Q16 1000 92 1200"/>
+    <path class="arc" pathLength="1" d="M930 870 Q982 1000 930 1130"/><path class="arc" pathLength="1" d="M988 800 Q1064 1000 988 1200"/>
+  </svg>
+  <div id="persp"><div id="stage">
+    <div id="table"></div><div id="saucer"></div><div id="cup"></div><div id="shadow"></div>
+    <div class="ext"></div><div class="ext"></div><div class="ext"></div><div class="ext"></div><div class="ext"></div><div class="ext"></div>
+    <div id="btn"><div id="btnfill"></div><div id="btntxt">Tamam</div></div>
+    <div id="screen"><div id="flood"></div></div>
+    <div id="island"></div>
+    <div id="card"><div id="digits"><span id="d4">4</span><span id="d2">2</span></div></div>
+    <svg id="ring" viewBox="-110 -110 220 220"><circle r="92" fill="none" stroke="rgba(17,17,17,0.12)" stroke-width="10"/>
+      <circle id="ringArc" r="92" fill="none" stroke="#FF5A20" stroke-width="10" stroke-linecap="round" pathLength="1"/></svg>
+    <div id="hop" class="t">Hop!</div><div id="sira" class="t">Sıran geldi.</div>
+    <div id="anchor"></div>
+  </div></div>
+  <div id="dot"></div>
+</div>
+<script src="logo.js"></script><script src="engine.js"></script><script src="scenes.js"></script>
+</body></html>
