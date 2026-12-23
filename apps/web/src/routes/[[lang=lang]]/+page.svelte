@@ -10,6 +10,7 @@
   import SiteHeader from '$lib/components/SiteHeader.svelte';
   import Closing from '$lib/components/landing/Closing.svelte';
   import Loyalty from '$lib/components/landing/Loyalty.svelte';
+  import Wallet from '$lib/components/landing/Wallet.svelte';
   import Bento from '$lib/components/landing/Bento.svelte';
   import Hero from '$lib/components/landing/Hero.svelte';
   import Intro from '$lib/components/landing/Intro.svelte';
@@ -94,6 +95,8 @@
     <Closing {m} />
 
     <Loyalty {m} />
+
+    <Wallet {m} />
 
     <section id="demo" class="card wrap section demo rise" use:scrub>
       <h2 use:reveal><span class="draw">{m.demo.title}</span></h2>

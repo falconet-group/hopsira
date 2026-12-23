@@ -88,3 +88,18 @@ test('questions live on their own page, linked from the header', async ({ page }
   await page.goto('/faq');
   await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
 });
+
+test('the Apple Wallet card simulation plays through and can be replayed', async ({ page }) => {
+  await page.goto('/');
+  const phone = page.getByTestId('wallet-phone');
+  await page.getByTestId('wallet-step-2').click();
+  await expect(phone).toHaveAttribute('data-view', 'wallet');
+  await expect(phone).toContainText('5/8');
+  await page.getByTestId('wallet-step-3').click();
+  await expect(phone).toContainText('6/8');
+  await page.getByTestId('wallet-step-4').click();
+  await expect(phone).toContainText('Ödülün hazır: 1 içecek bizden');
+  await page.getByTestId('wallet-replay').click();
+  await expect(phone).toHaveAttribute('data-view', 'add');
+  await expect(page.getByTestId('wallet-section')).not.toContainText('KFC');
+});
