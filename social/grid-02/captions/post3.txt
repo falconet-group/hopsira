@@ -1,0 +1,13 @@
+Kafen için çağrı cihazı almana gerek yok. Müşterinin telefonu zaten cebinde.
+
+Hopsira, kafeler için QR'lı sipariş çağrı sistemi. Kasaya tek bir QR koyuyorsun, gerisi üç adım:
+
+1. Müşteri QR'ı okutur.
+2. Sipariş numarasını yazar.
+3. Oturur. Siparişi hazır olunca telefonu çalar.
+
+Uygulama indirmek yok. Çağrı cihazı yok. Kasanın önünde bekleyen kalabalık yok.
+
+Çok yakında kafelerdeyiz. Kafende ilk deneyenlerden olmak istersen bize DM'den "KAFE" yaz.
+
+#hopsira #kafe #kafeişletmeciliği #siparişçağrısistemi #qrkod
