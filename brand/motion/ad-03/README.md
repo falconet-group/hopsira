@@ -18,12 +18,10 @@ voice (Turkish 45.6 s, English 44.8 s, Arabic 40.4 s).
 3. **The café footage is AI-generated** (Higgsfield, three 5-second clips, 105 credits). Switch on the
    platform's "AI-generated" label when posting (Instagram, TikTok and YouTube all ask for it for realistic
    footage).
-4. **The music is not licensed.** The films without music (`hopsira-ad-03-<lang>-9x16.mp4`) carry voice and sound
-   effects only. The founder asked for a music bed (25 Dec 2026): the `-music.mp4` versions carry the instrumental
-   of Tame Impala's "Loser", from a file the founder supplied, about 10 dB under the voice and dipped while it
-   speaks. No licence for commercial use has been obtained; Instagram or TikTok may mute or remove such a post,
-   and it cannot run as a paid ad. Three generated instrumentals (ElevenLabs) are in `music/` as an alternative.
-   Neither the song nor the films are in the repository.
+4. **No music.** Voice and sound effects only, by the founder's decision (25 Dec 2026). A version with the
+   instrumental of a commercial song was tried and deleted the same day, because an unlicensed song cannot run
+   as a paid ad and can be muted or removed. Three generated instrumentals (ElevenLabs) are kept in `music/`,
+   unused, in case a music bed is wanted later.
 
 ## Creative brief
 
