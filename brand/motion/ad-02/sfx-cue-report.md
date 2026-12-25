@@ -2,7 +2,7 @@
 
 video 25.00s, original audio none
 
-loudness: SFX track -33.1 LUFS (true peak -12.0 dBTP); final mix -21.3 LUFS (true peak -1.5 dBTP, gain +12.0 dB)  <- target -14 LUFS not reached: the file measures -21.3 LUFS (sparse sound; going further would need heavy limiting)
+loudness: SFX track -33.2 LUFS (true peak -12.0 dBTP); final mix -21.3 LUFS (true peak -1.5 dBTP, gain +12.0 dB)  <- target -14 LUFS not reached: the file measures -21.3 LUFS (sparse sound; going further would need heavy limiting)
 
 | t, s | label | role | library | file | anchor | gain dB | peak dBFS | len s |
 |---|---|---|---|---|---|---|---|---|
@@ -34,10 +34,10 @@ loudness: SFX track -33.1 LUFS (true peak -12.0 dBTP); final mix -21.3 LUFS (tru
 | 11.75 | lands on 22 | chime | ? | glass_ding.wav | peak | -21.4 | -23 | 0.32 |
 | 12.58 | turn passes | click | ? | tick.wav [-2st] | start | -12.3 | -23 | 0.11 |
 | 12.98 | opponent rolls | click | ? | key.wav [-2st] | start | -18.6 | -23 | 0.40 |
+| 13.00 | order-ready banner drops | chime | ? | ding.wav | peak | -19.8 | -24 | 1.06 |
+| 13.00 | phone buzz 1 | hit | ? | vibrate_short.wav | arrive | -9.5 | -21 | 1.06 |
 | 13.15 | opponent's piece steps | click | ? | tick.wav [+1st] | start | -12.3 | -23 | 0.11 |
-| 13.50 | Ready takes over the screen | whoosh | ? | whoosh_swing.wav | start | -15.6 | -16 | 0.52 |
-| 13.50 | order ready | chime | ? | ding.wav | peak | -19.8 | -24 | 1.06 |
-| 13.50 | phone buzz 1 | hit | ? | vibrate_short.wav | arrive | -9.5 | -21 | 1.06 |
+| 14.00 | banner tapped, Ready takes over the screen | whoosh | ? | whoosh_swing.wav | start | -15.6 | -16 | 0.52 |
 | 14.50 | phone buzz 2 | hit | ? | vibrate_short.wav | arrive | -9.5 | -21 | 1.06 |
 | 15.50 | tap Geliyorum | click | ? | click.wav | start | -15.9 | -20 | 0.37 |
 | 15.50 | stamp card slides in | whoosh | ? | whoosh_swipe.wav | start | -19.7 | -20 | 0.45 |
@@ -47,8 +47,7 @@ loudness: SFX track -33.1 LUFS (true peak -12.0 dBTP); final mix -21.3 LUFS (tru
 | 18.00 | sheet drops, card in the wallet | whoosh | ? | whoosh_air.wav [-3st] | start | -17.8 | -25 | 0.49 |
 | 19.00 | sixth stamp arrives | chime | ? | glass_ding.wav | peak | -14.4 | -16 | 0.32 |
 | 19.00 | stamp lands | pop | ? | pop_1.wav | start | -11.6 | -21 | 0.30 |
-| 20.25 | lock screen comes down | whoosh | ? | whoosh_swipe.wav [-2st] | start | -18.7 | -19 | 0.45 |
-| 20.65 | reward notification | chime | ? | ding.wav [+3st] | peak | -20.8 | -25 | 1.06 |
+| 20.27 | reward banner drops | chime | ? | ding.wav [+3st] | peak | -20.8 | -25 | 1.06 |
 | 21.45 | phone folds away | whoosh | ? | whoosh_swipe.wav [+2st] | start | -16.7 | -17 | 0.45 |
 | 21.75 | dot lands | pop | ? | pop_2.wav | start | -9.6 | -21 | 0.26 |
 | 22.50 | logo writes on | whoosh | ? | stroke_a.wav [fit 0.45s] | start | -0.2 | -16 | 0.45 |
@@ -59,14 +58,14 @@ loudness: SFX track -33.1 LUFS (true peak -12.0 dBTP); final mix -21.3 LUFS (tru
 | 23.25 | claims line | click | ? | tick.wav | start | -11.3 | -22 | 0.11 |
 | 23.75 | çok yakında | click | ? | tick.wav [+2st] | start | -11.3 | -22 | 0.11 |
 
-52 library sounds (0 main pack, 0 fallback libraries, 52 unknown), 0 uisfx cues, 17 distinct files.
+51 library sounds (0 main pack, 0 fallback libraries, 51 unknown), 0 uisfx cues, 17 distinct files.
 
 ## Warnings
 - whoosh_air.wav is used 3 times: vary the sound
 - pop_1.wav is used 3 times: vary the sound
 - key.wav is used 7 times: vary the sound
 - whoosh_swing.wav is used 3 times: vary the sound
-- whoosh_swipe.wav is used 6 times: vary the sound
+- whoosh_swipe.wav is used 5 times: vary the sound
 - paper_slide.wav is used 3 times: vary the sound
 - click.wav is used 5 times: vary the sound
 - tick.wav is used 8 times: vary the sound

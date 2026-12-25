@@ -7,9 +7,10 @@ restaurant owners. No KFC or other venue brand: every screen is Hopsira's own.
 Storyboard (seconds):
 0 "Sen otur, telefonun seni çağırsın." · 2 number entry: 42 and the check code, "Takip et" ·
 4.6 waiting page, scrolled to the games card · 7 games list, scrolled through, Snakes and Ladders opened ·
-10.1 a real roll: 3, up the ladder to 22 · 13.5 "Hop! Sıran geldi." takes over, phone buzzes ·
+10.1 a real roll: 3, up the ladder to 22 · 13 a notification banner drops over the game and the phone buzzes · 14 the banner is tapped and
+"Hop! Sıran geldi." takes over ·
 15.5 stamp card, "Apple Wallet'a ekle" · 17 pass sheet, "Ekle" · 18 card in the wallet, the sixth stamp
-arrives · 20.25 "Ödülün hazır" on the lock screen (notification under the clock) · 21.75 phone folds into the dot · 22.5 logo, claims,
+arrives · 20.25 "Ödülün hazır" drops as a banner over the Wallet card · 21.75 phone folds into the dot · 22.5 logo, claims,
 "çok yakında".
 
 What is real and what is not:
@@ -27,5 +28,9 @@ Files: `film.html`, `scenes.js`, `engine.js`, `logo.js` (the film; `seek(t)` set
 `render.mjs` (`sheet`, `frames`, `film`), `sfx-cues.json` (real recordings, CC0, credits in
 `../intro-01/CREDITS.md`), `hopsira-ad-02-9x16.mp4` (the finished film).
 
-Publishing notes: "Geliyorum" and the notification sit in the bottom fifth of the frame, where Reels and
+The two notification banners are drawn in the film (a simulation, not labelled). The product does not send
+system notifications today: the guest page itself rings, buzzes and shows the Ready screen while it is open.
+Say so if an owner asks, and look at this again before publishing.
+
+Publishing notes: "Geliyorum" sits in the bottom fifth of the frame, where Reels and
 TikTok draw their own buttons; fine for showing in person, check before posting.

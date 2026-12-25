@@ -21,6 +21,12 @@ html, body { margin: 0; background: #F7F6F2; }
 #arcs { left: 0; top: 0; width: 1080px; height: 1920px; }
 #arcs path { fill: none; stroke: #111111; stroke-width: 12; stroke-linecap: round; }
 #press { background: #000; }
+#ban { left: 14px; top: 0; width: 572px; height: 118px; border-radius: 38px; background: rgb(244 244 248 / 0.86); backdrop-filter: blur(28px);
+  box-shadow: 0 14px 40px rgb(0 0 0 / 0.22); color: #111; font-family: Manrope, sans-serif; white-space: nowrap; }
+#ban img { left: 22px; top: 27px; width: 64px; height: 64px; padding: 13px; border-radius: 15px; background: #FF5A20; }
+#ban b { left: 104px; top: 24px; font-size: 27px; font-weight: 800; }
+#ban span { left: 104px; top: 62px; font-size: 26px; font-weight: 500; }
+#ban i { right: 26px; top: 28px; font-size: 21px; font-style: normal; color: #6b6b74; }
 #dot { left: 0; top: 0; background: #FF5A20; }
 </style></head>
 <body>
@@ -52,7 +58,7 @@ html, body { margin: 0; background: #F7F6F2; }
       <img id="sGame"><img id="sReady" src="assets/screens/ready.png">
       <img id="sAdd" src="assets/screens/wallet_add.png"><img id="sWal">
       <div id="dim"></div><img id="sSheet" src="assets/screens/wallet_sheet.png">
-      <img id="sLock" src="assets/screens/wallet_reward.png">
+      <div id="ban"><img src="assets/hopsira-mark-reversed.svg"><b>Hopsira</b><span id="banT"></span><i>şimdi</i></div>
       <div id="press"></div>
     </div>
     <div id="island"></div>

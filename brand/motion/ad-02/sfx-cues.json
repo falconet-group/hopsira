@@ -224,6 +224,20 @@
    "pitch": -2
   },
   {
+   "t": 13.0,
+   "label": "order-ready banner drops",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/ding.wav",
+   "role": "chime",
+   "gain_db": -11
+  },
+  {
+   "t": 13.0,
+   "label": "phone buzz 1",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/vibrate_short.wav",
+   "role": "hit",
+   "gain_db": -17
+  },
+  {
    "t": 13.15,
    "label": "opponent's piece steps",
    "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/tick.wav",
@@ -232,26 +246,12 @@
    "pitch": 1
   },
   {
-   "t": 13.5,
-   "label": "Ready takes over the screen",
+   "t": 14.0,
+   "label": "banner tapped, Ready takes over the screen",
    "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/whoosh_swing.wav",
    "role": "whoosh",
    "gain_db": -5,
    "anchor": "start"
-  },
-  {
-   "t": 13.5,
-   "label": "order ready",
-   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/ding.wav",
-   "role": "chime",
-   "gain_db": -11
-  },
-  {
-   "t": 13.5,
-   "label": "phone buzz 1",
-   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/vibrate_short.wav",
-   "role": "hit",
-   "gain_db": -17
   },
   {
    "t": 14.5,
@@ -321,17 +321,8 @@
    "gain_db": -7
   },
   {
-   "t": 20.25,
-   "label": "lock screen comes down",
-   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/whoosh_swipe.wav",
-   "role": "whoosh",
-   "gain_db": -10,
-   "anchor": "start",
-   "pitch": -2
-  },
-  {
-   "t": 20.65,
-   "label": "reward notification",
+   "t": 20.27,
+   "label": "reward banner drops",
    "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/ding.wav",
    "role": "chime",
    "gain_db": -12,

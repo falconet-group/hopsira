@@ -30,6 +30,17 @@ function init() {
   return Promise.all(jobs);
 }
 
+// A notification banner, as an iPhone shows one over whatever is open: it drops from the top and settles.
+// Drawn here (a simulation): first the order is ready during the game, then the reward over the Wallet card.
+const BANS = [[13.0, 14.0, 'Hop! Sıran geldi. Sipariş 42 hazır.'], [20.25, 99, 'Ödülün hazır: 1 içecek bizden']];
+function banner(t) {
+  const el = $('ban'), b = BANS.find(q => t >= q[0] && t < q[1] + 0.14);
+  show(el, !!b); if (!b) return;
+  if ($('banT').textContent !== b[2]) $('banT').textContent = b[2];
+  const y = -220 + 304 * crit(t - b[0], 13), pr = 1 - 0.035 * eo(nm(t, b[1] - 0.16, b[1] - 0.06));
+  el.style.transform = `translateY(${y}px) scale(${pr})`; el.style.opacity = 1 - nm(t, b[1], b[1] + 0.14);
+}
+
 const push = (t, tp) => eo(nm(t, tp, tp + 0.4));
 function img(el, on, x = 0, y = 0, src) {
   show(el, on); if (!on) return;
@@ -50,35 +61,35 @@ function screens(t) {
   hl.style.transform = `translateX(${hx}px) scale(${1.08 - 0.08 * g})`;
   hl.style.clipPath = `inset(0 ${(1 - eo(nm(t, 9.5, 9.8))) * 100}% 0 0 round 30px)`;
   const f = cl(Math.floor((t - 10.6) * 60), 0, 181);
-  img($('sGame'), t >= 10.1 && t < 14.0, 600 * (1 - push(t, 10.1)), TOP + 14, GAME[f]);
+  img($('sGame'), t >= 10.1 && t < 14.5, 600 * (1 - push(t, 10.1)), TOP + 14, GAME[f]);
   const rd = $('sReady');                                         // the takeover floods the screen, as it does on the phone
-  img(rd, t >= 13.5 && t < 15.95, -600 * push(t, 15.5), 0);
-  rd.style.clipPath = t < 14.0 ? `circle(${1500 * eo(nm(t, 13.5, 13.95))}px at 300px 649px)` : 'none';
+  img(rd, t >= 14.0 && t < 15.95, -600 * push(t, 15.5), 0);
+  rd.style.clipPath = t < 14.5 ? `circle(${1500 * eo(nm(t, 14.0, 14.45))}px at 300px 142px)` : 'none';
   img($('sAdd'), t >= 15.5 && t < 18.0, 600 * (1 - push(t, 15.5)), 0);
-  img($('sWal'), t >= 18.0 && t < 20.7, 0, 0, t < 19.0 ? WAL.wallet : WAL.stamp);
+  img($('sWal'), t >= 18.0, 0, 0, t < 19.0 ? WAL.wallet : WAL.stamp);
   const up = eo(nm(t, 17.0, 17.4)), dn = ei(nm(t, 18.0, 18.3)), sh = $('sSheet');
   img(sh, t >= 17.0 && t < 18.3, 0, 1338 * (1 - up) + 1338 * dn);
   sh.style.clipPath = 'inset(72px 0 0 0 round 34px 34px 0 0)';
   show($('dim'), t >= 17.0 && t < 18.3); $('dim').style.opacity = 0.45 * up * (1 - dn);
-  img($('sLock'), t >= 20.25, 0, -1338 * (1 - eo(nm(t, 20.25, 20.65))));
+  banner(t);
 }
 
 function phone(t) {
   const el = $('phone'), rise = 1700 * (1 - eo(nm(t, 1.5, 2.05)));
-  const env = Math.max(nm(t, 13.5, 13.56) * (1 - nm(t, 13.95, 14.1)), nm(t, 14.5, 14.56) * (1 - nm(t, 14.95, 15.1)));
+  const env = Math.max(nm(t, 13.0, 13.06) * (1 - nm(t, 13.45, 13.6)), nm(t, 14.5, 14.56) * (1 - nm(t, 14.95, 15.1)));
   const buzz = 9 * Math.sin(t * 2 * Math.PI * 24) * env, sc = 1 - ei(nm(t, 21.42, 21.75));
   show(el, t >= 1.5 && t < 21.75);
   el.style.transform = `translate(${buzz}px,${rise - 107 * (1 - sc) * 0}px) scale(${sc})`;
   arcs.forEach((a, i) => {                                        // two rings each side, drawn outward with each buzz
-    const k = i % 2, b = t < 14.4 ? 13.5 : 14.5, p = eo(nm(t, b + k * 0.08, b + 0.3 + k * 0.08)), q = ei(nm(t, b + 0.5, b + 0.72));
-    show(a, t >= 13.5 && t < 15.3 && p > 0 && q < 1);
+    const k = i % 2, b = t < 14.4 ? 13.0 : 14.5, p = eo(nm(t, b + k * 0.08, b + 0.3 + k * 0.08)), q = ei(nm(t, b + 0.5, b + 0.72));
+    show(a, t >= 13.0 && t < 15.3 && p > 0 && q < 1);
     a.style.strokeDasharray = `${p * (1 - q)} 2`; a.style.strokeDashoffset = `${-(1 - p) * 0.5 - q * 0.5 * p}`;
   });
 }
 
 function text(t) {
   [['h1', -0.2], ['h2', 0.25], ['h3', 0.5]].forEach(([id, a], i) => revT($(id), t, a, 1.55 + i * 0.04));
-  [['cA', 2.0, 4.5], ['cB', 4.75, 6.9], ['cC', 7.12, 13.3], ['cD', 13.6, 15.4], ['cE', 15.62, 17.9], ['cF', 18.1, 20.15], ['cG', 20.35, 21.6]]
+  [['cA', 2.0, 4.5], ['cB', 4.75, 6.9], ['cC', 7.12, 12.9], ['cD', 13.1, 15.4], ['cE', 15.62, 17.9], ['cF', 18.1, 20.15], ['cG', 20.35, 21.6]]
     .forEach(([id, a, b]) => revT($(id), t, a, b));
   const logo = $('logo'), lh = $('lh'), li = $('li'), T = 22.5;
   show(logo, t >= T);
