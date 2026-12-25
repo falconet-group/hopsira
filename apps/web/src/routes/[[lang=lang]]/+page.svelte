@@ -88,6 +88,11 @@
       </ol>
     </section>
 
+    <section class="wrap section plain why" use:scrub>
+      <h2 use:reveal><span class="draw">{m.why.title}</span></h2>
+      <Compare {m} />
+    </section>
+
     <Bento {m} {locale} />
 
     <Story {m} {locale} />
@@ -101,11 +106,6 @@
       <p class="lead">{m.demo.lead}</p>
       <DemoLauncher {m} {locale} />
       <p class="honest">{m.demo.honest}</p>
-    </section>
-
-    <section class="wrap section plain why" use:scrub>
-      <h2 use:reveal><span class="draw">{m.why.title}</span></h2>
-      <Compare {m} />
     </section>
 
     <section id="pricing" class="card wrap section rise" use:scrub>

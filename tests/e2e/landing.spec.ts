@@ -136,6 +136,9 @@ test('buzzer or Hopsira: four problems, four answers, and the stamp', async ({ p
   await expect(compare.locator('.hop li')).toHaveCount(4);
   await expect(compare).toContainText('Had its day');
   await expect(compare.locator('.device')).toContainText('42');
+  // It sits between "How it works" and "One QR code." (founder, 25 Dec 2026).
+  const order = await page.locator('main section').evaluateAll((all) => all.map((e) => e.id || e.className.match(/why|bento/)?.[0]));
+  expect(order.slice(order.indexOf('how'), order.indexOf('how') + 3)).toEqual(['how', 'why', 'bento']);
 });
 
 test('the buzzer light keeps circling even when the device asks for reduced motion', async ({ page }) => {
@@ -179,4 +182,22 @@ test('the opening logo fades where it stands and never flies to the header', asy
   await page.waitForTimeout(1700);
   if (await logo.count()) expect(await spot()).toBe(first);
   await expect(logo).toHaveCount(0);
+});
+
+test('a refresh always starts at the top, also after a menu link', async ({ page }) => {
+  const y = () => page.evaluate(() => Math.round(scrollY));
+  for (const path of ['/', '/en#pricing', '/ar']) {
+    await page.goto(path);
+    await page.waitForTimeout(500);
+    await page.evaluate(() => scrollTo({ top: 5000, behavior: 'instant' }));
+    await expect.poll(y).toBeGreaterThan(4000);
+    await page.reload();
+    // Past the opening, when anything that restores a position has had its turn.
+    await page.waitForTimeout(3500);
+    expect(await y()).toBe(0);
+    expect(new URL(page.url()).hash).toBe('');
+  }
+  // Menu links still go to their section.
+  await page.goto('/en#pricing');
+  await expect.poll(y).toBeGreaterThan(1000);
 });
