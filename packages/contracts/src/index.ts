@@ -103,6 +103,13 @@ export type TypedNumberPolicy = z.infer<typeof TypedNumberPolicy>;
 
 /** Order numbers run 1 to 999 inside a business day (spec 05 §4). */
 export const ORDER_NUMBER_MAX = 999;
+/**
+ * An order number is digits only, everywhere: 57, never "A57" or "57b". Accepts the number or a
+ * string of up to three digits ("057" is 57); letters, signs, spaces and decimals are refused.
+ */
+export const OrderNumber = z
+  .union([z.number(), z.string().regex(/^\d{1,3}$/).transform(Number)])
+  .pipe(z.number().int().min(1).max(ORDER_NUMBER_MAX));
 /** 32 characters that are hard to mix up: no I, O, 0 or 1. */
 export const CHECK_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
@@ -115,7 +122,7 @@ export const VenueInfo = z.object({ slug: z.string(), needsCode: z.boolean() });
 export type VenueInfo = z.infer<typeof VenueInfo>;
 
 export const VenueLookupRequest = z.object({
-  number: z.coerce.number().int().min(1).max(ORDER_NUMBER_MAX),
+  number: OrderNumber,
   code: z.string().trim().max(8).optional(),
   /** Random id kept in the browser, used only to count wrong tries (spec 12 §5). */
   clientKey: z.string().regex(/^[A-Za-z0-9_-]{8,64}$/).optional(),
@@ -151,7 +158,7 @@ export const CounterState = z.object({
 export type CounterState = z.infer<typeof CounterState>;
 
 export const CounterCreateOrderRequest = z
-  .object({ number: z.coerce.number().int().min(1).max(ORDER_NUMBER_MAX).optional() })
+  .object({ number: OrderNumber.optional() })
   .default({});
 /** The tokens are shown once, so the counter can also offer the order's own QR. */
 export const CounterCreateOrderResponse = z.object({ order: CounterOrder, guestToken: z.string(), staffToken: z.string() });
@@ -171,7 +178,7 @@ const Minutes = z.coerce.number().int().min(1).max(ETA_MAX_MINUTES);
 
 export const CashierCreateOrderRequest = z
   .object({
-    number: z.coerce.number().int().min(1).max(ORDER_NUMBER_MAX).optional(),
+    number: OrderNumber.optional(),
     note: Note,
     /** Ready in this many minutes; the cafe's default when left out. */
     etaMinutes: Minutes.optional(),
@@ -255,7 +262,7 @@ export const CreateCafeRequest = z.object({
 export const IntakeReceiptRequest = z
   .object({
     /** The agent already knows the order number. */
-    number: z.coerce.number().int().min(1).max(ORDER_NUMBER_MAX).optional(),
+    number: OrderNumber.optional(),
     /** The receipt as text. */
     text: z.string().max(8000).optional(),
     /** The raw print job (ESC/POS bytes), base64. */

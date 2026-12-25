@@ -4,13 +4,13 @@
 import { timingSafeEqual } from 'node:crypto';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { z } from 'zod';
-import { CAFE_PIN, CreateCafeRequest, IntakeReceiptRequest, ORDER_NUMBER_MAX } from '@hopsira/contracts';
+import { CAFE_PIN, CreateCafeRequest, IntakeReceiptRequest, NOTE_MAX, ORDER_NUMBER_MAX } from '@hopsira/contracts';
 import { isMonth, monthOf, previousMonth } from '../../lib/business-day.ts';
 import type { RateLimiter } from '../../lib/rate-limit.ts';
 import { tooMany } from '../demo/routes.ts';
 import { DemoError } from '../demo/service.ts';
 import type { VenueService } from '../venue/service.ts';
-import { decodeReceipt, findOrderNumber } from './intake.ts';
+import { decodeReceipt, readOrderNumber } from './intake.ts';
 import type { MonthlyReports } from './report.ts';
 import type { CashierService } from './service.ts';
 
@@ -48,15 +48,18 @@ export async function adminRoutes(app: FastifyInstance, { venues, cashier, repor
       if (seen) return { order: venues.toCounterOrder(venue, seen), duplicate: true };
     }
     const text = body.text ?? (body.rawBase64 ? decodeReceipt(body.rawBase64, body.encoding) : '');
-    const number = body.number ?? findOrderNumber(text, venue.receiptPattern);
+    const read = body.number === undefined ? readOrderNumber(text, venue.receiptPattern) : null;
+    const number = body.number ?? read?.number ?? null;
     // Not an order receipt (a Z report, a slip printed as an image): nothing to add.
     if (number === null) throw new DemoError('no_number', 422);
     if (number < 1 || number > ORDER_NUMBER_MAX) throw new DemoError('no_number', 422);
     // The same receipt printed twice: the number is still open, so it is the same order.
     const open = await venues.openByNumber(venue, number);
     if (open) return { order: venues.toCounterOrder(venue, open), duplicate: true };
+    // The receipt printed a prefix or zeros ("A-057"): the order is 57, and the note keeps what was printed.
+    const note = read?.printedAs ? [`Fişte: ${read.printedAs}`, body.note].filter(Boolean).join(' · ').slice(0, NOTE_MAX) : body.note;
     try {
-      const { row } = await venues.createOrder(venue, { number, source: 'printer', note: body.note, externalRef: body.externalId });
+      const { row } = await venues.createOrder(venue, { number, source: 'printer', note, externalRef: body.externalId });
       await cashier.markIntake(venue);
       return reply.code(201).send({ order: venues.toCounterOrder(venue, row), duplicate: false });
     } catch (e) {

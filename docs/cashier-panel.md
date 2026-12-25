@@ -68,6 +68,14 @@ one of:
 
 Optional: `externalId` (the sender's id of the print job), `note`.
 
+**Order numbers are digits only** (1 to 999), in the add-order field, in the API and on the guest
+side: "A57" or "57b" is refused, never trimmed into another number. A till receipt is the one place
+where letters can arrive. There a series prefix glued to the number and leading zeros are dropped
+("A-057" and "B/057" both become 57) and the order's note keeps what was printed ("Fişte: A-057").
+Consequence: a cafe that runs two series at once (A57 and B57 open together) would get one order
+for both, because the second looks like a reprint. Such a cafe needs its own `receiptPattern` or a
+different rule; none is known yet.
+
 The API strips ESC/POS commands, reads Turkish text, and looks for the order number with a set of
 default patterns ("Sipariş No", "Fiş No", "Adisyon", "Sıra No" …) or the cafe's own pattern
 (`receiptPattern`). A reprint (same `externalId`, or a number that is still open) returns the

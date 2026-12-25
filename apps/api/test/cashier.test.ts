@@ -2,7 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { DemoOrderState, HistoryResponse, MonthReport, PanelState } from '@hopsira/contracts';
 import { memoryMailer } from '../src/lib/mailer.ts';
 import { businessDayOf } from '../src/lib/business-day.ts';
-import { findOrderNumber } from '../src/modules/cashier/intake.ts';
+import { OrderNumber } from '@hopsira/contracts';
+import { findOrderNumber, readOrderNumber } from '../src/modules/cashier/intake.ts';
 import { testApp } from './helpers.ts';
 
 type T = Awaited<ReturnType<typeof testApp>>;
@@ -112,6 +113,8 @@ describe('cashier panel: order lifecycle', () => {
     const typed = await add(c, { number: 57, note: '  2 latte ', etaMinutes: 10 });
     expect(typed.order).toMatchObject({ number: 57, source: 'typed', note: '2 latte' });
     expect((await call(c, 'POST', '/orders', { number: 57 })).json()).toEqual({ error: 'number_open' });
+    // The order number is digits only: letters are refused, not trimmed into another number.
+    for (const bad of ['A58', '58b', '5 8', '1e2']) expect((await call(c, 'POST', '/orders', { number: bad })).statusCode).toBe(400);
 
     // Default ready time 5 minutes; the typed one asked for 10.
     const eta = (o: { etaAt?: string; createdAt: string }) => Math.round((Date.parse(o.etaAt!) - Date.parse(o.createdAt)) / 1000);
@@ -272,6 +275,15 @@ describe('cashier panel: printed orders', () => {
     expect(findOrderNumber('Order #112')).toBe(112);
     expect(findOrderNumber('Z RAPORU\nTOPLAM 1.250,00')).toBeNull();
     expect(findOrderNumber('MASA/PAKET: A-33', 'PAKET:\\s*A-(\\d+)')).toBe(33);
+    // Digits only: a series prefix and leading zeros on the receipt are dropped, not guessed around.
+    expect(readOrderNumber('Sipariş No: A-057')).toEqual({ number: 57, printedAs: 'A-057' });
+    expect(readOrderNumber('SIRA NO: B12')).toEqual({ number: 12, printedAs: 'B12' });
+    expect(readOrderNumber('Fiş No: 0042')).toEqual({ number: 42, printedAs: '0042' });
+    expect(readOrderNumber('Sipariş No: 57')).toEqual({ number: 57, printedAs: null });
+    expect(readOrderNumber('PAKET: A-33', 'PAKET:\\s*(\\S+)')).toEqual({ number: 33, printedAs: 'A-33' });
+    expect(findOrderNumber('Sipariş notu: 2 latte')).toBeNull();
+    expect(OrderNumber.safeParse('057').data).toBe(57);
+    for (const bad of ['A57', '57b', '5 7', '1e2', '-5', '5.0', '', '0', '1000', 5.5]) expect(OrderNumber.safeParse(bad).success).toBe(false);
   });
 
   it('turns a print job into a running order once, however often it arrives', async () => {
@@ -291,6 +303,9 @@ describe('cashier panel: printed orders', () => {
     expect((await intake(c, { rawBase64: receipt(57), externalId: 'job-2' })).json()).toMatchObject({ duplicate: true });
 
     expect((await intake(c, { text: 'Z RAPORU' })).statusCode).toBe(422);
+    // Letters never get into an order number: refused from the agent, dropped from a printed label.
+    expect((await intake(c, { number: 'A59' })).statusCode).toBe(400);
+    expect((await intake(c, { text: 'Sipariş No: A-057' })).json()).toMatchObject({ duplicate: true, order: { number: 57 } });
     expect((await intake(c, { number: 58, note: 'paket' })).statusCode).toBe(201);
     expect((await intake(c, {})).statusCode).toBe(400);
 

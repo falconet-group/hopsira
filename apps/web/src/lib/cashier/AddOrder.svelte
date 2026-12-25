@@ -48,7 +48,7 @@
     <div class="pair">
       <label>
         <span>{t.add.number}</span>
-        <input bind:this={numberInput} class="num big" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="—" value={number} oninput={(e) => (number = digits(e, 3))} data-testid="kasa-add-number" />
+        <input bind:this={numberInput} class="num big" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" autocomplete="off" maxlength="3" placeholder="—" value={number} oninput={(e) => (number = digits(e, 3))} data-testid="kasa-add-number" />
       </label>
       <label>
         <span>{t.add.minutes}</span>

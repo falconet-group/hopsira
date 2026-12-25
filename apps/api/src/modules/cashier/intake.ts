@@ -64,13 +64,18 @@ export const fold = (s: string) =>
     .replace(/[Çç]/g, 'C')
     .toUpperCase();
 
-/** Labels Turkish tills print before the order number, most specific first. */
+/**
+ * Labels Turkish tills print before the order number, most specific first. Hopsira order numbers
+ * are digits only, so a series prefix glued to the number ("A57", "A-057", "B/12") is captured
+ * with it and dropped by `readOrderNumber`.
+ */
+const LABEL = String.raw`\s*[:.#-]?\s*((?:[A-Z]{1,2}[-/]?)?\d{1,4})\b`;
 const DEFAULT_PATTERNS = [
-  /SIPARIS\s*(?:NO|NUMARASI|NUMARA|#)?\s*[:.#-]?\s*(\d{1,4})\b/,
-  /SIRA\s*(?:NO|NUMARASI|NUMARA|#)?\s*[:.#-]?\s*(\d{1,4})\b/,
-  /ORDER\s*(?:NO|NUMBER|#)?\s*[:.#-]?\s*(\d{1,4})\b/,
-  /ADISYON\s*(?:NO|NUMARASI|#)?\s*[:.#-]?\s*(\d{1,4})\b/,
-  /FIS\s*(?:NO|NUMARASI|#)\s*[:.#-]?\s*(\d{1,4})\b/,
+  new RegExp(String.raw`SIPARIS\s*(?:NO|NUMARASI|NUMARA|#)?` + LABEL),
+  new RegExp(String.raw`SIRA\s*(?:NO|NUMARASI|NUMARA|#)?` + LABEL),
+  new RegExp(String.raw`ORDER\s*(?:NO|NUMBER|#)?` + LABEL),
+  new RegExp(String.raw`ADISYON\s*(?:NO|NUMARASI|#)?` + LABEL),
+  new RegExp(String.raw`FIS\s*(?:NO|NUMARASI|#)` + LABEL),
 ];
 
 export function decodeReceipt(rawBase64: string, encoding: string): string {
@@ -82,13 +87,27 @@ export function decodeReceipt(rawBase64: string, encoding: string): string {
   }
 }
 
+export interface ReceiptNumber {
+  /** Digits only, leading zeros dropped. */
+  number: number;
+  /** What the receipt printed, when it was not that plain number ("A-057"); else null. */
+  printedAs: string | null;
+}
+
 /** The order number on a receipt, or null (a Z report, a kitchen slip without a number, an image). */
-export function findOrderNumber(text: string, customPattern?: string | null): number | null {
+export function readOrderNumber(text: string, customPattern?: string | null): ReceiptNumber | null {
+  const from = (label: string | undefined): ReceiptNumber | null => {
+    const printed = (label ?? '').trim();
+    const digits = printed.replace(/\D/g, '');
+    if (!digits) return null;
+    const number = Number.parseInt(digits, 10);
+    return { number, printedAs: printed === String(number) ? null : printed };
+  };
   if (customPattern) {
     try {
       const m = new RegExp(customPattern, 'i').exec(text) ?? new RegExp(customPattern, 'i').exec(fold(text));
-      const n = m ? Number.parseInt(m[1] ?? '', 10) : Number.NaN;
-      if (Number.isInteger(n)) return n;
+      const found = m ? from(m[1]) : null;
+      if (found) return found;
     } catch {
       /* a broken custom pattern falls back to the defaults */
     }
@@ -96,7 +115,10 @@ export function findOrderNumber(text: string, customPattern?: string | null): nu
   const folded = fold(text);
   for (const p of DEFAULT_PATTERNS) {
     const m = p.exec(folded);
-    if (m) return Number.parseInt(m[1]!, 10);
+    if (m) return from(m[1]);
   }
   return null;
 }
+
+export const findOrderNumber = (text: string, customPattern?: string | null): number | null =>
+  readOrderNumber(text, customPattern)?.number ?? null;
