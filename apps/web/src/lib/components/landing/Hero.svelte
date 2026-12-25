@@ -73,13 +73,15 @@
     position: relative;
     overflow: hidden;
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    --stage: clamp(210px, 19vw, 262px);
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     grid-template-areas:
       'eyebrow eyebrow eyebrow'
       'title title title'
       'left stage right';
     align-items: end;
-    column-gap: var(--s5);
+    /* The hand spills about 40% of the phone's width past each side: keep the text clear of it. */
+    column-gap: calc(var(--stage) * 0.42);
     margin-top: var(--s3);
     padding: var(--s7) var(--s6) var(--s6);
     /* Falls back while the next section slides over it. */
@@ -206,7 +208,7 @@
     grid-area: stage;
     position: relative;
     z-index: 2;
-    width: clamp(210px, 19vw, 262px);
+    width: var(--stage);
     margin-top: var(--s5);
     margin-bottom: calc(-1 * var(--s6));
   }
@@ -309,12 +311,17 @@
   }
   .ctas .btn {
     min-height: 52px;
+    /* Long labels (Russian) may take two lines beside the hand. */
+    padding-block: 10px;
+    line-height: 1.2;
+    text-align: center;
   }
   .status {
     font-size: 13px;
     color: var(--grey);
   }
-  @media (max-width: 900px) {
+  /* Narrower than this, the text no longer fits beside the hand. */
+  @media (max-width: 1000px) {
     .hero {
       grid-template-columns: 1fr;
       grid-template-areas: 'eyebrow' 'title' 'stage' 'left' 'right';
