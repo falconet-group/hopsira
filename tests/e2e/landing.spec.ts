@@ -116,3 +116,17 @@ test('the language menu closes after a language is chosen', async ({ page }) => 
     await expect(menu.getByRole('link', { name })).toBeHidden();
   }
 });
+
+test('switching language from the menu also switches the reading direction', async ({ page }) => {
+  for (const path of ['', '/faq']) {
+    await page.goto(path || '/');
+    const menu = page.locator('header details.lang');
+    for (const [name, lang, dir] of [['العربية', 'ar', 'rtl'], ['English', 'en', 'ltr']] as const) {
+      await menu.locator('summary').click();
+      await menu.getByRole('link', { name }).click();
+      await expect(page).toHaveURL(new RegExp(`/${lang}${path}$`));
+      await expect(page.locator('html')).toHaveAttribute('dir', dir);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    }
+  }
+});
