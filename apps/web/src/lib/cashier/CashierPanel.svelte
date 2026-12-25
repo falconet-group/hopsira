@@ -8,7 +8,8 @@
   import CashierHistory from './CashierHistory.svelte';
   import OrderTile from './OrderTile.svelte';
   import type { CashierStore } from './panel.svelte';
-  import { dayText, fill, hm, t, waitText } from './tr';
+  import { dayText, fill, hm, t, waitText } from './i18n.svelte';
+  import PanelPrefs from './PanelPrefs.svelte';
 
   let { store }: { store: CashierStore } = $props();
   let showHistory = $state(false);
@@ -31,6 +32,7 @@
       <i aria-hidden="true"></i>{store.conn === 'open' ? t.live : store.conn === 'offline' ? t.offline : t.connecting}
     </span>
     <span class="clock num">{hm(store.now)}</span>
+    <PanelPrefs />
     <button class="btn btn-secondary small" onclick={() => (showHistory = !showHistory)} data-testid="kasa-history-toggle">{showHistory ? t.history.close : t.history.open}</button>
     <button class="btn btn-quiet small" onclick={() => store.logout()} data-testid="kasa-logout">{t.logout}</button>
   </header>
@@ -196,11 +198,13 @@
     font-size: 22px;
     line-height: 36px;
   }
+  /* On Hop Orange the text is dark ink in both looks. */
   .stat.main {
     background: var(--orange);
-    color: var(--ink);
+    color: #14143c;
   }
   .stat.main b {
+    color: #14143c;
     font-size: 56px;
   }
   .day {
@@ -242,6 +246,10 @@
     gap: var(--s3);
   }
   .qr {
+    /* Always dark on white, also in the dark look, or phones cannot read it. */
+    background: #fff;
+    padding: 4px;
+    border-radius: 6px;
     width: 96px;
     aspect-ratio: 1;
   }

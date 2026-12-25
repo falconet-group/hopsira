@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { CashierStore } from './panel.svelte';
-  import { t } from './tr';
+  import { t } from './i18n.svelte';
 
   let { store }: { store: CashierStore } = $props();
   let pin = $state('');

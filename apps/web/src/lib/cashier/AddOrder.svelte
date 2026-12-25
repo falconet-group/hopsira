@@ -1,13 +1,12 @@
 <script lang="ts">
-  // "Yeni sipariş": the number from the till receipt (or the next free one), an optional note
-  // and the ready time, which starts at the cafe's default.
+  // "Yeni sipariş": the number from the till receipt (or the next free one) and the ready
+  // time, which starts at the cafe's default. Nothing else: the cashier types digits only.
   import { publicOrigin, qrSvg } from '$lib/public-origin';
   import type { CashierStore } from './panel.svelte';
-  import { fill, t } from './tr';
+  import { fill, t } from './i18n.svelte';
 
   let { store }: { store: CashierStore } = $props();
   let number = $state('');
-  let note = $state('');
   let minutes = $state('');
   let freshQr = $state('');
   let numberInput: HTMLInputElement | undefined = $state();
@@ -31,12 +30,10 @@
     e.preventDefault();
     const ok = await store.add({
       ...(number ? { number: Number(number) } : {}),
-      ...(note.trim() ? { note: note.trim() } : {}),
       ...(minutes ? { etaMinutes: Number(minutes) } : {}),
     });
     if (!ok) return;
     number = '';
-    note = '';
     minutes = '';
     numberInput?.focus();
   }
@@ -56,10 +53,6 @@
       </label>
     </div>
     <p class="help">{t.add.numberHelp}</p>
-    <label>
-      <span>{t.add.note}</span>
-      <input autocomplete="off" maxlength="80" placeholder={t.add.notePlaceholder} bind:value={note} data-testid="kasa-add-note" />
-    </label>
     <button class="btn btn-primary" disabled={store.busy !== null} data-testid="kasa-add-submit">{t.add.submit}</button>
   </form>
 
@@ -80,8 +73,8 @@
   .card {
     display: grid;
     gap: var(--s4);
-    background: var(--ink);
-    color: var(--white);
+    background: var(--k-solid);
+    color: var(--k-on-solid);
     border-radius: var(--r-tile);
     padding: var(--s5);
   }
@@ -112,7 +105,7 @@
     border-radius: var(--r-input);
     border: 2px solid #5a5a86;
     background: transparent;
-    color: var(--white);
+    color: var(--k-on-solid);
   }
   input::placeholder {
     color: #9c9cbd;
@@ -147,6 +140,10 @@
     font-size: 14px;
   }
   .qr {
+    /* A QR is always dark on white, also in the dark look, or phones cannot read it. */
+    background: #fff;
+    padding: 4px;
+    border-radius: 6px;
     width: 96px;
     aspect-ratio: 1;
     flex: none;

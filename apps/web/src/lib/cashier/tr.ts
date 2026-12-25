@@ -1,6 +1,5 @@
-// Cashier panel wording. The panel is for the cafe's own staff, so it is Turkish only for now;
-// every string lives here so another language is one more file.
-export const t = {
+// Cashier panel wording, Turkish (the default). English is in en.ts; i18n.svelte.ts picks one.
+export const tr = {
   title: 'Kasa paneli',
   loading: 'Yükleniyor…',
   missing: 'Bu kasa paneli bulunamadı. Adresi kontrol et.',
@@ -16,19 +15,20 @@ export const t = {
   connecting: 'Bağlanıyor…',
   offline: 'Bağlantı yok. Liste eski olabilir.',
   logout: 'Çıkış',
+  language: 'Dil',
+  theme: { label: 'Görünüm', light: 'Açık', dark: 'Koyu' },
   stats: {
     today: 'Bugün toplam sipariş',
     open: 'Hazırlanıyor',
     ready: 'Teslim bekliyor',
     avg: 'Ortalama bekleme',
+    wait: '{m} dk {s} sn',
     day: 'İş günü {day} · sayaç her gün {cutoff}’te sıfırlanır',
   },
   add: {
     title: 'Yeni sipariş',
     number: 'Sipariş no',
     numberHelp: 'Boş bırakırsan sıradaki numara verilir',
-    note: 'Not (isteğe bağlı)',
-    notePlaceholder: '2 latte, 1 tost',
     minutes: 'Hazır olma süresi (dk)',
     submit: 'Sipariş ekle',
     added: '{number} numaralı sipariş eklendi',
@@ -105,14 +105,4 @@ export const t = {
   } as Record<string, string>,
 };
 
-export const fill = (s: string, values: Record<string, string | number>) =>
-  s.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? ''));
-
-const clock = new Intl.DateTimeFormat('tr-TR', { hour: '2-digit', minute: '2-digit' });
-export const hm = (iso: string | number) => clock.format(new Date(iso));
-export const waitText = (seconds: number | null) => (seconds === null ? '—' : `${Math.floor(seconds / 60)} dk ${String(seconds % 60).padStart(2, '0')} sn`);
-const dayFmt = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', weekday: 'short', timeZone: 'UTC' });
-/** "2027-03-10" → "10 Mart Çar" */
-export const dayText = (businessDay: string) => dayFmt.format(new Date(`${businessDay}T00:00:00Z`));
-const monthFmt = new Intl.DateTimeFormat('tr-TR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-export const monthText = (month: string) => monthFmt.format(new Date(`${month}-01T00:00:00Z`));
+export type Dict = typeof tr;

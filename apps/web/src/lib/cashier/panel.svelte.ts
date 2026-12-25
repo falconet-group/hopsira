@@ -4,7 +4,7 @@
 // reconnects by itself and falls back to polling on a bad connection.
 import type { CounterOrder, HistoryResponse, PanelState } from '@hopsira/contracts';
 import { follow, type ConnectionStatus, type Follower } from '@hopsira/realtime-client';
-import { t } from './tr';
+import { t } from './i18n.svelte';
 
 export type Phase = 'loading' | 'missing' | 'login' | 'panel';
 
@@ -134,7 +134,7 @@ export class CashierStore {
     }
   }
 
-  async add(input: { number?: number; note?: string; etaMinutes?: number }): Promise<boolean> {
+  async add(input: { number?: number; etaMinutes?: number }): Promise<boolean> {
     const made = await this.post<{ order: CounterOrder; guestToken: string }>('add', '/orders', input);
     if (!made) return false;
     this.fresh = { orderId: made.order.orderId, number: made.order.number, guestPath: `/demo/o/${made.guestToken}?lang=tr` };

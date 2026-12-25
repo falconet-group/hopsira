@@ -4,16 +4,24 @@
   import CashierLogin from '$lib/cashier/CashierLogin.svelte';
   import CashierPanel from '$lib/cashier/CashierPanel.svelte';
   import { CashierStore } from '$lib/cashier/panel.svelte';
-  import { t } from '$lib/cashier/tr';
+  import { language, t, theme } from '$lib/cashier/i18n.svelte';
+  import PanelPrefs from '$lib/cashier/PanelPrefs.svelte';
   import Logo from '$lib/components/Logo.svelte';
 
   const store = new CashierStore(page.params.slug ?? '');
   onMount(() => {
-    document.documentElement.lang = 'tr';
     document.documentElement.dir = 'ltr';
     void store.start();
   });
-  onDestroy(() => store.close());
+  $effect(() => {
+    document.documentElement.lang = language.current;
+    document.documentElement.dataset.kasaTheme = theme.current;
+  });
+  onDestroy(() => {
+    store.close();
+    // The look belongs to the panel only: the guest pages and the site stay as they are.
+    if (typeof document !== 'undefined') delete document.documentElement.dataset.kasaTheme;
+  });
 </script>
 
 <svelte:head>
@@ -26,6 +34,7 @@
 {:else}
   <main class="gate" id="main">
     <Logo height={30} />
+    <PanelPrefs />
     {#if store.phase === 'login'}
       <CashierLogin {store} />
     {:else if store.phase === 'missing'}
@@ -37,6 +46,44 @@
 {/if}
 
 <style>
+  /* The panel's two looks. Light is the brand as it is; dark turns the same tokens around, for
+     a counter in a dim room. Set on <html> only while a /kasa page is open. */
+  :global(:root) {
+    --k-solid: var(--ink);
+    --k-on-solid: #ffffff;
+  }
+  :global(:root[data-kasa-theme='dark']) {
+    color-scheme: dark;
+    --ink: #f3f3fa;
+    --white: #1c1c46;
+    --paper: #0d0d26;
+    --stone: #2c2c5c;
+    --grey: #adaeca;
+    --line: rgb(255 255 255 / 0.14);
+    --orange-dark: #ff8b5e;
+    --orange-tint: #4d2412;
+    --success: #5fd39a;
+    --warning: #f0b24a;
+    --danger: #ff8f85;
+    --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.06);
+    --shadow-sheet: 0 8px 32px rgb(0 0 0 / 0.5);
+    --focus: 0 0 0 2px #0d0d26, 0 0 0 4px #ff8b5e;
+    --k-solid: #27275f;
+    --k-on-solid: #ffffff;
+  }
+  /* Text on Hop Orange stays dark ink in both looks. */
+  :global(:root[data-kasa-theme='dark'] .btn-primary) {
+    color: #14143c;
+  }
+  :global(:root[data-kasa-theme='dark'] .btn-secondary:hover) {
+    background: #2c2c5c;
+  }
+  :global(:root[data-kasa-theme='dark'] .logo svg [fill='#111111']) {
+    fill: #ffffff;
+  }
+  :global(:root[data-kasa-theme='dark'] .logo svg [stroke='#111111']) {
+    stroke: #ffffff;
+  }
   .gate {
     min-height: 100dvh;
     display: grid;

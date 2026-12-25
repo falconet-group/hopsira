@@ -179,7 +179,6 @@ const Minutes = z.coerce.number().int().min(1).max(ETA_MAX_MINUTES);
 export const CashierCreateOrderRequest = z
   .object({
     number: OrderNumber.optional(),
-    note: Note,
     /** Ready in this many minutes; the cafe's default when left out. */
     etaMinutes: Minutes.optional(),
   })

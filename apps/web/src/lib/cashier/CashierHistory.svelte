@@ -3,7 +3,7 @@
   // totals, so the month in progress can be downloaded too.
   import { onMount } from 'svelte';
   import type { CashierStore } from './panel.svelte';
-  import { dayText, fill, monthText, t, waitText } from './tr';
+  import { dayText, fill, monthText, t, waitText } from './i18n.svelte';
 
   let { store }: { store: CashierStore } = $props();
   onMount(() => void store.loadHistory());

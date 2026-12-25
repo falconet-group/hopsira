@@ -110,8 +110,9 @@ describe('cashier panel: order lifecycle', () => {
 
     const auto = await add(c);
     expect(auto.order).toMatchObject({ number: 1, source: 'issued', status: 'waiting', note: null });
-    const typed = await add(c, { number: 57, note: '  2 latte ', etaMinutes: 10 });
-    expect(typed.order).toMatchObject({ number: 57, source: 'typed', note: '2 latte' });
+    // The cashier enters a number (and a time) only: a note sent anyway is not stored.
+    const typed = await add(c, { number: 57, note: '2 latte', etaMinutes: 10 });
+    expect(typed.order).toMatchObject({ number: 57, source: 'typed', note: null });
     expect((await call(c, 'POST', '/orders', { number: 57 })).json()).toEqual({ error: 'number_open' });
     // The order number is digits only: letters are refused, not trimmed into another number.
     for (const bad of ['A58', '58b', '5 8', '1e2']) expect((await call(c, 'POST', '/orders', { number: bad })).statusCode).toBe(400);
@@ -136,9 +137,6 @@ describe('cashier panel: order lifecycle', () => {
     expect(setEta).toBeLessThanOrEqual(1202);
     expect((await call(c, 'POST', `/orders/${auto.order.orderId}/eta`, { minutesFromNow: 0 })).statusCode).toBe(400);
     expect((await call(c, 'POST', `/orders/${auto.order.orderId}/eta`, { addMinutes: 5, minutesFromNow: 5 })).statusCode).toBe(400);
-
-    // The note is the cashier's: the guest never gets it.
-    expect(JSON.stringify(await guest(typed.guestToken))).not.toContain('latte');
 
     // Ready: the same path as before rings the guest.
     const ready = await call(c, 'POST', `/orders/${auto.order.orderId}/status`, { status: 'ready' });

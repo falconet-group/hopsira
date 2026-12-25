@@ -3,7 +3,7 @@
   // Teslim edildi. Targets are at least 56 px high: used on a tablet in a queue.
   import type { CounterOrder } from '@hopsira/contracts';
   import type { CashierStore } from './panel.svelte';
-  import { fill, hm, t } from './tr';
+  import { fill, hm, t } from './i18n.svelte';
 
   let { store, order }: { store: CashierStore; order: CounterOrder } = $props();
   let picking = $state(false);

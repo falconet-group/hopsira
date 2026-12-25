@@ -99,6 +99,7 @@ Last updated: 21 December 2026.
 - **Cashier panel for a real cafe** at `/kasa/{slug}` (`docs/cashier-panel.md`): sign-in with the cafe link and a 6-digit PIN; add an order by hand; all running orders live on every open panel; "+5 dk", "Süre ayarla", "Sipariş hazır", "Tekrar çal" (ring the guest again) and "Teslim edildi"; today's total, which starts again at 04:00 Istanbul, with each day's total saved; a monthly report by e-mail to the owner and Hopsira, also as CSV in the panel.
   - Orders from the till printer: the intake endpoint and a receipt simulator are built. **The link to a real POS or printer is not built or proven**: the agent for the till PC does not exist yet.
   - Monthly report mail: written to `.data/outbox` until an SMTP account is set. No real mail has been sent.
+  - Founder changes, 25 December 2026: the order number is digits only everywhere; the note field is gone from "Yeni sipariş" (number and ready time only); the panel has a TR / EN switch and a light / dark switch, kept per device.
   - Cafes are created by Hopsira with `scripts/cafe.mjs`; there is no owner dashboard.
   - Checks: 64 server tests pass (12 new), `pnpm check` clean, the panel and the guest side were tried by hand in the browser. No browser test (Playwright) for the panel yet.
   - Open points: `docs/cashier-panel.md` §7.

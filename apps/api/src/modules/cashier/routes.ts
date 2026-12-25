@@ -139,7 +139,6 @@ export async function cashierRoutes(app: FastifyInstance, { demo, venues, cashie
     const body = CashierCreateOrderRequest.parse(req.body ?? {});
     const { row, guestToken } = await venues.createOrder(venue, {
       number: body.number,
-      note: body.note,
       etaSeconds: body.etaMinutes ? body.etaMinutes * 60 : undefined,
     });
     return reply.code(201).send({ order: venues.toCounterOrder(venue, row), guestToken });

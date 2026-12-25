@@ -1,7 +1,7 @@
 # Cashier panel (Kasa paneli)
 
 The screen a cashier keeps open at the counter of a real cafe: `/kasa/{slug}` in `apps/web`, backed by
-`apps/api/src/modules/cashier`. Turkish only, built for a tablet or the counter PC.
+`apps/api/src/modules/cashier`. Built for a tablet or the counter PC.
 
 Status: built and tested against the simulator. The link to a real POS or printer is **not** proven
 (§4), and no real e-mail has been sent (§5).
@@ -9,7 +9,7 @@ Status: built and tested against the simulator. The link to a real POS or printe
 ## 1. What the cashier can do
 
 - **Add an order by hand.** Number (empty = next free number), minutes until ready (the cafe's
-  default, 5), optional note. After adding, a QR for that one order is shown; the guest can also
+  default, 5). Nothing else is typed: there is no note field. After adding, a QR for that one order is shown; the guest can also
   scan the counter QR and type the number.
 - **See all running orders**, live. Two lists: "Hazırlanıyor" (soonest first) and "Hazır · teslim
   bekliyor". Every open panel of the cafe updates within about a second; if the live line drops,
@@ -23,6 +23,13 @@ Status: built and tested against the simulator. The link to a real POS or printe
 - **Today's total** at the top, with "being prepared", "waiting for pickup" and the average wait.
 - **"Geçmiş ve rapor":** the saved total of each of the last days and the monthly reports, with a
   CSV download.
+
+- **Language and look.** Two switches in the top bar (and on the sign-in page): TR / EN, and
+  light / dark. Turkish and light are the defaults. Each device remembers its own choice (in the
+  browser, not on the server), so two tablets at one counter can differ. The switches change the
+  panel only: the guest page, the monthly report mail and the CSV stay as they were (Turkish).
+  Wording: `apps/web/src/lib/cashier/tr.ts` and `en.ts`. The English text has not been read by a
+  native speaker.
 
 ## 2. Sign-in
 
@@ -66,12 +73,13 @@ one of:
 | `text` | the receipt as text |
 | `rawBase64` (+ `encoding`, default `cp1254`) | the print job's bytes as the printer would get them |
 
-Optional: `externalId` (the sender's id of the print job), `note`.
+Optional: `externalId` (the sender's id of the print job), `note` (a short line from the till,
+for example the items; the cashier cannot type or edit it).
 
 **Order numbers are digits only** (1 to 999), in the add-order field, in the API and on the guest
 side: "A57" or "57b" is refused, never trimmed into another number. A till receipt is the one place
 where letters can arrive. There a series prefix glued to the number and leading zeros are dropped
-("A-057" and "B/057" both become 57) and the order's note keeps what was printed ("Fişte: A-057").
+("A-057" and "B/057" both become 57) and the order keeps what was printed as a printer line ("Fişte: A-057"), shown on its tile.
 Consequence: a cafe that runs two series at once (A57 and B57 open together) would get one order
 for both, because the second looks like a reprint. Such a cafe needs its own `receiptPattern` or a
 different rule; none is known yet.
@@ -80,8 +88,8 @@ The API strips ESC/POS commands, reads Turkish text, and looks for the order num
 default patterns ("Sipariş No", "Fiş No", "Adisyon", "Sıra No" …) or the cafe's own pattern
 (`receiptPattern`). A reprint (same `externalId`, or a number that is still open) returns the
 existing order. A print job with no order number (a Z report, a kitchen slip without one) answers
-422 `no_number` and makes nothing. The order gets the cafe's default time; lines found on the
-receipt become its note. The panel shows "Yazıcı" on such orders and when the last one arrived.
+422 `no_number` and makes nothing. The order gets the cafe's default time. Its tile shows
+the printer line, if the sender gave one; the guest never sees that line. The panel shows "Yazıcı" on such orders and when the last one arrived.
 
 `node scripts/simulate-receipts.mjs <slug> <printer-key> --origin http://localhost:3000` stands in
 for the till: it sends sample receipts as ESC/POS bytes in code page 1254, one reprint and one Z
