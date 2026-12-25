@@ -3,7 +3,7 @@
 A vertical film (1080x1920, 60 fps) for café and restaurant owners. It opens on a question, runs on a
 voice-over, and walks through the whole visit: receipt, QR, number, wait time and games, "Ready", the phone
 rings, Google review, and the three things Hopsira does away with. One cut per language; the length follows the
-voice (Turkish 45.2 s, English 44.3 s, Arabic 40.0 s).
+voice (Turkish 45.6 s, English 44.8 s, Arabic 40.4 s).
 
 ## Do not publish yet
 
@@ -24,7 +24,9 @@ voice (Turkish 45.2 s, English 44.3 s, Arabic 40.0 s).
 
 - Audience: owners and managers of cafés and counter-service restaurants (Türkiye, Gulf and Egypt, English speakers).
 - Objective: qualified messages to @hopsira.tr. One message: the customer's own phone is the buzzer.
-- Call to action: "Run a café or restaurant? Message us." + @hopsira.tr.
+- Call to action: "Run a café or restaurant? Message us." + @hopsira.tr. The end card closes with "Powered by TheFalconetGroup"
+  (founder, 25 Dec 2026). It sits low on the frame, where Instagram and TikTok lay their own caption, so it can be
+  partly covered there.
 - Hook (first 2 s): a customer leaning over the counter while the question is asked aloud and pops up in
   speech bubbles: "How many times a day does a customer ask, 'Is my order ready?'" It names the owner's daily
   irritation before any logo.
@@ -64,6 +66,7 @@ voice (Turkish 45.2 s, English 44.3 s, Arabic 40.0 s).
   darkening of a pressed button.
 - The game clip in the Turkish cut is a recorded two-guest game (`../ad-02/assets/sl`, Turkish only). The
   English and Arabic cuts stay on the games list instead.
+- The counter list sits inside the drawn tablet with a margin; it is not shown at the size of a real tablet screen.
 - No customers, numbers, prices or reviews are shown or claimed. The five stars are decoration, not a rating.
 
 ## AI footage prompts (Higgsfield, 9:16, 5 s each, 24 fps, sound removed)

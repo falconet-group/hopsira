@@ -14,9 +14,9 @@ const show = (el, on) => { el.style.visibility = on ? 'visible' : 'hidden'; };
 
 // Text rising out of a fixed baseline mask, and leaving upward through a fixed top mask.
 function rev(el, pin, pout = 0) {
-  const d = 1.15 * (1 - pin), u = 1.15 * pout;
+  const PAD = 0.5, d = (1.15 + PAD) * (1 - pin), u = (1.15 + PAD) * pout;   // PAD: room for tails below the line and marks above it
   el.style.transform = `translateY(${d - u}em)`;
-  el.style.clipPath = `inset(${u}em -200px ${d}em -200px)`;
+  el.style.clipPath = `inset(${u - PAD}em -200px ${d - PAD}em -200px)`;
   show(el, pin > 0 && pout < 1);
 }
 const revT = (el, t, tin, tout = 1e9, din = 0.3, dout = 0.22) => rev(el, eo(nm(t, tin, tin + din)), ei(nm(t, tout, tout + dout)));

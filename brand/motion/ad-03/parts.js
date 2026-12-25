@@ -2,9 +2,9 @@
 // Everything is set from t alone (seconds into the film); the times come from the voice-over cues in copy.js.
 const LANG = new URLSearchParams(location.search).get('lang') || 'tr';
 const L = COPY[LANG], C = L.cue, M = META[LANG], A = `assets/${LANG}/`, RTL = L.dir === 'rtl';
-const DUR = +(C.end + 1.35).toFixed(2);
+const DUR = +(C.end + 1.8).toFixed(2);
 const NAVY = '#14143C', OR = '#FF5A20', PAP = '#F7F6F2';
-const KP = 600 / 390, TOP = 56, TK = 1.75, ROW = M.row.h * TK;    // page px to phone-screen px; counter list px to tablet px
+const KP = 600 / 390, TOP = 56, TK = 752 / 480, ROW = M.row.h * TK;    // page px to phone-screen px; counter list px to tablet px
 const FLIP = C.meet2 + 1.0;                                       // the buzzer turns into the phone
 const GAMEPLAY = LANG === 'tr';                                   // the recorded game is in Turkish, so only the Turkish cut enters it
 let lts = [], arcs = [], pend = [];
@@ -118,13 +118,15 @@ function printer(t) {
   const pr = crit(t - C.print, 16), u = nm(t, C.print + 0.3, C.print + 1.7) * 7, st = Math.floor(u) + eo(cl((u % 1) * 2.4));
   tf($('prn'), 0, -out - 700 * (1 - pr)); $('prnL').style.opacity = Math.sin(t * 2 * Math.PI * 4) > 0 ? 1 : 0.3;
   tf($('rcClip'), 0, -out); tf($('rc'), 0, -400 + 400 * Math.min(1, st / 7));
-  const land = C.lands + 0.5, cx = RTL ? 800 : 280, ty = 850 + (20 + ROW / 2) * 0.92;      // the chip flies from the receipt to the list's top row
+  const land = C.lands + 0.5, cx = 540 + (20 + TX + (RTL ? 455 : 25) * TK - 440) * 0.92, ty = 850 + (20 + TY + 31.5 * TK) * 0.92;      // the chip flies from the receipt to the list's top row
   const ch = $('chip'), fly = eio(nm(t, C.lands + 0.12, land));
   show(ch, on && t >= C.lands + 0.12 && t < land + 0.02);
   tf(ch, lerp(540, cx, fly) - 95, lerp(718, ty, fly) - 65 - 170 * Math.sin(fly * Math.PI), 1 - 0.25 * fly, -8 * Math.sin(fly * Math.PI));
   const ok = $('okb'), k = crit(t - C.nobody - 0.1, 18); show(ok, on && t >= C.nobody + 0.1);
   tf(ok, (RTL ? 60 : 890), 800 - out, k, -30 * (1 - k));
 }
+// The list capture is 480 px wide with a row every 102.6 px (a hairline above each row; the first is cropped). It sits inside the screen with a margin.
+const TX = 44, TY = 16, CROP = 3, PITCH = 102.6 * TK;
 function tablet(t) {
   const el = $('tab'), s3 = t < C.scan + 0.2, tap = C.taps + 0.55;
   let y, off = 0;
@@ -132,12 +134,12 @@ function tablet(t) {
   else y = 250 - 1000 * (1 - eo(nm(t, C.up, C.up + 0.45))) - 1000 * ei(nm(t, C.phone - 0.12, C.phone + 0.25));
   const on = s3 ? t >= C.print + 0.7 : t >= C.up && t < C.phone + 0.25; disp(el, on); if (!on) return;
   tf(el, 0, y, s3 ? 0.92 : 1);
-  if (s3) off = -ROW * (1 - crit(t - C.lands - 0.5, 14));
-  src($('tl'), A + (!s3 && t >= tap ? 'counter_ready' : 'counter_wait') + '.png'); tf($('tl'), 0, off);
-  const hl = $('thl'), a = s3 ? C.lands + 0.5 : tap;
-  show(hl, t >= a); hl.style.height = ROW + 'px'; hl.style.opacity = (1 - 0.75 * nm(t, a + 1.2, a + 1.8)) * Math.min(1, (t - a) * 8);
+  if (s3) off = -(PITCH + TY) * (1 - crit(t - C.lands - 0.5, 14));
+  src($('tl'), A + (!s3 && t >= tap ? 'counter_ready' : 'counter_wait') + '.png'); tf($('tl'), 0, TY + off - CROP * TK);
+  const hl = $('thl'), a = s3 ? C.lands + 0.86 : tap;
+  show(hl, t >= a); hl.style.top = TY + 3 * TK + 'px'; hl.style.height = 102 * TK + 'px'; hl.style.opacity = (1 - 0.75 * nm(t, a + 1.2, a + 1.8)) * Math.min(1, (t - a) * 8);
   tf(hl, 0, 0, 1.04 - 0.04 * crit(t - a, 22));
-  const b = M.readyBtn, pr = $('tpress'), rp = $('trip'), bx = b.x * TK, by = b.y * TK, bw = b.w * TK, bh = b.h * TK;
+  const b = M.readyBtn, pr = $('tpress'), rp = $('trip'), bx = TX + b.x * TK, by = TY + (b.y + 1.2 - CROP) * TK, bw = b.w * TK, bh = b.h * TK;
   show(pr, !s3 && t >= tap - 0.2 && t < tap);
   pr.style.left = bx + 'px'; pr.style.top = by + 'px'; pr.style.width = bw + 'px'; pr.style.height = bh + 'px'; pr.style.borderRadius = bh / 2 + 'px';
   pr.style.opacity = 0.28 * eo(nm(t, tap - 0.2, tap - 0.1));

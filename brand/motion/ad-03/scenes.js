@@ -103,7 +103,7 @@ function nos(t) {
 function endCard(t) {
   const mid = C.relaxed + (C.thats - C.relaxed) * 0.42;
   revT($('f1'), t, C.relaxed + 0.08, C.thats - 0.14); revT($('f2'), t, mid, C.thats - 0.1);
-  revT($('cta'), t, C.thats + 0.65, 1e9, 0.32); revT($('handle'), t, C.thats + 0.9, 1e9, 0.32);
+  revT($('cta'), t, C.thats + 0.65, 1e9, 0.32); revT($('handle'), t, C.thats + 0.9, 1e9, 0.32); revT($('pow'), t, C.thats + 1.15, 1e9, 0.32);
 }
 
 const CAPS = L.cap.map(([k, s]) => [C[k], s.replace(/\*(.+?)\*/g, '<span class="hi">$1</span>')]);
