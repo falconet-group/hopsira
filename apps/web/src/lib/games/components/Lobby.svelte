@@ -54,7 +54,9 @@
   }
 </script>
 
-<section class="lobby" data-testid="lobby" data-phase={phase}>
+<!-- Any finger down in the lobby starts the sound system, so the first move of the game is
+     not held up by it (about 100 ms on a slow phone). -->
+<section class="lobby" data-testid="lobby" data-phase={phase} onpointerdowncapture={() => s.sound.warm()}>
   <div class="hero" class:live={phase === 'searching' || phase === 'private'}>
     <span class="pulse" aria-hidden="true"></span>
     <span class="pulse two" aria-hidden="true"></span>

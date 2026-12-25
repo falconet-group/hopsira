@@ -64,6 +64,9 @@ export function chooseCell(cells: Cells, me: Seat, level: AiLevel, rng: Rng): nu
   const pick = (xs: number[]) => xs[Math.floor(rng() * xs.length)]!;
 
   if (level === 'hard') {
+    // With perfect play every first move draws, so on an empty board any cell is as good;
+    // this also spares a slow phone the one big search (about 20 ms, 70 ms on a slow phone).
+    if (open.length === 9) return pick(open);
     const memo = new Map<string, number>();
     const scored = open.map((i) => {
       const next = cells.slice();
