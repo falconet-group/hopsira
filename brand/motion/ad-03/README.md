@@ -87,13 +87,9 @@ voice (Turkish 45.6 s, English 44.8 s, Arabic 40.4 s).
 - Captions: one phrase at a time in a navy pill, key words in orange, kept above the bottom 330 px and below
   the top 220 px that the apps cover. Arabic is right to left in the Dubai font.
 
-## Publishing package (drafts)
+## Publishing package
 
-- Cover text: TR "Siparişim hazır mı?" · EN "Is my order ready?" · AR «طلبي جهز؟»
-- Caption TR: "Müşterinin telefonu çağrı cihazı olsun. Uygulama yok, cihaz yok. Kafen ya da restoranın mı var? Bize yaz."
-- Caption EN: "Turn every customer's phone into the buzzer. No app, no devices. Run a café or restaurant? Message us."
-- Caption AR: "خلّي موبايل العميل هو جهاز النداء. من غير تطبيق ومن غير أجهزة. صاحب كافيه أو مطعم؟ كلّمنا."
-- Hashtags (a few, relevant): #kafe #restoran #kahveci · #cafeowner #restaurantowner · #كافيهات #مطاعم
+- Captions, cover text and hashtags for each cut are in `captions.md` (one block per language, ready to copy).
 - Post each language to the audience that speaks it; share to Stories with a "message us" sticker. Check the
   account's own audience hours rather than a general "best time".
 
