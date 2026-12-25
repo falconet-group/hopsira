@@ -103,6 +103,13 @@ Last updated: 21 December 2026.
   - Checks: 79 rule, 43 server (15 new) and 38 browser tests (4 new) pass; `pnpm check` clean. Screenshots: `docs/testing/loyalty-screenshots/`.
   - Not built, on purpose: Apple Wallet and Google Wallet passes (need paid developer accounts, spec 09 §4), the 6-character card code and cashier scan, reversing a stamp on refund, the "one stamp per card per 10 minutes" abuse limit (it would block trying the demo), a venue settings screen.
   - Against the spec: the stamp at delivery matches spec 09 §2 (at Completed). Spec 12 §7 and spec 05 said 24 months for unused cards; both lines now say 60 days.
+- **Cashier panel for a real cafe** at `/kasa/{slug}` (`docs/cashier-panel.md`): sign-in with the cafe link and a 6-digit PIN; add an order by hand; all running orders live on every open panel; "+5 dk", "Süre ayarla", "Sipariş hazır", "Tekrar çal" (ring the guest again) and "Teslim edildi"; today's total, which starts again at 04:00 Istanbul, with each day's total saved; a monthly report by e-mail to the owner and Hopsira, also as CSV in the panel.
+  - Orders from the till printer: the intake endpoint and a receipt simulator are built. **The link to a real POS or printer is not built or proven**: the agent for the till PC does not exist yet.
+  - Monthly report mail: written to `.data/outbox` until an SMTP account is set. No real mail has been sent.
+  - Founder changes, 25 December 2026: the order number is digits only everywhere; the note field is gone from "Yeni sipariş" (number and ready time only); the panel has a TR / EN switch and a light / dark switch, kept per device.
+  - Cafes are created by Hopsira with `scripts/cafe.mjs`; there is no owner dashboard.
+  - Checks: 64 server tests pass (12 new), `pnpm check` clean, the panel and the guest side were tried by hand in the browser. No browser test (Playwright) for the panel yet.
+  - Open points: `docs/cashier-panel.md` §7.
 
 ## In progress
 

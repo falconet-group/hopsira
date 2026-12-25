@@ -13,8 +13,13 @@ import {
   type TypedNumberPolicy,
 } from '@hopsira/contracts';
 import { demoGuestSession, demoOrder, demoVenue, type Db } from '@hopsira/db';
+import { businessDayOf } from '../../lib/business-day.ts';
+import type { Bus } from '../../lib/bus.ts';
 import { hashToken, newToken } from '../../lib/tokens.ts';
-import { DEMO_ETA_SECONDS, DemoError, type DemoOrderRow } from '../demo/service.ts';
+import type { DayStats } from '../cashier/stats.ts';
+import { DemoError, venueChannel, type DemoOrderRow } from '../demo/service.ts';
+
+export { businessDayOf };
 
 export type VenueRow = typeof demoVenue.$inferSelect;
 
@@ -23,11 +28,18 @@ const SLUG_ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';
 const pick = (alphabet: string, n: number) =>
   Array.from({ length: n }, () => alphabet[randomInt(alphabet.length)]).join('');
 
-/** Demo branches keep Istanbul time (UTC+3 all year) and close the day at 05:00 (spec 05). */
-const ZONE_OFFSET_HOURS = 3;
-const DAY_CUTOFF_HOURS = 5;
-export const businessDayOf = (ms: number) =>
-  new Date(ms + (ZONE_OFFSET_HOURS - DAY_CUTOFF_HOURS) * 3_600_000).toISOString().slice(0, 10);
+/** What "Yeni sipariş", the cashier panel and the printer intake may set on a new order. */
+export interface NewOrder {
+  /** A number typed by the cashier or read from the receipt; left out, Hopsira gives the next one. */
+  number?: number;
+  source?: 'issued' | 'typed' | 'printer';
+  note?: string | null;
+  etaSeconds?: number;
+  externalRef?: string | null;
+}
+
+/** Orders of a real cafe are kept this long; the saved daily totals stay (docs/03 §3.6). */
+export const CAFE_ORDER_RETENTION_DAYS = 30;
 
 export const normalizeCode = (code: string | undefined) => (code ?? '').trim().toUpperCase();
 
@@ -44,10 +56,18 @@ export class VenueService {
     private ttlHours: number,
     /** Tests move this clock to the next business day. */
     private now: () => number = Date.now,
+    private stats?: DayStats,
+    private bus?: Bus,
   ) {}
 
-  today() {
-    return businessDayOf(this.now());
+  /** The venue's business day right now: its own time zone and rollover hour (demo: 05:00 Istanbul). */
+  today(venue: Pick<VenueRow, 'timezone' | 'dayCutoffMinutes'>) {
+    return businessDayOf(this.now(), venue.timezone, venue.dayCutoffMinutes);
+  }
+
+  /** Tell every open cashier panel of this venue that something changed. */
+  notify(venueId: string) {
+    this.bus?.publish(venueChannel(venueId), { changed: true });
   }
 
   async create(locale: Locale, checkCode: boolean) {
@@ -89,7 +109,7 @@ export class VenueService {
   }
 
   private todays(venue: VenueRow) {
-    return and(eq(demoOrder.venueId, venue.id), eq(demoOrder.businessDay, this.today()));
+    return and(eq(demoOrder.venueId, venue.id), eq(demoOrder.businessDay, this.today(venue)));
   }
 
   /** The number after the last one given today, skipping numbers still open; wraps 999 → 1. */
@@ -117,28 +137,41 @@ export class VenueService {
   }
 
   /** "Yeni sipariş": the next free number, or the one the cashier typed from the till receipt. */
-  async createOrder(venue: VenueRow, typed?: number) {
+  async createOrder(venue: VenueRow, input: NewOrder = {}) {
+    const typed = input.number;
+    const source = input.source ?? (typed ? 'typed' : 'issued');
     for (let attempt = 0; ; attempt++) {
       const number = typed ?? (await this.nextFree(venue));
       const guestToken = newToken();
       const staffToken = newToken();
+      const businessDay = this.today(venue);
+      const nowMs = this.now();
       try {
-        const [row] = await this.db
-          .insert(demoOrder)
-          .values({
-            number,
-            guestTokenHash: hashToken(guestToken),
-            staffTokenHash: hashToken(staffToken),
-            etaSeconds: DEMO_ETA_SECONDS,
-            locale: venue.locale,
-            expiresAt: venue.expiresAt,
-            venueId: venue.id,
-            businessDay: this.today(),
-            checkCode: pick(CHECK_CODE_ALPHABET, 2),
-            numberSource: typed ? 'typed' : 'issued',
-          })
-          .returning();
-        if (!row) throw new Error('insert failed');
+        // The order and the day's saved total change together or not at all.
+        const row = await this.db.transaction(async (tx) => {
+          const [o] = await tx
+            .insert(demoOrder)
+            .values({
+              number,
+              guestTokenHash: hashToken(guestToken),
+              staffTokenHash: hashToken(staffToken),
+              etaSeconds: input.etaSeconds ?? venue.defaultPrepSeconds,
+              locale: venue.locale,
+              expiresAt:
+                venue.kind === 'cafe' ? new Date(Date.now() + CAFE_ORDER_RETENTION_DAYS * 86_400_000) : venue.expiresAt,
+              venueId: venue.id,
+              businessDay,
+              checkCode: pick(CHECK_CODE_ALPHABET, 2),
+              numberSource: source,
+              note: input.note?.trim() || null,
+              externalRef: input.externalRef ?? null,
+            })
+            .returning();
+          if (!o) throw new Error('insert failed');
+          await this.stats?.recordCreated(tx, venue, businessDay, source, nowMs);
+          return o;
+        });
+        this.notify(venue.id);
         return { row, guestToken, staffToken };
       } catch (e) {
         // The database refuses a number that is still open today (two tills at the same moment).
@@ -158,21 +191,45 @@ export class VenueService {
       typed: row.numberSource === 'typed',
       acknowledgedAt: row.acknowledgedAt ? row.acknowledgedAt.toISOString() : null,
       createdAt: row.createdAt.toISOString(),
+      source: (row.numberSource ?? 'issued') as 'issued' | 'typed' | 'printer',
+      note: row.note,
+      etaAt: new Date(row.createdAt.getTime() + row.etaSeconds * 1000).toISOString(),
+      readyAt: row.readyAt ? row.readyAt.toISOString() : null,
+      rungAt: row.rungAt ? row.rungAt.toISOString() : null,
     };
   }
 
   /** Today's orders, newest first. */
-  async state(venue: VenueRow): Promise<CounterState> {
-    const rows = await this.db
+  async todaysOrders(venue: VenueRow, limit = 300): Promise<DemoOrderRow[]> {
+    return this.db.select().from(demoOrder).where(this.todays(venue)).orderBy(desc(demoOrder.createdAt)).limit(limit);
+  }
+
+  /** The order a print job already made (same agent id), if any. */
+  async byExternalRef(venue: VenueRow, externalRef: string): Promise<DemoOrderRow | null> {
+    const [row] = await this.db
       .select()
       .from(demoOrder)
-      .where(this.todays(venue))
-      .orderBy(desc(demoOrder.createdAt))
-      .limit(300);
+      .where(and(eq(demoOrder.venueId, venue.id), eq(demoOrder.externalRef, externalRef)))
+      .limit(1);
+    return row ?? null;
+  }
+
+  /** Today's open order with this number, if any. */
+  async openByNumber(venue: VenueRow, number: number): Promise<DemoOrderRow | null> {
+    const [row] = await this.db
+      .select()
+      .from(demoOrder)
+      .where(and(this.todays(venue), eq(demoOrder.number, number), inArray(demoOrder.status, OPEN)))
+      .limit(1);
+    return row ?? null;
+  }
+
+  async state(venue: VenueRow): Promise<CounterState> {
+    const rows = await this.todaysOrders(venue);
     return {
       slug: venue.slug,
       policy: venue.typedNumberPolicy as TypedNumberPolicy,
-      businessDay: this.today(),
+      businessDay: this.today(venue),
       expiresAt: venue.expiresAt.toISOString(),
       orders: rows.map((r) => this.toCounterOrder(venue, r)),
     };
@@ -200,7 +257,7 @@ export class VenueService {
         .orderBy(desc(demoOrder.createdAt))
         .limit(50)
     ).filter((r) => !withCode || r.checkCode === normalizeCode(code));
-    const today = this.today();
+    const today = this.today(venue);
     const open = rows.find((r) => r.businessDay === today && OPEN.includes(r.status as DemoStatus));
     if (!open) {
       if (rows.some((r) => r.businessDay === today)) throw new DemoError('collected', 410);

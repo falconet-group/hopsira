@@ -35,9 +35,17 @@
       document.title = fmt(session.m.guest.readyTabTitle, { number: o.number });
       setReadyFavicon(true);
       // Ring once per Ready, unless acknowledged or muted, and only within 2 minutes of it.
-      const fresh = o.readyAt ? Date.now() - Date.parse(o.readyAt) < 120_000 : false;
-      if (!o.acknowledgedAt && !session.muted && fresh && rangFor !== o.readyAt) {
-        rangFor = o.readyAt ?? '';
+      // "Tekrar çal" on the cashier panel is a new ring: it brings the Ready card and the sound
+      // back, also after "Geliyorum" or mute.
+      const key = o.rungAt ?? o.readyAt ?? '';
+      const fresh = key ? Date.now() - Date.parse(key) < 120_000 : false;
+      if (o.rungAt && fresh && rangFor !== key) {
+        session.stopRing();
+        session.dismissed = false;
+        session.muted = false;
+      }
+      if (!o.acknowledgedAt && !session.muted && fresh && rangFor !== key) {
+        rangFor = key;
         session.alerter.startRinging();
         session.ringing = true;
       }

@@ -76,7 +76,7 @@ export class GuestSession {
     this.follower = follow<DemoOrderState>({
       stateUrl: this.orderApi,
       streamUrl: `${this.orderApi}/stream`,
-      eventTypes: ['order.status', 'order.scheduled', 'order.acknowledged', 'loyalty'],
+      eventTypes: ['order.status', 'order.scheduled', 'order.acknowledged', 'order.eta', 'order.ring', 'loyalty'],
       onState: (s, source) => {
         this.order = s;
         if (source !== 'event') {
