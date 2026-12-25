@@ -28,9 +28,9 @@ body { width: 1080px; height: 1920px; position: relative; overflow: hidden; font
 .bg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
 .kicker { position: absolute; ${side}: 100px; top: ${rtl ? 388 : 400}px; font-size: ${rtl ? 36 : 28}px; font-weight: 700; letter-spacing: ${rtl ? 0 : '.16em'}; color: ${c.kick}; }
 .logo { position: absolute; ${other}: 100px; top: 386px; width: 190px; }
-h1 { position: absolute; ${side}: ${rtl ? 100 : 94}px; top: ${rtl ? 428 : 452}px; font-size: ${rtl ? 150 : 128}px; font-weight: ${rtl ? 700 : 800}; letter-spacing: ${rtl ? 0 : '-.045em'}; line-height: ${rtl ? 1.0 : 0.98}; color: ${c.ink}; white-space: nowrap; }
+h1 { position: absolute; ${side}: ${rtl ? 100 : 94}px; top: ${rtl ? 408 : 443}px; font-size: ${rtl ? 136 : 128}px; font-weight: ${rtl ? 700 : 800}; letter-spacing: ${rtl ? 0 : '-.045em'}; line-height: ${rtl ? 1.25 : 1.12}; color: ${c.ink}; white-space: nowrap; }
 h1 b { font-weight: inherit; }
-.sub { position: absolute; ${side}: 100px; top: ${rtl ? 742 : 728}px; font-size: ${rtl ? 38 : 34}px; font-weight: 600; color: ${c.soft}; white-space: nowrap; }
+.sub { position: absolute; ${side}: 100px; top: ${rtl ? 756 : 752}px; font-size: ${rtl ? 38 : 34}px; font-weight: 600; color: ${c.soft}; white-space: nowrap; }
 svg { position: absolute; left: 0; top: 0; }
 </style></head><body><img class="bg" src="${u(`bg-${c.bg}.png`)}">
 <svg width="1080" height="1920" viewBox="0 0 1080 1920"><g fill="none" stroke="${c.dots}" stroke-width="15" stroke-linecap="round" stroke-dasharray="0 42" transform="translate(${-1080 * i} 0)"><path d="${HOPS}"/></g></svg>
