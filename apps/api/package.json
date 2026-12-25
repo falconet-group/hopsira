@@ -15,10 +15,12 @@
     "@hopsira/games": "workspace:*",
     "drizzle-orm": "^0.38.3",
     "fastify": "^5.2.0",
+    "nodemailer": "^6.9.16",
     "zod": "^3.24.1"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
+    "@types/nodemailer": "^8.0.2",
     "tsx": "^4.19.2",
     "vitest": "^2.1.8"
   }

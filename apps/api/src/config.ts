@@ -38,6 +38,14 @@ export interface Config {
   lanHint: boolean;
   webPort: number;
   logLevel: string;
+  /** Creates cafes and runs reports by hand; null switches those routes off. */
+  adminKey: string | null;
+  /** Outgoing mail; null writes .eml files to `outboxDir` instead of sending. */
+  smtp: { host: string; port: number; secure: boolean; user?: string; pass?: string } | null;
+  mailFrom: string;
+  /** Hopsira's own address for a copy of every monthly report. */
+  reportCopyTo: string | null;
+  outboxDir: string;
 }
 
 export function readConfig(env = process.env): Config {
@@ -59,6 +67,20 @@ export function readConfig(env = process.env): Config {
     lanHint: env.NODE_ENV !== 'production' && env.DEMO_LAN_HINT !== '0',
     webPort: int(env.WEB_PORT, 3000),
     logLevel: env.LOG_LEVEL || 'info',
+    // Shorter keys are refused: these routes sit behind the public web server.
+    adminKey: env.HOPSIRA_ADMIN_KEY && env.HOPSIRA_ADMIN_KEY.length >= 24 ? env.HOPSIRA_ADMIN_KEY : null,
+    smtp: env.SMTP_HOST
+      ? {
+          host: env.SMTP_HOST,
+          port: int(env.SMTP_PORT, 587),
+          secure: env.SMTP_SECURE === '1' || env.SMTP_PORT === '465',
+          user: env.SMTP_USER || undefined,
+          pass: env.SMTP_PASS || undefined,
+        }
+      : null,
+    mailFrom: env.MAIL_FROM || 'Hopsira <rapor@hopsira.local>',
+    reportCopyTo: env.REPORT_COPY_TO?.trim() || null,
+    outboxDir: resolve(repoRoot, env.MAIL_OUTBOX_DIR || './.data/outbox'),
   };
 }
 

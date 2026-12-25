@@ -25,7 +25,7 @@
     follower = follow<DemoOrderState>({
       stateUrl: base,
       streamUrl: `${base}/stream`,
-      eventTypes: ['order.status', 'order.scheduled', 'order.acknowledged', 'presence', 'loyalty'],
+      eventTypes: ['order.status', 'order.scheduled', 'order.acknowledged', 'order.eta', 'order.ring', 'presence', 'loyalty'],
       onState: (s) => {
         order = s;
         loyaltyTick++; // a status change may have added a stamp

@@ -26,6 +26,23 @@ export const demoVenue = pgTable(
     locale: text('locale').notNull().default('tr'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    /** `demo` branches are thrown away; a `cafe` is a real venue with a cashier panel and never expires. */
+    kind: text('kind').notNull().default('demo'),
+    name: text('name'),
+    timezone: text('timezone').notNull().default('Europe/Istanbul'),
+    /** Minutes after local midnight at which the business day rolls over (300 = 05:00). */
+    dayCutoffMinutes: integer('day_cutoff_minutes').notNull().default(300),
+    /** Ready time a new order starts with. */
+    defaultPrepSeconds: integer('default_prep_seconds').notNull().default(180),
+    /** scrypt hash of the cafe's panel PIN (`salt:hash`, hex). */
+    pinHash: text('pin_hash'),
+    /** Where the monthly report goes. */
+    ownerEmail: text('owner_email'),
+    /** SHA-256 of the key the print-capture agent on the till PC sends. */
+    intakeKeyHash: text('intake_key_hash').unique(),
+    /** Optional regular expression that finds the order number on this cafe's receipts. */
+    receiptPattern: text('receipt_pattern'),
+    intakeLastAt: timestamp('intake_last_at', { withTimezone: true }),
   },
   (t) => [index('demo_venue_expires_idx').on(t.expiresAt)],
 );
@@ -57,8 +74,15 @@ export const demoOrder = pgTable(
     checkCode: text('check_code'),
     /** `issued` by Hopsira or `typed` by the cashier from the till receipt. */
     numberSource: text('number_source'),
+    /** Cashier's short note ("2 latte"). Never shown to the guest. */
+    note: text('note'),
+    /** The print-capture agent's id for the receipt, so a retry or a reprint makes no second order. */
+    externalRef: text('external_ref'),
+    /** Last "ring again" from the cashier panel. */
+    rungAt: timestamp('rung_at', { withTimezone: true }),
   },
   (t) => [
+    uniqueIndex('demo_order_external_ref').on(t.venueId, t.externalRef).where(sql`${t.externalRef} is not null`),
     index('demo_order_expires_idx').on(t.expiresAt),
     index('demo_order_scheduled_idx').on(t.scheduledReadyAt),
     // A number is unique among the open orders of one branch and business day.
@@ -66,6 +90,59 @@ export const demoOrder = pgTable(
       .on(t.venueId, t.businessDay, t.number)
       .where(sql`${t.venueId} is not null and ${t.status} in ('waiting', 'preparing', 'ready')`),
   ],
+);
+
+/** A till, tablet or PC signed in to a cafe's cashier panel with the cafe PIN. */
+export const venueDevice = pgTable(
+  'venue_device',
+  {
+    tokenHash: text('token_hash').primaryKey(),
+    venueId: uuid('venue_id')
+      .notNull()
+      .references(() => demoVenue.id, { onDelete: 'cascade' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [index('venue_device_venue_idx').on(t.venueId)],
+);
+
+/** One row per cafe and business day: the saved daily total. Orders are deleted after their
+ *  retention time; these rows stay and feed the monthly report. */
+export const venueDayTotal = pgTable(
+  'venue_day_total',
+  {
+    venueId: uuid('venue_id')
+      .notNull()
+      .references(() => demoVenue.id, { onDelete: 'cascade' }),
+    businessDay: text('business_day').notNull(),
+    orders: integer('orders').notNull().default(0),
+    manual: integer('manual').notNull().default(0),
+    printer: integer('printer').notNull().default(0),
+    readyCount: integer('ready_count').notNull().default(0),
+    /** Sum of seconds from created to Ready, over `readyCount` orders. */
+    waitSeconds: integer('wait_seconds').notNull().default(0),
+    /** Orders created per local hour, 24 numbers. */
+    hourly: jsonb('hourly').$type<number[]>().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.venueId, t.businessDay] })],
+);
+
+/** The monthly report as it was generated, and whether the e-mail went out. */
+export const venueMonthReport = pgTable(
+  'venue_month_report',
+  {
+    venueId: uuid('venue_id')
+      .notNull()
+      .references(() => demoVenue.id, { onDelete: 'cascade' }),
+    /** YYYY-MM */
+    month: text('month').notNull(),
+    data: jsonb('data').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    sentAt: timestamp('sent_at', { withTimezone: true }),
+    sentTo: text('sent_to'),
+    sendError: text('send_error'),
+  },
+  (t) => [primaryKey({ columns: [t.venueId, t.month] })],
 );
 
 /** A guest who reached an order by typing its number. The raw token is never stored.
