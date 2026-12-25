@@ -6,6 +6,7 @@
   import { onMount, untrack } from 'svelte';
   import { fmt } from '@hopsira/i18n';
   import { C4_COLS, C4_ROWS, landingRow, type FourInARowState, type RoomView, type Seat } from '@hopsira/games';
+  import { isShared } from '../seats';
   import type { VersusGameProps } from '../types';
 
   let { room, g, sound }: VersusGameProps = $props();
@@ -28,7 +29,9 @@
     const view = v;
     if (!s || !view) return;
     untrack(() => {
-      if (view.round === seenRound && s.last !== null && s.last !== seenLast && s.cells[s.last] !== view.you) {
+      // On a shared phone every disc was dropped here and already made its sound.
+      const theirs = s.last !== null && s.last !== seenLast && s.cells[s.last] !== view.you;
+      if (view.round === seenRound && theirs && !isShared(view)) {
         sound.play('four-in-a-row/disc-drop');
       }
       seenLast = s.last;

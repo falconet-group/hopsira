@@ -18,7 +18,13 @@ export const VERSUS_LOADERS: Partial<Record<GameKey, Loader<VersusGameProps>>> =
 export type ComputerFactory = (level: AiLevel) => { think: Thinker; dispose: () => void };
 export const COMPUTER_LOADERS: Partial<Record<GameKey, () => Promise<ComputerFactory>>> = {
   'four-in-a-row': () => import('./four-in-a-row/computer').then((m) => m.fourInARowComputer),
+  'tic-tac-toe': () => import('./tic-tac-toe/computer').then((m) => m.ticTacToeComputer),
+  'dots-and-boxes': () => import('./dots-and-boxes/computer').then((m) => m.dotsAndBoxesComputer),
+  'snake-and-ladders': () => import('./snake-and-ladders/computer').then((m) => m.snakeAndLaddersComputer),
 };
+/** Games whose computer has no levels. Snake and Ladders is pure luck: the die decides every
+ *  move, so an "easy" or "hard" computer would be a label with nothing behind it. */
+export const COMPUTER_LEVELS: Partial<Record<GameKey, boolean>> = { 'snake-and-ladders': false };
 
 export const SOLO_LOADERS: Partial<Record<GameKey, Loader<SoloGameProps>>> = {
   snake: () => import('./snake/Snake.svelte'),

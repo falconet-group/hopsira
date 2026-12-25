@@ -3,7 +3,13 @@ import { ZodError } from 'zod';
 import type { Db } from '@hopsira/db';
 import type { Config } from './config.ts';
 import { memoryBus, type Bus } from './lib/bus.ts';
+import { outboxMailer, smtpMailer, type Mailer } from './lib/mailer.ts';
 import { RateLimiter } from './lib/rate-limit.ts';
+import { adminRoutes } from './modules/cashier/admin-routes.ts';
+import { MonthlyReports } from './modules/cashier/report.ts';
+import { cashierRoutes } from './modules/cashier/routes.ts';
+import { CashierService } from './modules/cashier/service.ts';
+import { DayStats } from './modules/cashier/stats.ts';
 import { demoRoutes } from './modules/demo/routes.ts';
 import { DEMO_VENUE, DemoError, DemoService, orderChannel } from './modules/demo/service.ts';
 import { GameError, RoomEngine, type EngineOptions } from './modules/games/engine.ts';
@@ -31,9 +37,11 @@ export interface BuildOptions {
   resolver?: GuestResolver;
   /** Tests move the clock that decides the business day. */
   now?: () => number;
+  /** Tests read the monthly report from a mailer that keeps messages in memory. */
+  mailer?: Mailer;
 }
 
-export async function buildApp({ db, config, bus = memoryBus(), logger = true, games: gameOpts, resolver: resolverOpt, now }: BuildOptions) {
+export async function buildApp({ db, config, bus = memoryBus(), logger = true, games: gameOpts, resolver: resolverOpt, now, mailer: mailerOpt }: BuildOptions) {
   const app = Fastify({
     // The web server on this machine is the only proxy we trust for X-Forwarded-For.
     trustProxy: ['127.0.0.1', '::1'],
@@ -63,10 +71,15 @@ export async function buildApp({ db, config, bus = memoryBus(), logger = true, g
     config.loyaltyInactiveDays,
     orderChannel,
   );
-  const demo = new DemoService(db, bus, config.demoTtlMinutes, config.demoReviewUrl, (tx, id, status) =>
-    loyalty.onOrderStatus(tx, id, status),
-  );
-  const venues = new VenueService(db, config.demoVenueTtlHours, now);
+  const stats = new DayStats(db);
+  const demo = new DemoService(db, bus, config.demoTtlMinutes, config.demoReviewUrl, async (tx, id, status) => {
+    await loyalty.onOrderStatus(tx, id, status);
+    await stats.onOrderStatus(tx, id, status);
+  });
+  const venues = new VenueService(db, config.demoVenueTtlHours, now, stats, bus);
+  const cashier = new CashierService(db, venues, stats);
+  const mailer = mailerOpt ?? (config.smtp ? smtpMailer({ ...config.smtp, from: config.mailFrom }) : outboxMailer(config.outboxDir, config.mailFrom));
+  const reports = new MonthlyReports(db, stats, mailer, config.reportCopyTo, now);
   const resolver = resolverOpt ?? demoGuestResolver(demo, bus);
   const results = new GameResults(db);
   const engine = new RoomEngine(
@@ -99,6 +112,8 @@ export async function buildApp({ db, config, bus = memoryBus(), logger = true, g
       await gameRoutes(api, { engine, resolver, results, limiter, bus });
       await loyaltyRoutes(api, { demo, loyalty, limiter, cookieDays: config.loyaltyInactiveDays });
       await venueRoutes(api, { demo, venues, limiter, config });
+      await cashierRoutes(api, { demo, venues, cashier, stats, reports, bus, limiter, now: now ?? Date.now });
+      await adminRoutes(api, { venues, cashier, reports, limiter, adminKey: config.adminKey });
     },
     { prefix: '/api/v1' },
   );
@@ -113,7 +128,21 @@ export async function buildApp({ db, config, bus = memoryBus(), logger = true, g
   const rooms = setInterval(() => engine.tick(), 1000);
   const gamePurge = setInterval(() => results.purgeOld().catch((e) => app.log.error(e)), 3_600_000);
   const cardPurge = setInterval(() => loyalty.purgeInactive().catch((e) => app.log.error(e)), 3_600_000);
+  // Monthly reports: looked at shortly after start and then every hour; each month is sent once.
+  const monthly = () =>
+    void reports
+      .runDue()
+      .then((ran) => {
+        for (const r of ran) app.log.info(r, 'monthly report');
+        return cashier.purgeDevices();
+      })
+      .catch((e) => app.log.error(e));
+  const reportStart = setTimeout(monthly, 30_000);
+  const reportTimer = setInterval(monthly, 3_600_000);
+  reportStart.unref();
   app.addHook('onClose', async () => {
+    clearTimeout(reportStart);
+    clearInterval(reportTimer);
     clearInterval(cardPurge);
     clearInterval(due);
     clearInterval(purge);
@@ -122,5 +151,5 @@ export async function buildApp({ db, config, bus = memoryBus(), logger = true, g
     limiter.close();
   });
 
-  return { app, demo, loyalty, venues, games: { engine, results } };
+  return { app, demo, loyalty, venues, cashier, reports, stats, games: { engine, results } };
 }

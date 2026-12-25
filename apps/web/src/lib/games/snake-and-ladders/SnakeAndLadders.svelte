@@ -15,6 +15,7 @@
     type SnakeAndLaddersRoll,
     type SnakeAndLaddersState,
   } from '@hopsira/games';
+  import { madeHere, seatName } from '../seats';
   import type { VersusGameProps } from '../types';
 
   let { room, g, sound }: VersusGameProps = $props();
@@ -29,6 +30,8 @@
   let shown = $state<[number, number]>([0, 0]);
   let face = $state(1);
   let rolling = $state(false);
+  /** A roll is being shown; the next roll waits for it, or it would cut the move short. */
+  let moving = $state(false);
   let note = $state('');
   let reduced = false;
   const myTurn = $derived(v?.status === 'playing' && v.pausedUntil === null && v.turn === v.you);
@@ -63,21 +66,39 @@
       if (step) return show(s.last!, ++anim);
       anim++;
       rolling = false;
+      moving = false;
       shown = [...s.pos];
       if (s.last) face = s.last.die;
       note = s.last ? describe(s.last) : '';
     });
   });
 
+  /** "You rolled 4." online; against the computer or on a shared phone, by name. */
+  function rolledText(r: SnakeAndLaddersRoll) {
+    if (v?.kind === 'match' || v?.kind === 'private') return fmt(r.seat === you ? t.youRolled : t.theyRolled, { n: r.die });
+    if (v?.kind === 'computer' && r.seat === you) return fmt(t.youRolled, { n: r.die });
+    return fmt(t.rolled, { who: v ? seatName(v, r.seat, g) : '', n: r.die });
+  }
+
   function describe(r: SnakeAndLaddersRoll) {
-    const who = fmt(r.seat === you ? t.youRolled : t.theyRolled, { n: r.die });
+    const who = rolledText(r);
     if (r.via === 'ladder') return `${who} ${fmt(t.ladder, { from: r.landed, to: r.to })}`;
     if (r.via === 'snake') return `${who} ${fmt(t.snake, { from: r.landed, to: r.to })}`;
     return who;
   }
 
   async function show(r: SnakeAndLaddersRoll, id: number) {
-    if (r.seat !== you) {
+    moving = true;
+    try {
+      await animate(r, id);
+    } finally {
+      if (id === anim) moving = false;
+    }
+  }
+
+  async function animate(r: SnakeAndLaddersRoll, id: number) {
+    // A roll made on another phone, or by the computer, shakes the die here first.
+    if (v && !madeHere(v, r.seat)) {
       sound.play(SFX.roll);
       rolling = true;
       await wait(420);
@@ -85,7 +106,7 @@
     if (id !== anim) return;
     rolling = false;
     face = r.die;
-    note = fmt(r.seat === you ? t.youRolled : t.theyRolled, { n: r.die });
+    note = rolledText(r);
     for (let q = r.from + 1; q <= r.landed; q++) {
       const next: [number, number] = [...shown];
       next[r.seat] = q;
@@ -105,7 +126,7 @@
   }
 
   async function roll() {
-    if (!myTurn || rolling || room.busy) {
+    if (!myTurn || rolling || moving || room.busy) {
       if (v?.status === 'playing') sound.play('error');
       return;
     }
@@ -156,7 +177,7 @@
       class="board"
       role="img"
       dir="ltr"
-      aria-label={`${t.board}. ${g.match.you}: ${where(st.pos[you])}. ${g.match.opponent}: ${where(st.pos[them])}.`}
+      aria-label={`${t.board}. ${seatName(v, 0, g)}: ${where(st.pos[0])}. ${seatName(v, 1, g)}: ${where(st.pos[1])}.`}
       data-testid="sl-board"
       data-me={st.pos[you]}
       data-them={st.pos[them]}
@@ -208,7 +229,7 @@
         {#each Array(9) as _, i (i)}<span class:pip={PIPS[face]!.includes(i)}></span>{/each}
       </div>
       <div class="side">
-        <button class="btn btn-primary" onclick={roll} disabled={!myTurn || rolling || room.busy} data-testid="sl-roll">{t.roll}</button>
+        <button class="btn btn-primary" onclick={roll} disabled={!myTurn || rolling || moving || room.busy} data-testid="sl-roll">{t.roll}</button>
         <p class="note" aria-live="polite" data-testid="sl-note">{note}</p>
       </div>
     </div>

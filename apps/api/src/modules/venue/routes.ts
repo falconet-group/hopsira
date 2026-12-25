@@ -93,7 +93,7 @@ export async function venueRoutes(app: FastifyInstance, { demo, venues, limiter,
     const r = limiter.hit(`counter:${token}`, 120, MINUTE);
     if (!r.ok) return tooMany(reply, r.retryAfterSeconds);
     const { number } = CounterCreateOrderRequest.parse(req.body ?? {});
-    const { row, guestToken, staffToken } = await venues.createOrder(venue, number);
+    const { row, guestToken, staffToken } = await venues.createOrder(venue, { number });
     return reply.code(201).send({ order: venues.toCounterOrder(venue, row), guestToken, staffToken });
   });
 

@@ -5,7 +5,8 @@
   import type { AiLevel, GameKey, RoomView } from '@hopsira/games';
   import { LocalRoom } from '../local-room.svelte';
   import { gamesPost, RoomClient, type ApiResult, type GameRoom } from '../room.svelte';
-  import { COMPUTER_LOADERS, VERSUS_LOADERS, type ComputerFactory } from '../registry';
+  import { COMPUTER_LEVELS, COMPUTER_LOADERS, VERSUS_LOADERS, type ComputerFactory } from '../registry';
+  import { isShared } from '../seats';
   import { getSession } from '../session.svelte';
   import type { VersusGameProps } from '../types';
   import Lobby, { type LobbyPhase } from './Lobby.svelte';
@@ -121,8 +122,19 @@
     local.start();
   }
 
+  /** Two people on this phone, taking turns. Not remembered across reloads. */
+  function playShared() {
+    forget();
+    cpu?.dispose();
+    cpu = null;
+    notice = null;
+    const local = new LocalRoom(game, null);
+    room = local;
+    local.start();
+  }
+
   async function newOpponent() {
-    // Against the computer, "new opponent" means back to the lobby to choose a level.
+    // Against the computer or on a shared phone, back to the lobby to choose again.
     if (room instanceof LocalRoom) return forget();
     if (room && v && v.status !== 'closed') await room.leave();
     forget();
@@ -145,7 +157,7 @@
       }
       if (v.status === 'finished' && !first && v.result) {
         const r = v.result;
-        s.sound.play(r.draw || r.winner === null ? 'draw' : r.winner === v.you ? 'win' : 'lose');
+        s.sound.play(r.draw || r.winner === null ? 'draw' : isShared(v) || r.winner === v.you ? 'win' : 'lose');
       }
     });
   });
@@ -185,6 +197,8 @@
     onJoin={join}
     onCancel={cancel}
     onComputer={COMPUTER_LOADERS[game] ? playComputer : null}
+    levels={COMPUTER_LEVELS[game] ?? true}
+    onShared={playShared}
   />
 {:else}
   <div class="match" data-testid="match" data-status={v.status}>

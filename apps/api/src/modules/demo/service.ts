@@ -15,7 +15,7 @@ import type { Bus } from '../../lib/bus.ts';
 import { demoNumber, hashToken, newToken } from '../../lib/tokens.ts';
 
 export type DemoOrderRow = typeof demoOrder.$inferSelect;
-type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
+export type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
 
 export const DEMO_ETA_SECONDS = 180;
 export const DEMO_PICKUP_POINT = 'Bar';
@@ -34,7 +34,10 @@ export class DemoError extends Error {
       | 'number_open'
       | 'numbers_full'
       | 'collected'
-      | 'other_day',
+      | 'other_day'
+      | 'unauthorized'
+      | 'no_number'
+      | 'too_soon',
     public status: number,
   ) {
     super(code);
@@ -42,6 +45,11 @@ export class DemoError extends Error {
 }
 
 export const orderChannel = (orderId: string) => `order:${orderId}`;
+/** Every change to a venue's orders is announced here for its open cashier panels. */
+export const venueChannel = (venueId: string) => `venue:${venueId}`;
+
+/** Staff may ring a guest again this often at most. */
+export const RING_AGAIN_MIN_MS = 10_000;
 
 export class DemoService {
   /** Open guest pages per order, for the staff screen's "guest page open" line. */
@@ -115,6 +123,7 @@ export class DemoService {
       readyAt: iso(row.readyAt),
       scheduledReadyAt: iso(row.scheduledReadyAt),
       acknowledgedAt: iso(row.acknowledgedAt),
+      rungAt: iso(row.rungAt),
       expiresAt: row.expiresAt.toISOString(),
       pickupPoint: DEMO_PICKUP_POINT,
       reviewUrl: this.reviewUrl,
@@ -135,6 +144,22 @@ export class DemoService {
     if (next === 'ready') Object.assign(changes, { readyAt: now, scheduledReadyAt: null });
     if (next === 'completed') changes.completedAt = now;
     return this.mutate(row.id, current, changes, 'order.status');
+  }
+
+  /** Staff moved the estimated ready time ("+5 dk", "Süre ayarla"). Only before Ready. */
+  async setEta(row: DemoOrderRow, etaAt: Date): Promise<DemoOrderRow> {
+    if (row.status !== 'waiting' && row.status !== 'preparing') throw new DemoError('invalid_transition', 409);
+    const etaSeconds = Math.max(1, Math.round((etaAt.getTime() - row.createdAt.getTime()) / 1000));
+    return this.mutate(row.id, row.status, { etaSeconds }, 'order.eta');
+  }
+
+  /** Staff rings the guest again: the order is Ready and nobody came. Clears an earlier
+   *  "Geliyorum", so the Ready card and the sound return on the guest's phone. */
+  async ringAgain(row: DemoOrderRow): Promise<DemoOrderRow> {
+    if (row.status !== 'ready') throw new DemoError('not_ready', 409);
+    const last = (row.rungAt ?? row.readyAt)?.getTime() ?? 0;
+    if (Date.now() - last < RING_AGAIN_MIN_MS) throw new DemoError('too_soon', 409);
+    return this.mutate(row.id, 'ready', { rungAt: new Date(), acknowledgedAt: null }, 'order.ring');
   }
 
   /** Guest pressed "Geliyorum" on the Ready screen. */
@@ -168,6 +193,7 @@ export class DemoService {
     });
     const event: OrderEvent = { seq: updated.seq, type, state: this.toState(updated) };
     this.bus.publish(orderChannel(id), event);
+    if (updated.venueId) this.bus.publish(venueChannel(updated.venueId), { changed: true });
     return updated;
   }
 

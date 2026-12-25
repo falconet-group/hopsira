@@ -5,6 +5,7 @@
   import { onMount, untrack } from 'svelte';
   import { fmt } from '@hopsira/i18n';
   import { boxCount, type DotsAndBoxesMove, type DotsAndBoxesState, type LineKind, type RoomView, type Seat } from '@hopsira/games';
+  import { isShared, madeHere, seatName, seatOrder } from '../seats';
   import type { VersusGameProps } from '../types';
 
   let { room, g, sound }: VersusGameProps = $props();
@@ -33,7 +34,7 @@
       const boxes = s.boxes.filter((x) => x !== null).length;
       if (view.round === seenRound && seenLines >= 0) {
         if (boxes > seenBoxes) sound.play('dots-and-boxes/box');
-        else if (lines > seenLines && s.last && owner(s, s.last) !== view.you) sound.play('opponent');
+        else if (lines > seenLines && s.last && !madeHere(view, owner(s, s.last))) sound.play('opponent');
       }
       seenLines = lines;
       seenBoxes = boxes;
@@ -60,19 +61,19 @@
   const lineLabel = (kind: LineKind, i: number) => {
     if (!st) return '';
     const w = kind === 'h' ? st.cols : st.cols + 1;
-    const who = st[kind][i];
-    const val = who === null ? g.dab.free : who === v?.you ? g.dab.yours : g.dab.theirs;
+    const who = st[kind][i] ?? null;
+    const val = who === null ? g.dab.free : v && isShared(v) ? seatName(v, who, g) : who === v?.you ? g.dab.yours : g.dab.theirs;
     return fmt(kind === 'h' ? g.dab.hLine : g.dab.vLine, { r: Math.floor(i / w) + 1, c: (i % w) + 1, v: val });
   };
   const seatClass = (s: Seat | null) => (s === 0 ? 'p0' : s === 1 ? 'p1' : '');
 </script>
 
 {#if st && v}
-  {@const them = v.you === 0 ? 1 : 0}
+  {@const [first, second] = seatOrder(v)}
   <div class="score" data-testid="dab-score">
-    <span class="pill {seatClass(v.you)}" data-testid="dab-mine"><i class="mk" aria-hidden="true"></i>{g.match.you} <b class="num">{boxCount(st, v.you)}</b></span>
+    <span class="pill {seatClass(first)}" data-testid="dab-mine"><i class="mk" aria-hidden="true"></i>{seatName(v, first, g)} <b class="num">{boxCount(st, first)}</b></span>
     <span class="again" aria-live="polite" data-testid="dab-again">{again ? g.dab.again : ''}</span>
-    <span class="pill {seatClass(them)}" data-testid="dab-theirs"><i class="mk" aria-hidden="true"></i>{g.match.opponent} <b class="num">{boxCount(st, them)}</b></span>
+    <span class="pill {seatClass(second)}" data-testid="dab-theirs"><i class="mk" aria-hidden="true"></i>{seatName(v, second, g)} <b class="num">{boxCount(st, second)}</b></span>
   </div>
 
   <div

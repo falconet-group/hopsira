@@ -1,6 +1,7 @@
 <script lang="ts">
-  // Shared lobby for every two-player game: Find opponent (same branch), play a friend with a
-  // 4-digit code, waiting states, cancel, and what to do when nobody came.
+  // Shared lobby for every two-player game: Find opponent (same branch), two people on this
+  // phone, the computer (with levels where they mean something), a friend with a 4-digit code,
+  // waiting states, cancel, and what to do when nobody came.
   import { formatClock, type AiLevel, type GameKey } from '@hopsira/games';
   import { getSession } from '../session.svelte';
   import GameArt from './GameArt.svelte';
@@ -19,6 +20,8 @@
     onJoin,
     onCancel,
     onComputer = null,
+    levels = true,
+    onShared,
   }: {
     game: GameKey;
     phase: LobbyPhase;
@@ -33,6 +36,10 @@
     onCancel: () => void;
     /** Set for games with a computer opponent. */
     onComputer?: ((level: AiLevel) => void) | null;
+    /** False when the computer has no levels (a game of pure luck): one button instead. */
+    levels?: boolean;
+    /** Two people taking turns on this phone. */
+    onShared: () => void;
   } = $props();
   const LEVELS: AiLevel[] = ['easy', 'medium', 'hard'];
 
@@ -47,7 +54,9 @@
   }
 </script>
 
-<section class="lobby" data-testid="lobby" data-phase={phase}>
+<!-- Any finger down in the lobby starts the sound system, so the first move of the game is
+     not held up by it (about 100 ms on a slow phone). -->
+<section class="lobby" data-testid="lobby" data-phase={phase} onpointerdowncapture={() => s.sound.warm()}>
   <div class="hero" class:live={phase === 'searching' || phase === 'private'}>
     <span class="pulse" aria-hidden="true"></span>
     <span class="pulse two" aria-hidden="true"></span>
@@ -84,19 +93,33 @@
       <span class="f2">{g.lobby.findSub}</span>
     </button>
 
-    {#if onComputer}
-      <div class="friend cpu" data-testid="vs-computer">
-        <p class="label">{g.lobby.vsComputer}</p>
-        <div class="levels">
-          {#each LEVELS as l (l)}
-            <button class="btn btn-secondary" onclick={() => onComputer(l)} disabled={pending} data-testid="level" data-level={l}>
-              {g.lobby[l]}
+    <div class="friend" data-testid="this-phone">
+      <p class="label">{g.lobby.thisPhone}</p>
+      <button class="btn btn-secondary wide two" onclick={onShared} disabled={pending} data-testid="play-shared">
+        <span>{g.lobby.shared}</span>
+        <span class="f2">{g.lobby.sharedSub}</span>
+      </button>
+      {#if onComputer}
+        <div class="cpu" data-testid="vs-computer">
+          <p class="sub">{g.lobby.vsComputer}</p>
+          {#if levels}
+            <div class="levels">
+              {#each LEVELS as l (l)}
+                <button class="btn btn-secondary" onclick={() => onComputer(l)} disabled={pending} data-testid="level" data-level={l}>
+                  {g.lobby[l]}
+                </button>
+              {/each}
+            </div>
+            <p class="muted small">{g.lobby.vsComputerSub}</p>
+          {:else}
+            <button class="btn btn-secondary wide" onclick={() => onComputer('medium')} disabled={pending} data-testid="play-computer">
+              {g.lobby.playComputer}
             </button>
-          {/each}
+            <p class="muted small" data-testid="no-levels">{g.lobby.noLevels}</p>
+          {/if}
         </div>
-        <p class="muted small">{g.lobby.vsComputerSub}</p>
-      </div>
-    {/if}
+      {/if}
+    </div>
 
     <div class="friend">
       <p class="label">{g.lobby.friend}</p>
@@ -239,6 +262,19 @@
   }
   .friend .label {
     color: var(--grey);
+  }
+  .two {
+    display: grid;
+    gap: 2px;
+    min-height: 60px;
+  }
+  .cpu {
+    display: grid;
+    gap: var(--s2);
+    margin-top: var(--s2);
+  }
+  .sub {
+    font-weight: var(--w-label);
   }
   .levels {
     display: grid;
