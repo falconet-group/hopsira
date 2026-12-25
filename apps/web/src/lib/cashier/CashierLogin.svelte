@@ -47,7 +47,7 @@
     border-radius: var(--r-card);
     box-shadow: var(--shadow-card);
     padding: var(--s6);
-    text-align: left;
+    text-align: start;
   }
   h1 {
     font-size: 28px;

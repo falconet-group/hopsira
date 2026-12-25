@@ -111,7 +111,7 @@
     font-variant-numeric: tabular-nums;
   }
   th {
-    text-align: left;
+    text-align: start;
     font-size: 13px;
     color: var(--grey);
     font-weight: var(--w-label);
@@ -123,6 +123,6 @@
   }
   th:not(:first-child),
   td.num {
-    text-align: right;
+    text-align: end;
   }
 </style>

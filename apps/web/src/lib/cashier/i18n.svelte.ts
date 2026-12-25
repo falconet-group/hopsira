@@ -1,12 +1,15 @@
-// The panel's language (Turkish by default, English as an option) and its look (light by
+// The panel's language (Turkish by default, English and Arabic as options) and its look (light by
 // default, dark as an option). Both choices are kept on the device (localStorage), so each
 // tablet or PC at the counter can have its own.
+import { ar } from './ar';
 import { en } from './en';
 import { tr, type Dict } from './tr';
 
-export const LANGS = ['tr', 'en'] as const;
+export const LANGS = ['tr', 'en', 'ar'] as const;
 export type Lang = (typeof LANGS)[number];
-const dicts: Record<Lang, Dict> = { tr, en };
+const dicts: Record<Lang, Dict> = { tr, en, ar };
+/** Arabic is written right to left; the panel's layout follows. */
+export const dirOf = (l: Lang) => (l === 'ar' ? 'rtl' : 'ltr');
 export const THEMES = ['light', 'dark'] as const;
 export type Theme = (typeof THEMES)[number];
 const KEY = 'hs_kasa_lang';
@@ -27,7 +30,7 @@ function write(key: string, value: string) {
   }
 }
 
-let lang = $state<Lang>(read(KEY) === 'en' ? 'en' : 'tr');
+let lang = $state<Lang>(LANGS.find((l) => l === read(KEY)) ?? 'tr');
 let look = $state<Theme>(read(THEME_KEY) === 'dark' ? 'dark' : 'light');
 
 export const theme = {
@@ -56,7 +59,9 @@ export const t: Dict = new Proxy(tr, { get: (_, key) => dicts[lang][key as keyof
 export const fill = (s: string, values: Record<string, string | number>) =>
   s.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? ''));
 
-const locale = () => (lang === 'en' ? 'en-GB' : 'tr-TR');
+// Arabic keeps Western digits, so times and numbers read like the printed receipt.
+const LOCALES: Record<Lang, string> = { tr: 'tr-TR', en: 'en-GB', ar: 'ar-u-nu-latn' };
+const locale = () => LOCALES[lang];
 export const hm = (iso: string | number) => new Intl.DateTimeFormat(locale(), { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(iso));
 export const waitText = (seconds: number | null) =>
   seconds === null ? '—' : fill(t.stats.wait, { m: Math.floor(seconds / 60), s: String(seconds % 60).padStart(2, '0') });

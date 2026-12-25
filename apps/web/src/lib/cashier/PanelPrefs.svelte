@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Language (TR / EN) and look (light / dark) of the panel, kept per device.
+  // Language (TR / EN / AR) and look (light / dark) of the panel, kept per device.
   import { LANGS, THEMES, language, t, theme } from './i18n.svelte';
 </script>
 

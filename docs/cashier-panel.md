@@ -24,12 +24,15 @@ Status: built and tested against the simulator. The link to a real POS or printe
 - **"Geçmiş ve rapor":** the saved total of each of the last days and the monthly reports, with a
   CSV download.
 
-- **Language and look.** Two switches in the top bar (and on the sign-in page): TR / EN, and
-  light / dark (a sun and a moon icon). Turkish and light are the defaults. Each device remembers its own choice (in the
+- **Language and look.** Two switches in the top bar (and on the sign-in page): TR / EN / AR, and
+  light / dark (a sun and a moon icon). Turkish and light are the defaults. In Arabic the whole
+  panel turns right-to-left; numbers and times stay in Western digits (1 2 3) so they match the
+  printed receipt. Each device remembers its own choice (in the
   browser, not on the server), so two tablets at one counter can differ. The switches change the
   panel only: the guest page, the monthly report mail and the CSV stay as they were (Turkish).
-  Wording: `apps/web/src/lib/cashier/tr.ts` and `en.ts`. The English text has not been read by a
-  native speaker.
+  Wording: `apps/web/src/lib/cashier/tr.ts`, `en.ts` and `ar.ts`. Neither the English nor the
+  Arabic text has been read by a native speaker. Arabic uses the device's own Arabic font (the
+  site's `--font-ar` list); no Arabic web font is shipped.
 
 ## 2. Sign-in
 

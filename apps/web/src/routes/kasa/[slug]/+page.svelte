@@ -4,23 +4,26 @@
   import CashierLogin from '$lib/cashier/CashierLogin.svelte';
   import CashierPanel from '$lib/cashier/CashierPanel.svelte';
   import { CashierStore } from '$lib/cashier/panel.svelte';
-  import { language, t, theme } from '$lib/cashier/i18n.svelte';
+  import { dirOf, language, t, theme } from '$lib/cashier/i18n.svelte';
   import PanelPrefs from '$lib/cashier/PanelPrefs.svelte';
   import Logo from '$lib/components/Logo.svelte';
 
   const store = new CashierStore(page.params.slug ?? '');
   onMount(() => {
-    document.documentElement.dir = 'ltr';
     void store.start();
   });
   $effect(() => {
     document.documentElement.lang = language.current;
+    document.documentElement.dir = dirOf(language.current);
     document.documentElement.dataset.kasaTheme = theme.current;
   });
   onDestroy(() => {
     store.close();
     // The look belongs to the panel only: the guest pages and the site stay as they are.
-    if (typeof document !== 'undefined') delete document.documentElement.dataset.kasaTheme;
+    if (typeof document !== 'undefined') {
+      delete document.documentElement.dataset.kasaTheme;
+      document.documentElement.dir = 'ltr';
+    }
   });
 </script>
 
@@ -83,6 +86,10 @@
   }
   :global(:root[data-kasa-theme='dark'] .logo svg [stroke='#111111']) {
     stroke: #ffffff;
+  }
+  /* Arabic letters join up: no letter-spacing (the PIN field keeps its own). */
+  :global(:root[data-kasa-theme][lang='ar'] *:not(input)) {
+    letter-spacing: 0;
   }
   .gate {
     min-height: 100dvh;
