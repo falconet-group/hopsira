@@ -140,3 +140,13 @@ test('buzzer or Hopsira: four problems, four answers, and the stamp', async ({ p
   await expect(compare).toContainText('Had its day');
   await expect(compare.locator('.device')).toContainText('42');
 });
+
+test('the buzzer light keeps circling even when the device asks for reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/en');
+  const led = page.getByTestId('compare').locator('.led');
+  const angle = () => led.evaluate((e) => getComputedStyle(e).transform);
+  const first = await angle();
+  expect(first).toContain('matrix');
+  await expect.poll(angle).not.toBe(first);
+});

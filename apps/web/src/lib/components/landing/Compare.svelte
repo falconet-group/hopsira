@@ -103,7 +103,7 @@
   }
   .led {
     fill: #ff3b30;
-    /* The red light runs around the number, as on a real buzzer. */
+    /* The red light runs around the number, for everyone (founders' decision, see docs/STATUS.md). */
     transform-origin: 27px 27px;
     animation: led 2.4s linear infinite;
   }
@@ -193,11 +193,6 @@
     }
     .head {
       gap: var(--s3);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .led {
-      animation: none;
     }
   }
 </style>
