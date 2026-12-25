@@ -7,8 +7,9 @@ as real type, so the photos must carry **no text at all**.
 Settings on any platform: vertical **9:16**, at least 1080 x 1920, photographic / realistic style, one image
 per prompt. Keep the object in the lower half and the top half empty: the headline goes there.
 
-Save the results here and the covers can be rebuilt from them:
-`covers/gen/hero-cream.png`, `covers/gen/hero-orange.png`, `covers/gen/hero-dark.png`.
+The photos in use are `gen/hero-cream.png`, `gen/hero-orange.png`, `gen/hero-dark.png` (made by the founder on another
+platform, 25 December 2026). To swap one, replace the file, adjust its box in `build_bg.py`, and run
+`python build_bg.py` then `node compose.mjs`.
 
 ## 1. Cream: sand timer (Turkish cover)
 

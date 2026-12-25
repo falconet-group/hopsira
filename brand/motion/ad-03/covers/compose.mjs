@@ -1,6 +1,6 @@
 // Composes the three reel covers for ad 03 (1080 x 1920) and a preview of how they sit in the profile grid.
-// Photos: Higgsfield (see build_bg.py). Everything written is real type (Manrope; Dubai for Arabic), the logo is the brand file,
-// and the phone screen is the product's own "Ready" screen from assets/<lang>/ready.png. Nothing written or drawn by AI.
+// Photos: three old ways of waiting (sand timer, counter bell, guest buzzer; see build_bg.py and photo-prompts.md).
+// Everything written is real type (Manrope; Dubai for Arabic) and the logo is the brand file. Nothing written by AI.
 // Usage (from D:/hopsira/brand/motion/ad-03/covers): python build_bg.py && node compose.mjs
 import { chromium } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
@@ -15,11 +15,12 @@ const COVERS = [
   { lang: 'ar', bg: 'dark', dir: 'rtl', logo: 'hopsira-logo-reversed.svg', kick: OR, ink: '#fff', soft: 'rgba(255,255,255,.66)', dots: OR,
     kicker: 'للكافيهات والمطاعم', head: `طلبي<br>جهز<b style="color:${OR}">؟</b>`, sub: 'أول ما يجهز، موبايلك يرن.' },
 ];
-// The dotted line hops from phone to phone across the three tiles; it meets the tile edges at the same height on both sides.
-const ARC = { out: 'M 722 962 C 800 868, 950 838, 1094 838', in: 'M -14 838 C 130 838, 280 868, 358 962' };
+// The dotted line hops like a ball from object to object across the three tiles. It is one path in the row's own
+// coordinates (tile i starts at x = 1080 * i), drawn in every tile, so it meets the tile edges at the same height.
+const top = n => BG[n].obj[1];
+const HOPS = `M 715 ${top('cream') - 15} Q 1130 700 1602 ${top('orange') - 24} M 1646 ${top('orange') - 24} Q 2170 ${top('orange') - 276} 2684 ${top('dark') - 22}`;
 const html = (c, i) => {
-  const [x, y, w, h] = BG[c.bg].body, ins = 11, rtl = c.dir === 'rtl', side = rtl ? 'right' : 'left', other = rtl ? 'left' : 'right';
-  const arcs = [i > 0 ? ARC.in : '', i < 2 ? ARC.out : ''].filter(Boolean).map(d => `<path d="${d}"/>`).join('');
+  const rtl = c.dir === 'rtl', side = rtl ? 'right' : 'left', other = rtl ? 'left' : 'right';
   return `<!DOCTYPE html><html lang="${c.lang}" dir="${c.dir}"><head><meta charset="utf-8"><style>
 @font-face { font-family: Manrope; src: url("${BRAND}/fonts/Manrope[wght].ttf"); font-weight: 200 800; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -30,15 +31,11 @@ body { width: 1080px; height: 1920px; position: relative; overflow: hidden; font
 h1 { position: absolute; ${side}: ${rtl ? 100 : 94}px; top: ${rtl ? 428 : 452}px; font-size: ${rtl ? 150 : 128}px; font-weight: ${rtl ? 700 : 800}; letter-spacing: ${rtl ? 0 : '-.045em'}; line-height: ${rtl ? 1.0 : 0.98}; color: ${c.ink}; white-space: nowrap; }
 h1 b { font-weight: inherit; }
 .sub { position: absolute; ${side}: 100px; top: ${rtl ? 742 : 728}px; font-size: ${rtl ? 38 : 34}px; font-weight: 600; color: ${c.soft}; white-space: nowrap; }
-.scr { position: absolute; left: ${x + ins}px; top: ${y + ins}px; width: ${w - 2 * ins}px; height: ${h - 2 * ins}px; border-radius: 40px; overflow: hidden; background: ${OR}; }
-.scr img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.isl { position: absolute; left: ${x + w / 2 - 44}px; top: ${y + ins + 12}px; width: 88px; height: 25px; border-radius: 13px; background: #050505; }
 svg { position: absolute; left: 0; top: 0; }
 </style></head><body><img class="bg" src="${u(`bg-${c.bg}.png`)}">
-<svg width="1080" height="1920" viewBox="0 0 1080 1920"><g fill="none" stroke="${c.dots}" stroke-width="15" stroke-linecap="round" stroke-dasharray="0 42">${arcs}</g></svg>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920"><g fill="none" stroke="${c.dots}" stroke-width="15" stroke-linecap="round" stroke-dasharray="0 42" transform="translate(${-1080 * i} 0)"><path d="${HOPS}"/></g></svg>
 <div class="kicker">${c.kicker}</div><img class="logo" src="${BRAND}/logo/${c.logo}">
 <h1>${c.head}</h1><p class="sub">${c.sub}</p>
-<div class="scr"><img src="${u(`../assets/${c.lang}/ready.png`)}"></div><div class="isl"></div>
 </body></html>`;
 };
 const b = await chromium.launch({ channel: 'chrome' });
