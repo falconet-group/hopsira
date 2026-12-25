@@ -29,6 +29,13 @@
       "when": 1797687757910,
       "tag": "0003_venue_typed_number",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798215356329,
+      "tag": "0004_cashier_panel",
+      "breakpoints": true
     }
   ]
 }
