@@ -25,7 +25,7 @@ Status: built and tested against the simulator. The link to a real POS or printe
   CSV download.
 
 - **Language and look.** Two switches in the top bar (and on the sign-in page): TR / EN, and
-  light / dark. Turkish and light are the defaults. Each device remembers its own choice (in the
+  light / dark (a sun and a moon icon). Turkish and light are the defaults. Each device remembers its own choice (in the
   browser, not on the server), so two tablets at one counter can differ. The switches change the
   panel only: the guest page, the monthly report mail and the CSV stay as they were (Turkish).
   Wording: `apps/web/src/lib/cashier/tr.ts` and `en.ts`. The English text has not been read by a

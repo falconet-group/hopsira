@@ -11,7 +11,17 @@
   </div>
   <div class="seg" role="group" aria-label={t.theme.label}>
     {#each THEMES as th (th)}
-      <button type="button" aria-pressed={theme.current === th} onclick={() => theme.set(th)} data-testid="kasa-theme-{th}">{t.theme[th]}</button>
+      <!-- A sun for light, a moon for dark; the word stays as the label for screen readers and the tooltip. -->
+      <button type="button" class="icon" aria-pressed={theme.current === th} aria-label={t.theme[th]} title={t.theme[th]} onclick={() => theme.set(th)} data-testid="kasa-theme-{th}">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          {#if th === 'light'}
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          {:else}
+            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" />
+          {/if}
+        </svg>
+      </button>
     {/each}
   </div>
 </div>
@@ -41,6 +51,11 @@
     background: transparent;
     color: var(--grey);
     cursor: pointer;
+  }
+  .icon {
+    display: inline-grid;
+    place-items: center;
+    padding: 0;
   }
   button[aria-pressed='true'] {
     background: var(--ink);
