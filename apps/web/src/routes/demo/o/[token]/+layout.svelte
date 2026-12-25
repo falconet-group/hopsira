@@ -70,7 +70,7 @@
 </script>
 
 <svelte:head>
-  <meta name="description" content={session.m.guest.demoBanner} />
+  <meta name="description" content={`${session.m.guest.venue} · Hopsira`} />
   <meta name="robots" content="noindex" />
 </svelte:head>
 

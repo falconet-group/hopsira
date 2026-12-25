@@ -5,7 +5,7 @@ export const tr = {
     description:
       'Hopsira, kafe ve restoranlarda sipariş çağrı cihazının yerini misafirin kendi telefonuyla alır. Uygulama yok, cihaz yok, bekleme yok.',
   },
-  nav: { how: 'Nasıl çalışır', demo: 'Canlı demo', pricing: 'Fiyatlar', faq: 'Sorular', cta: 'Demo iste' },
+  nav: { how: 'Nasıl çalışır', demo: 'Canlı dene', pricing: 'Fiyatlar', faq: 'Sorular', cta: 'Bize ulaş' },
   langLabel: 'Dil',
   skip: 'İçeriğe geç',
   hero: {
@@ -15,7 +15,7 @@ export const tr = {
     sub: 'Misafir kasadaki QR kodu okutur ve masasına geçer. Sipariş hazır olunca kendi telefonu çalar. Çağrı cihazı dağıtmak, şarj etmek, kaybetmek yok.',
     proof: 'Uygulama yok · Cihaz yok · Bekleme yok',
     ctaDemo: 'Telefonunu çaldır',
-    ctaRequest: 'Demo iste',
+    ctaRequest: 'Bize ulaş',
     status: 'Hopsira geliştirme aşamasında. İlk pilot işletme başvurularını topluyoruz.',
   },
   how: {
@@ -93,7 +93,7 @@ export const tr = {
     stamps: 'damga',
     left: '{n} damga kaldı',
     reward: '{n}. damgada içeceğin bizden',
-    tryIt: 'Canlı demoda dene',
+    tryIt: 'Canlı dene',
     start: 'Kartımı başlat',
     startNote: 'Üyelik yok. İsim, telefon ya da e-posta istemiyoruz. Kart bu telefonun tarayıcısında durur.',
     pending: 'Bu siparişin damgası, sipariş teslim edilince eklenir.',
@@ -137,7 +137,7 @@ export const tr = {
     before: 'Tek',
     pill: 'akıllı',
     after: 'sistem.',
-    lead: 'Bugün çağrı. Sırada sadakat, ödüller ve raporlar. İlk pilot işletmeler arasında yer almak için demo iste.',
+    lead: 'Bugün çağrı. Sırada sadakat, ödüller ve raporlar. İlk pilot işletmeler arasında yer almak için bize ulaş.',
   },
   voices: {
     title: 'İşletmeler ne diyor',
@@ -199,7 +199,7 @@ export const tr = {
     yearly: 'Yıllık {price} + KDV (12 ay, 10 ay öde)',
     free: 'Ücretsiz',
     quote: 'Teklif ile',
-    cta: 'Demo iste',
+    cta: 'Bize ulaş',
     plans: {
       free: { name: 'Ücretsiz', features: ['1 şube · günde 50 sipariş', 'Misafir sayfası ve Hazır uyarısı', 'Personel ekranı', 'Google yorum butonu', 'Dört Taş (bilgisayara karşı)'] },
       starter: { name: 'Başlangıç', features: ['1 şube · günde 250 sipariş', 'Ücretsiz paketteki her şey', 'TV numara ekranı', 'İşletmenizin logosu ve renkleri', 'Tüm oyunlar, temel raporlar'] },
@@ -219,7 +219,7 @@ export const tr = {
     ],
   },
   form: {
-    title: 'Demo iste',
+    title: 'Bize ulaş',
     lead: 'İşletmenizi yazın, size dönelim. Pilot işletmelere kurulumu yerinde yapıyoruz.',
     name: 'Adınız',
     venue: 'İşletme adı',
@@ -230,9 +230,9 @@ export const tr = {
     optional: 'isteğe bağlı',
     contactHint: 'Telefon ya da e-postadan en az birini yazın.',
     notice:
-      'Bu formdaki bilgileri yalnızca demo talebinize dönüş yapmak için kullanırız ve 12 ay sonra sileriz (müşterimiz olursanız sözleşme süresince saklarız). Ayrıntılar KVKK aydınlatma metninde.',
+      'Bu formdaki bilgileri yalnızca talebinize dönüş yapmak için kullanırız ve 12 ay sonra sileriz (müşterimiz olursanız sözleşme süresince saklarız). Ayrıntılar KVKK aydınlatma metninde.',
     noticeLink: 'KVKK aydınlatma metni',
-    consent: 'Aydınlatma metnini okudum; bilgilerimin demo talebim için işlenmesine açık rıza veriyorum.',
+    consent: 'Aydınlatma metnini okudum; bilgilerimin talebim için işlenmesine açık rıza veriyorum.',
     submit: 'Gönder',
     sending: 'Gönderiliyor…',
     success: 'Teşekkürler! Talebiniz bize ulaştı. En kısa sürede dönüş yapacağız.',
@@ -255,9 +255,8 @@ export const tr = {
     company: 'Şirket bilgileri eklenecek.',
   },
   guest: {
-    venue: 'Demo Kafe',
+    venue: 'Hopsira Kafe',
     with: 'Hopsira ile',
-    demoBanner: 'Bu bir deneme siparişidir.',
     order: 'Sipariş',
     status: { waiting: 'Bekliyor', preparing: 'Hazırlanıyor', ready: 'Hazır', completed: 'Teslim edildi' },
     eta: 'Tahmini · yaklaşık {time}',
@@ -312,7 +311,6 @@ export const tr = {
     error: 'Şu an bakamadık. Tekrar dene.',
     gone: 'Bu QR kod artık geçerli değil.',
     reduced: 'Tam takip için kasadaki QR’ı okut.',
-    demoBanner: 'Bu bir deneme işletmesidir.',
     with: 'Hopsira ile',
   },
   counter: {

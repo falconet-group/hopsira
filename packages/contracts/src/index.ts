@@ -152,7 +152,7 @@ export const DemoConfigResponse = z.object({
 });
 
 /** Lead (demo request) form. Version string is stored with the consent. */
-export const LEAD_CONSENT_VERSION = 'lead-notice-2026-12-16-draft-1';
+export const LEAD_CONSENT_VERSION = 'lead-notice-2026-12-25-draft-2';
 
 const trimmed = (min: number, max: number) => z.string().trim().min(min).max(max);
 

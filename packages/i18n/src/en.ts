@@ -6,7 +6,7 @@ export const en: Messages = {
     description:
       'Hopsira replaces the restaurant pager with the guest’s own phone. No app, no devices, no waiting at the counter.',
   },
-  nav: { how: 'How it works', demo: 'Live demo', pricing: 'Pricing', faq: 'Questions', cta: 'Request a demo' },
+  nav: { how: 'How it works', demo: 'Try it live', pricing: 'Pricing', faq: 'Questions', cta: 'Get in touch' },
   langLabel: 'Language',
   skip: 'Skip to content',
   hero: {
@@ -16,7 +16,7 @@ export const en: Messages = {
     sub: 'The guest scans the QR code at the counter and takes a seat. When the order is ready, their own phone rings. No pagers to hand out, charge or lose.',
     proof: 'No app · No devices · No waiting',
     ctaDemo: 'Make your phone ring',
-    ctaRequest: 'Request a demo',
+    ctaRequest: 'Get in touch',
     status: 'Hopsira is in development. We are taking applications from our first pilot venues.',
   },
   how: {
@@ -94,7 +94,7 @@ export const en: Messages = {
     stamps: 'stamps',
     left: 'Stamps to go: {n}',
     reward: '{n} stamps and your drink is on us',
-    tryIt: 'Try it in the live demo',
+    tryIt: 'Try it live',
     start: 'Start my card',
     startNote: 'No sign-up. We ask for no name, phone number or e-mail. The card stays in this phone’s browser.',
     pending: 'This order’s stamp is added when the order is handed over.',
@@ -138,7 +138,7 @@ export const en: Messages = {
     before: 'One',
     pill: 'smarter',
     after: 'system.',
-    lead: 'Today, the call. Next, loyalty, rewards and reports. Ask for a demo to be among the first pilot venues.',
+    lead: 'Today, the call. Next, loyalty, rewards and reports. Get in touch to be among the first pilot venues.',
   },
   voices: {
     title: 'What venues say',
@@ -200,7 +200,7 @@ export const en: Messages = {
     yearly: 'Yearly {price} + VAT (12 months, pay for 10)',
     free: 'Free',
     quote: 'On request',
-    cta: 'Request a demo',
+    cta: 'Get in touch',
     plans: {
       free: { name: 'Free', features: ['1 branch · 50 orders a day', 'Guest page and Ready alert', 'Staff screen', 'Google review button', 'Four in a Row (against the computer)'] },
       starter: { name: 'Başlangıç', features: ['1 branch · 250 orders a day', 'Everything in Free', 'TV number board', 'Your logo and colours', 'All games, basic reports'] },
@@ -220,7 +220,7 @@ export const en: Messages = {
     ],
   },
   form: {
-    title: 'Request a demo',
+    title: 'Get in touch',
     lead: 'Tell us about your venue and we’ll get back to you. We set up pilot venues on site.',
     name: 'Your name',
     venue: 'Venue name',
@@ -231,9 +231,9 @@ export const en: Messages = {
     optional: 'optional',
     contactHint: 'Give at least a phone number or an e-mail.',
     notice:
-      'We use the details in this form only to answer your demo request and delete them after 12 months (if you become a customer, we keep them for the contract). Details in the KVKK notice.',
+      'We use the details in this form only to answer your request and delete them after 12 months (if you become a customer, we keep them for the contract). Details in the KVKK notice.',
     noticeLink: 'KVKK notice',
-    consent: 'I have read the notice and give my explicit consent to the processing of my details for my demo request.',
+    consent: 'I have read the notice and give my explicit consent to the processing of my details for my request.',
     submit: 'Send',
     sending: 'Sending…',
     success: 'Thank you! We have your request and will get back to you soon.',
@@ -256,9 +256,8 @@ export const en: Messages = {
     company: 'Company details to be added.',
   },
   guest: {
-    venue: 'Demo Cafe',
+    venue: 'Hopsira Cafe',
     with: 'with Hopsira',
-    demoBanner: 'This is a test order.',
     order: 'Order',
     status: { waiting: 'Waiting', preparing: 'Preparing', ready: 'Ready', completed: 'Collected' },
     eta: 'Estimate · about {time}',
@@ -313,7 +312,6 @@ export const en: Messages = {
     error: 'We couldn’t check just now. Try again.',
     gone: 'This QR code is no longer valid.',
     reduced: 'For full tracking, scan the QR at the counter.',
-    demoBanner: 'This is a test venue.',
     with: 'With Hopsira',
   },
   counter: {

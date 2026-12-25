@@ -19,7 +19,6 @@
 
 <div class="page">
   <header>
-    <span class="banner">{m.guest.demoBanner}</span>
     <LangSwitcher locale={s.locale} label={m.langLabel} hrefFor={(l) => `?lang=${l}`} onpick={(l) => s.pickLang(l)} />
   </header>
 
@@ -121,12 +120,7 @@
   header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-  }
-  .banner {
-    font-size: 13px;
-    font-weight: var(--w-label);
-    color: var(--grey);
+    justify-content: flex-end;
   }
   main {
     display: grid;

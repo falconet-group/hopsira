@@ -54,8 +54,8 @@ voice (Turkish 45.6 s, English 44.8 s, Arabic 40.4 s).
 ## What is real and what is not
 
 - Phone and counter screens are captures of the site running locally (`capture.mjs`, per language, order 42).
-  Three things are changed at capture time, at the founder's instruction, and the product is not touched by
-  them: the trial site's "this is a test order / test venue" notes and its "the test is done, request a demo"
+  Three things are changed at capture time, at the founder's instruction (the product itself dropped its
+  "test order / test venue" banners and renamed the trial café "Hopsira Kafe" later the same day): the trial site's "this is a test order / test venue" notes and its "the test is done, request a demo"
   block are hidden, the hint "for full tracking, scan the QR at the counter" is hidden, and the trial venue's
   name ("Demo Kafe") is replaced by a neutral "Kafe" / "Café" / "الكافيه".
 - The thank-you page shows the review button only when a venue has a Google review link; the captures use a
