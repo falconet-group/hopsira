@@ -19,8 +19,9 @@ export type EndReason =
 
 /** Rooms the server runs: quick match or a private code. */
 export type ServerRoomKind = 'match' | 'private';
-/** computer: a game against the computer, run entirely on the phone (never on the server). */
-export type RoomKind = ServerRoomKind | 'computer';
+/** Rooms that run entirely on the phone, never on the server. computer: against the computer.
+ *  local: two people taking turns on one phone; `you` is then whoever's turn it is. */
+export type RoomKind = ServerRoomKind | 'computer' | 'local';
 
 export interface RoomPlayerView {
   /** An open live connection from this player's phone. */

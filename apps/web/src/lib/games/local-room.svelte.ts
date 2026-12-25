@@ -1,6 +1,8 @@
-// A two-player room that runs on this phone against the computer: no network, no server.
+// A two-player room that runs on this phone: no network, no server. Either against the
+// computer (the guest is always seat 0) or two people taking turns on the same phone (then
+// `you` is whoever's turn it is, so the board takes the tap from the person holding the phone).
 // It produces the same RoomView as the server, so the board, the player bar and the result
-// panel work unchanged. The guest is always seat 0; who starts alternates each round.
+// panel work unchanged. Who starts alternates each round.
 import { rulesFor, type AnyTurnRules, type GameKey, type RoomView, type Seat } from '@hopsira/games';
 import type { ConnectionStatus } from '@hopsira/realtime-client';
 import type { GameRoom } from './room.svelte';
@@ -8,7 +10,7 @@ import type { GameRoom } from './room.svelte';
 /** Picks the computer's move for a state. Resolves to a move the rules accept. */
 export type Thinker = (state: unknown, me: Seat) => Promise<unknown>;
 
-/** Never answer faster than this, so the guest sees their own disc land first. */
+/** Never answer faster than this, so the guest sees their own move land first. */
 const MIN_THINK_MS = 450;
 const ME: Seat = 0;
 const CPU: Seat = 1;
@@ -24,14 +26,25 @@ export class LocalRoom<S = unknown> implements GameRoom<S> {
   private stopped = false;
   private rng = Math.random;
 
+  /** With a thinker: against the computer. Without: two people on this phone. */
   constructor(
     readonly game: GameKey,
-    private think: Thinker,
+    private think: Thinker | null,
   ) {
     const rules = rulesFor(game);
     if (!rules) throw new Error(`no rules for ${game}`);
     this.rules = rules;
     this.newRound(1, ME, [0, 0]);
+  }
+
+  private get shared() {
+    return this.think === null;
+  }
+
+  /** Who `you` is: the guest against the computer; on a shared phone, whoever moves next
+   *  (Player 1 once the round is over, so the score reads Player 1 – Player 2). */
+  private youFor(turn: Seat | null): Seat {
+    return this.shared ? (turn ?? 0) : ME;
   }
 
   start() {
@@ -45,13 +58,16 @@ export class LocalRoom<S = unknown> implements GameRoom<S> {
 
   async move(move: unknown): Promise<boolean> {
     const v = this.view;
-    if (!v || v.status !== 'playing' || this.busy) return false;
+    if (!v || v.status !== 'playing' || this.busy || v.turn === null) return false;
+    const seat = v.turn;
+    if (!this.shared && seat !== ME) return false;
     const parsed = this.rules.moveSchema.safeParse(move);
-    if (!parsed.success || this.rules.validate(v.state, parsed.data, ME)) {
+    if (!parsed.success || this.rules.validate(v.state, parsed.data, seat)) {
       this.error = 'invalid_move';
       return false;
     }
-    this.play(parsed.data, ME);
+    this.error = null;
+    this.play(parsed.data, seat);
     this.maybeComputer();
     return true;
   }
@@ -74,13 +90,13 @@ export class LocalRoom<S = unknown> implements GameRoom<S> {
     const now = new Date().toISOString();
     const player = { connected: true, orderReady: false, rematch: false };
     this.view = {
-      roomId: 'computer',
+      roomId: this.shared ? 'local' : 'computer',
       game: this.game,
-      kind: 'computer',
+      kind: this.shared ? 'local' : 'computer',
       seq: (this.view?.seq ?? 0) + 1,
       status: 'playing',
       code: null,
-      you: ME,
+      you: this.youFor(first),
       players: [{ ...player }, { ...player }],
       state: this.rules.initial(first, this.rng) as S,
       turn: first,
@@ -100,12 +116,14 @@ export class LocalRoom<S = unknown> implements GameRoom<S> {
     const out = this.rules.outcome(state);
     const wins: [number, number] = [...v.wins];
     if (out?.winner !== undefined && out.winner !== null) wins[out.winner]++;
+    const turn = out ? null : (this.rules.turn(state) as Seat);
     this.view = {
       ...v,
       seq: v.seq + 1,
       state,
       status: out ? 'finished' : 'playing',
-      turn: out ? null : (this.rules.turn(state) as Seat),
+      turn,
+      you: this.youFor(turn),
       result: out ? { winner: out.winner, draw: out.draw, reason: out.draw ? 'draw' : 'win' } : null,
       wins,
       now: new Date().toISOString(),
@@ -114,7 +132,7 @@ export class LocalRoom<S = unknown> implements GameRoom<S> {
 
   private async maybeComputer() {
     const v = this.view;
-    if (this.stopped || !v || v.status !== 'playing' || v.turn !== CPU || this.busy) return;
+    if (!this.think || this.stopped || !v || v.status !== 'playing' || v.turn !== CPU || this.busy) return;
     this.busy = true;
     const started = Date.now();
     try {
@@ -125,5 +143,7 @@ export class LocalRoom<S = unknown> implements GameRoom<S> {
     } finally {
       this.busy = false;
     }
+    // Dots and Boxes: a computer that closed a box moves again.
+    this.maybeComputer();
   }
 }

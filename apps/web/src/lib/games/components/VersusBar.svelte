@@ -1,10 +1,12 @@
 <script lang="ts">
   // Shared player bar for two-player games: you and the opponent with their marks, the score,
-  // whose turn it is with the time left, and what is happening to the other phone.
+  // whose turn it is with the time left, and what is happening to the other phone. On a shared
+  // phone: Player 1 and Player 2, and whose turn it is by name.
   import { fmt } from '@hopsira/i18n';
   import { rulesFor, type GameKey } from '@hopsira/games';
   import type { GameRoom } from '../room.svelte';
   import { SEAT_MARKS } from '../registry';
+  import { isShared, seatName, seatOrder } from '../seats';
   import { getSession } from '../session.svelte';
 
   let { room, game }: { room: GameRoom<unknown>; game: GameKey } = $props();
@@ -20,6 +22,7 @@
   const secs = $derived(Math.min(rulesFor(game)?.turnSeconds ?? Infinity, Math.ceil(turnMs / 1000)));
   const myTurn = $derived(v.status === 'playing' && v.turn === v.you);
   const vsComputer = $derived(v.kind === 'computer');
+  const shared = $derived(isShared(v));
 
   // A soft tick in the last five seconds of your own turn, once per second.
   let lastTick = 0;
@@ -38,11 +41,10 @@
 </script>
 
 <div class="bar" data-testid="versus-bar">
-  {#each [v.you, them] as seat, i (i)}
-    {@const mine = seat === v.you}
-    <div class="player" class:active={v.status === 'playing' && v.turn === seat} data-testid={mine ? 'me' : 'opponent'}>
+  {#each seatOrder(v) as seat, i (i)}
+    <div class="player" class:active={v.status === 'playing' && v.turn === seat} data-testid={i === 0 ? 'me' : 'opponent'} data-seat={seat}>
       {#if marks}<span class="mark" style:color={marks[seat]!.color}>{marks[seat]!.label}</span>{/if}
-      <span class="who">{mine ? g.you : vsComputer ? g.computer : g.opponent}</span>
+      <span class="who">{seatName(v, seat, s.g)}</span>
       <bdi class="wins num">{v.wins[seat]}</bdi>
     </div>
     {#if i === 0}<span class="round">{fmt(g.round, { n: v.round })}</span>{/if}
@@ -54,7 +56,7 @@
     {#if v.pausedUntil}
       <span>{note}</span>
     {:else}
-      <span class="t">{myTurn ? g.yourTurn : vsComputer ? g.thinking : g.theirTurn}</span>
+      <span class="t">{shared ? fmt(g.turnOf, { name: seatName(v, v.turn ?? 0, s.g) }) : myTurn ? g.yourTurn : vsComputer ? g.thinking : g.theirTurn}</span>
       {#if v.turnEndsAt}<span class="secs" class:low={secs <= 10} aria-hidden={secs > 10}><bdi class="num">{fmt(g.seconds, { s: secs })}</bdi></span>{/if}
     {/if}
   </div>

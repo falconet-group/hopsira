@@ -5,6 +5,7 @@
   import { untrack } from 'svelte';
   import { fmt } from '@hopsira/i18n';
   import type { RoomView, Seat, TicTacToeState } from '@hopsira/games';
+  import { isShared } from '../seats';
   import type { VersusGameProps } from '../types';
 
   let { room, g, sound }: VersusGameProps = $props();
@@ -22,7 +23,9 @@
     const view = v;
     if (!cells || !view) return;
     untrack(() => {
-      if (view.round === seenRound && cells.some((c, i) => c !== null && c !== view.you && seen[i] === null)) {
+      // On a shared phone every move was tapped here and already made its sound.
+      const fresh = cells.some((c, i) => c !== null && c !== view.you && seen[i] === null);
+      if (view.round === seenRound && fresh && !isShared(view)) {
         sound.play('opponent');
       }
       seen = cells.slice();
