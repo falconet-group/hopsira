@@ -39,9 +39,10 @@
             } catch {
               /* storage blocked */
             }
+            // The site header stays mounted across languages, so the menu must close itself.
+            open = false;
             if (onpick) {
               e.preventDefault();
-              open = false;
               onpick(l);
             }
           }}>{LANGUAGE_NAMES[l]}</a

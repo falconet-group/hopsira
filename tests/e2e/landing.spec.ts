@@ -103,3 +103,16 @@ test('the Apple Wallet card simulation plays through and can be replayed', async
   await expect(phone).toHaveAttribute('data-view', 'add');
   await expect(page.getByTestId('wallet-section')).not.toContainText('KFC');
 });
+
+test('the language menu closes after a language is chosen', async ({ page }) => {
+  await page.goto('/');
+  const menu = page.locator('header details.lang');
+  // Twice: the header stays mounted between languages, so the open state could carry over.
+  for (const [name, lang] of [['English', 'en'], ['Deutsch', 'de']] as const) {
+    await menu.locator('summary').click();
+    await menu.getByRole('link', { name }).click();
+    await expect(page).toHaveURL(new RegExp(`/${lang}$`));
+    await expect(menu).not.toHaveAttribute('open');
+    await expect(menu.getByRole('link', { name })).toBeHidden();
+  }
+});
