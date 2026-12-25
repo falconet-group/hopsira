@@ -18,7 +18,10 @@ voice (Turkish 45.6 s, English 44.8 s, Arabic 40.4 s).
 3. **The café footage is AI-generated** (Higgsfield, three 5-second clips, 105 credits). Switch on the
    platform's "AI-generated" label when posting (Instagram, TikTok and YouTube all ask for it for realistic
    footage).
-4. **No music.** Voice and sound effects only. A music bed needs a licensed track and the founder's yes.
+4. **No music.** Voice and sound effects only, by the founder's decision (25 Dec 2026). A version with the
+   instrumental of a commercial song was tried and deleted the same day, because an unlicensed song cannot run
+   as a paid ad and can be muted or removed. Three generated instrumentals (ElevenLabs) are kept in `music/`,
+   unused, in case a music bed is wanted later.
 
 ## Creative brief
 
