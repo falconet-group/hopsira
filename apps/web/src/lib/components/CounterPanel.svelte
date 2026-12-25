@@ -328,6 +328,8 @@
     gap: var(--s2);
   }
   .number {
+    /* A number is left-to-right text, so on a right-to-left page it must be told to sit at the row's start. */
+    justify-self: start;
     font-size: 40px;
     line-height: 1;
     font-weight: var(--w-display);
