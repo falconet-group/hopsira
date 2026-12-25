@@ -8,6 +8,7 @@
   import Pricing from '$lib/components/Pricing.svelte';
   import SiteFooter from '$lib/components/SiteFooter.svelte';
   import SiteHeader from '$lib/components/SiteHeader.svelte';
+  import Compare from '$lib/components/landing/Compare.svelte';
   import Closing from '$lib/components/landing/Closing.svelte';
   import Loyalty from '$lib/components/landing/Loyalty.svelte';
   import Wallet from '$lib/components/landing/Wallet.svelte';
@@ -107,16 +108,7 @@
 
     <section class="wrap section plain why" use:scrub>
       <h2 use:reveal><span class="draw">{m.why.title}</span></h2>
-      <div class="compare">
-        <div class="col pager">
-          <h3>{m.why.pagerTitle}</h3>
-          <ul>{#each m.why.pager as x (x)}<li>{x}</li>{/each}</ul>
-        </div>
-        <div class="col hop">
-          <h3>{m.why.hopsiraTitle}</h3>
-          <ul>{#each m.why.hopsira as x (x)}<li>{x}</li>{/each}</ul>
-        </div>
-      </div>
+      <Compare {m} />
     </section>
 
     <section id="pricing" class="card wrap section rise" use:scrub>
@@ -315,39 +307,8 @@
     color: var(--grey);
     max-width: 70ch;
   }
-  .compare {
-    display: grid;
-    gap: var(--s4);
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  }
-  .col {
-    border-radius: var(--r-card);
-    padding: var(--s6);
-    display: grid;
-    gap: var(--s3);
-    align-content: start;
-  }
-  /* The two sides close in from left and right as the section arrives. */
-  .pager {
-    background: var(--white);
-    box-shadow: var(--shadow-card);
-    translate: calc((1 - var(--in, 1)) * -90px) 0;
-    rotate: calc((1 - var(--in, 1)) * -3deg);
-  }
-  .hop {
-    background: var(--ink);
-    color: var(--white);
-    translate: calc((1 - var(--in, 1)) * 90px) 0;
-    rotate: calc((1 - var(--in, 1)) * 3deg);
-  }
   .why {
     overflow-x: clip;
-  }
-  .col ul {
-    margin: 0;
-    padding-inline-start: 20px;
-    display: grid;
-    gap: var(--s2);
   }
   .contact {
     grid-template-columns: 1fr 1.6fr;

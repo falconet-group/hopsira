@@ -47,11 +47,13 @@ export const en: Messages = {
     rateLimited: 'Too many tries. Please try again later.',
   },
   why: {
-    title: 'Pager or phone?',
-    pagerTitle: 'Pager',
-    pager: ['Gets lost, breaks, needs charging', 'Runs out at rush hour', 'The guest doesn’t know how long to wait', 'Costs the venue to buy and maintain'],
+    title: 'Buzzer or Hopsira?',
+    pagerTitle: 'Buzzer',
+    stamp: 'Had its day',
+    // Row n of `hopsira` answers row n of `pager`.
+    pager: ['Gets lost and breaks', 'Needs charging', 'The guest doesn’t know how long to wait', 'Runs out at rush hour'],
     hopsiraTitle: 'Hopsira',
-    hopsira: ['The guest’s own phone: nothing to lose', 'Enough for every guest', 'Status and estimated time on screen', 'No app, no sign-up'],
+    hopsira: ['No device to lose or break', 'No devices to charge', 'Guests see the time left on their phone', 'Every guest brings their own phone'],
   },
   soon: { badge: 'Coming soon' },
   wallet: {

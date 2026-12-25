@@ -130,3 +130,13 @@ test('switching language from the menu also switches the reading direction', asy
     }
   }
 });
+
+test('buzzer or Hopsira: four problems, four answers, and the stamp', async ({ page }) => {
+  await page.goto('/en');
+  await expect(page.getByRole('heading', { name: 'Buzzer or Hopsira?' })).toBeVisible();
+  const compare = page.getByTestId('compare');
+  await expect(compare.locator('.buzzer li')).toHaveCount(4);
+  await expect(compare.locator('.hop li')).toHaveCount(4);
+  await expect(compare).toContainText('Had its day');
+  await expect(compare.locator('.device')).toContainText('42');
+});

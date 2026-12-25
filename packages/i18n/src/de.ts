@@ -46,11 +46,13 @@ export const de: Messages = {
     rateLimited: 'Zu viele Versuche. Bitte später erneut versuchen.',
   },
   why: {
-    title: 'Pager oder Handy?',
+    title: 'Pager oder Hopsira?',
     pagerTitle: 'Pager',
-    pager: ['Geht verloren, kaputt, muss geladen werden', 'Zur Stoßzeit gehen die Geräte aus', 'Der Gast weiß nicht, wie lange er wartet', 'Kauf und Wartung kosten den Betrieb Geld'],
+    stamp: 'Ausgedient',
+    // Row n of `hopsira` answers row n of `pager`.
+    pager: ['Geht verloren und kaputt', 'Muss geladen werden', 'Der Gast weiß nicht, wie lange er wartet', 'Zur Stoßzeit gehen die Geräte aus'],
     hopsiraTitle: 'Hopsira',
-    hopsira: ['Das eigene Handy des Gastes: nichts zu verlieren', 'Reicht für jeden Gast', 'Status und geschätzte Zeit auf dem Bildschirm', 'Keine App, keine Anmeldung'],
+    hopsira: ['Kein Gerät, das verloren oder kaputt geht', 'Keine Geräte zum Aufladen', 'Der Gast sieht die Restzeit auf seinem Handy', 'Jeder Gast hat sein eigenes Handy dabei'],
   },
   soon: { badge: 'Bald' },
   wallet: {

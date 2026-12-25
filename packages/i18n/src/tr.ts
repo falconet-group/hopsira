@@ -46,11 +46,13 @@ export const tr = {
     rateLimited: 'Çok fazla deneme. Biraz sonra tekrar dene.',
   },
   why: {
-    title: 'Çağrı cihazı mı, telefon mu?',
+    title: 'Çağrı cihazı mı, Hopsira mı?',
     pagerTitle: 'Çağrı cihazı',
-    pager: ['Kaybolur, kırılır, şarj ister', 'Yoğun saatte cihaz biter', 'Misafir ne kadar bekleyeceğini bilmez', 'Satın alması ve bakımı işletmeye maliyet'],
+    stamp: 'Devri geçti',
+    // Row n of `hopsira` answers row n of `pager`.
+    pager: ['Kaybolur, kırılır', 'Şarj ister', 'Misafir ne kadar bekleyeceğini bilmez', 'Yoğun saatte cihaz biter'],
     hopsiraTitle: 'Hopsira',
-    hopsira: ['Misafirin kendi telefonu: kaybolacak cihaz yok', 'Her misafire yeter', 'Durum ve tahmini süre ekranda', 'Uygulama ve kayıt gerekmez'],
+    hopsira: ['Kaybolacak, kırılacak cihaz yok', 'Şarj edilecek cihaz yok', 'Kalan süreyi telefonunda görür', 'Her misafirin telefonu yanında'],
   },
   soon: { badge: 'Yakında' },
   wallet: {
