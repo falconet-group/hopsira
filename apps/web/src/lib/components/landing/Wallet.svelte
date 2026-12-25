@@ -20,8 +20,9 @@
   const view = $derived(VIEWS[step] ?? 'add');
   const filled = $derived(view === 'stamp' ? 6 : view === 'reward' || view === 'back' ? TOTAL : 5);
 
+  // Plays for everyone, also with reduced motion (founders' decision, docs/STATUS.md); a click stops it.
   $effect(() => {
-    if (!auto || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!auto) return;
     const id = setInterval(() => (step = (step + 1) % VIEWS.length), 3200);
     return () => clearInterval(id);
   });
@@ -337,15 +338,6 @@
     }
     .phone {
       width: min(74%, 280px);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .addbtn.tap,
-    .sheet,
-    .in,
-    .in.flip,
-    .notif {
-      animation: none;
     }
   }
 </style>

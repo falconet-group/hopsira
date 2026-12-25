@@ -150,3 +150,15 @@ test('the buzzer light keeps circling even when the device asks for reduced moti
   expect(first).toContain('matrix');
   await expect.poll(angle).not.toBe(first);
 });
+
+test('the Wallet demo plays by itself even when the device asks for reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const phone = page.getByTestId('wallet-phone');
+  await expect(phone).toHaveAttribute('data-view', 'sheet', { timeout: 8000 });
+  await expect(phone).toHaveAttribute('data-view', 'wallet', { timeout: 8000 });
+  // Choosing a step still stops it there.
+  await page.getByTestId('wallet-step-3').click();
+  await page.waitForTimeout(4000);
+  await expect(phone).toHaveAttribute('data-view', 'stamp');
+});

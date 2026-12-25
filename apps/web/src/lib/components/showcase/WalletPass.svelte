@@ -171,9 +171,4 @@
     font-size: 4.2cqw;
     line-height: 1.3;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .slot.new {
-      animation: none;
-    }
-  }
 </style>
