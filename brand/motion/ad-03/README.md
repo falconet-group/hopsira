@@ -43,17 +43,17 @@ voice (Turkish 45.6 s, English 44.8 s, Arabic 40.4 s).
 | `q`, `q2` | Customer asks at the counter, swamped barista; question bubbles | AI footage + type |
 | `let` | She sits with her phone and smiles; "Let the phone answer." | AI footage + type |
 | `meet`, `meet2` | Navy; logo writes on; a buzzer turns into a phone showing the waiting page | Logo, drawing, real screen |
-| `print`, `lands`, `nobody` | Printer prints receipt 42; 42 flies into the counter's order list | Drawing + real counter list (**not built, see above**) |
+| `print`, `lands`, `nobody` | Printer prints receipt 42; 42 flies onto the cashier panel and its tile appears | Drawing + real cashier panel, dark mode (**the till link is not built, see above**) |
 | `scan`, `enters`, `sits` | QR stand, phone scans, types 42, "Track", waiting page | Drawing + real screens |
 | `games`, `wait` | Games list; the status pill with the estimated time is outlined | Real screens |
-| `up`, `taps`, `phone`, `rings` | Cashier taps "Ready" on the counter list; the phone rings | Real screens |
+| `up`, `taps`, `phone`, `rings` | Cashier taps "Sipariş hazır" on order 42 in the cashier panel; the page scrolls to the ready order; the phone rings | Real screens |
 | `after` | Thank-you page with "Review us on Google"; five stars pop above the phone | Real screen + decoration |
 | `no1`..`no3` | No buzzers. No crowd. No app. | Drawings + type |
 | `relaxed`, `thats` | Two closing lines, logo, call to action, @hopsira.tr | Type + logo |
 
 ## What is real and what is not
 
-- Phone and counter screens are captures of the site running locally (`capture.mjs`, per language, order 42).
+- The phone screens are captures of the site running locally (`capture.mjs`, per language, order 42).
   Three things are changed at capture time, at the founder's instruction (the product itself dropped its
   "test order / test venue" banners and renamed the trial café "Hopsira Kafe" later the same day): the trial site's "this is a test order / test venue" notes and its "the test is done, request a demo"
   block are hidden, the hint "for full tracking, scan the QR at the counter" is hidden, and the trial venue's
@@ -66,7 +66,14 @@ voice (Turkish 45.6 s, English 44.8 s, Arabic 40.4 s).
   darkening of a pressed button.
 - The game clip in the Turkish cut is a recorded two-guest game (`../ad-02/assets/sl`, Turkish only). The
   English and Arabic cuts stay on the games list instead.
-- The counter list sits inside the drawn tablet with a margin; it is not shown at the size of a real tablet screen.
+- The tablet shows the real cashier panel (`/kasa/{slug}`, branch `claude/cashier-panel-617685`, pull request 2,
+  not merged yet) in its dark look, captured by `capture-kasa.mjs` at 960x594 from that branch running locally
+  with a throwaway in-memory database. Orders 41 and 42 were sent through the panel's own printer intake
+  endpoint, the way the till simulator does it: so the "Yazıcı" tags and "Yazıcıdan son sipariş" are what the
+  panel really shows, but no real till or printer was involved (item 1 above). The clock and the "ready at"
+  times are those of the capture. After the tap the film scrolls the page to the "Hazır · teslim bekliyor"
+  list; the real page does not scroll by itself.
+- The panel exists in Turkish and English only, so the Arabic cut shows the English panel.
 - No customers, numbers, prices or reviews are shown or claimed. The five stars are decoration, not a rating.
 
 ## AI footage prompts (Higgsfield, 9:16, 5 s each, 24 fps, sound removed)
@@ -90,6 +97,11 @@ voice (Turkish 45.6 s, English 44.8 s, Arabic 40.4 s).
 ## Publishing package
 
 - Captions, cover text and hashtags for each cut are in `captions.md` (one block per language, ready to copy).
+- Reel covers: `covers/hopsira-ad-03-cover-tr.png`, `-en.png`, `-ar.png` (1080x1920) and `covers/grid-preview.png`.
+  They continue the page's current row: cream, orange and dark columns with the dotted line hopping across. To
+  get Turkish, English, Arabic from left to right, post the Arabic reel first and the Turkish one last. Photos
+  are Higgsfield studio shots (`covers/build_bg.py` says which); the type, the logo and the phone's "Ready"
+  screen are real files composed by `covers/compose.mjs`. Instagram shows the middle 3:4 of a cover in the grid.
 - Post each language to the audience that speaks it; share to Stories with a "message us" sticker. Check the
   account's own audience hours rather than a general "best time".
 
@@ -105,7 +117,7 @@ voice (Turkish 45.6 s, English 44.8 s, Arabic 40.4 s).
 
 `film.html`, `parts.js`, `scenes.js`, `engine.js`, `logo.js` (the film; `film.html?lang=tr|en|ar`, `seek(t)` sets
 everything from the time) · `copy.js` (words, captions and voice cues per language) · `meta.js` (positions on
-the captured screens, written from `assets/<lang>/meta.json`) · `capture.mjs` (screens) · `render.mjs`
+the captured screens, written from `assets/<lang>/meta.json`) · `kasa.js` (the same for the cashier panel) · `capture.mjs` (guest screens) · `capture-kasa.mjs` (cashier panel) · `render.mjs`
 (`sheet`, `frames`, `film`) · `sfx.mjs` (sound cue sheets) · `assets/live/` (the three café clips and their frames, 38 MB) and the finished films are not committed: the
 clips are in the Higgsfield account, and the frames are made from them with ffmpeg at 1080x1920 as
 `frames/a000.jpg`, `b000.jpg`, `c000.jpg` and so on.

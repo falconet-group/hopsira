@@ -4,6 +4,9 @@ One caption per cut, for Instagram Reels and TikTok. Each has the same shape: a 
 (it is all people see before "more"), one sentence on what Hopsira is, the four steps, the three "no"s, the call
 to action, then five hashtags. Copy from the grey boxes.
 
+The cover image for each cut is in `covers/` (`hopsira-ad-03-cover-tr.png`, `-en.png`, `-ar.png`); the cover text
+below is what is written on it.
+
 Before posting: switch on the platform's "AI-generated" label (the café footage is AI-made), and have a native
 speaker read the Turkish and the Arabic. The captions do not mention the receipt printer, because that link does
 not work yet; the film still shows it (see `README.md`).
