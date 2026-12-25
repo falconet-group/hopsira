@@ -1,13 +1,15 @@
 <script lang="ts">
+  // Pinned like Story.svelte: scrolling walks through the steps while the phone stays in view.
   // The stamp card in Apple Wallet, as a simulation: tap to add, the pass sheet, the card in the
   // wallet, a stamp arriving, the reward on the lock screen, and the back of the pass.
   // Not built yet. By the founders' decision (24 December 2026) the section carries no "coming soon"
   // or "illustration" label: they show it in person to venue owners. Look at the wording again
   // before the site is public (docs/STATUS.md). All screens are drawn here; no Apple artwork is used. Behaviour follows docs/spec/09: a stamp updates the pass
   // quietly, and only "reward ready" shows a message on the lock screen.
+  import { onMount } from 'svelte';
   import type { Messages } from '@hopsira/i18n';
   import { reveal } from '$lib/motion';
-  import { scrub } from '$lib/scroll';
+  import { docTop, scrollToY, scrub } from '$lib/scroll';
   import IPhone from '../showcase/IPhone.svelte';
   import LoyaltyCard from '../showcase/LoyaltyCard.svelte';
   import WalletPass from '../showcase/WalletPass.svelte';
@@ -16,23 +18,24 @@
   const TOTAL = 8;
   const VIEWS = ['add', 'sheet', 'wallet', 'stamp', 'reward', 'back'] as const;
   let step = $state(0);
-  let auto = $state(true);
+  let pinned = $state(false);
+  let scene = $state<HTMLElement>();
   const view = $derived(VIEWS[step] ?? 'add');
   const filled = $derived(view === 'stamp' ? 6 : view === 'reward' || view === 'back' ? TOTAL : 5);
 
-  // Plays for everyone, also with reduced motion (founders' decision, docs/STATUS.md); a click stops it.
-  $effect(() => {
-    if (!auto) return;
-    const id = setInterval(() => (step = (step + 1) % VIEWS.length), 3200);
-    return () => clearInterval(id);
+  onMount(() => {
+    pinned = true;
   });
-  function replay() {
-    step = 0;
-    auto = true;
+  function onProgress(p: number) {
+    if (pinned) step = Math.min(VIEWS.length - 1, Math.floor(p * VIEWS.length));
   }
+  // A tap on a step scrolls to it, so the page position and the phone always agree.
   function pick(i: number) {
-    auto = false;
-    step = i;
+    if (!pinned || !scene) {
+      step = i;
+      return;
+    }
+    scrollToY(docTop(scene) + ((i + 0.5) / VIEWS.length) * (scene.offsetHeight - innerHeight));
   }
 </script>
 
@@ -40,59 +43,70 @@
   <div class="txt" use:reveal>
     <h2><span class="draw">{m.wallet.title}</span></h2>
     <p class="lead">{m.wallet.sub}</p>
-    <ol class="steps">
-      {#each m.wallet.steps as s, i (s.title)}
-        <li>
-          <button type="button" class:on={step === i} aria-pressed={step === i} onclick={() => pick(i)} data-testid="wallet-step-{i}">
-            <b>{s.title}</b><span>{s.text}</span>
-          </button>
-        </li>
-      {/each}
-    </ol>
-    <button type="button" class="replay" onclick={replay} data-testid="wallet-replay">↻ {m.wallet.replay}</button>
   </div>
 
-  <div class="stage" use:reveal={{ delay: 120 }}>
-    <div class="phone" role="img" aria-label={m.wallet.alt} data-view={view} data-testid="wallet-phone">
-      <IPhone>
-        {#if view === 'add' || view === 'sheet'}
-          <div class="page">
-            <img class="logo" src="/brands/hopsira-logo.svg" alt="" />
-            <p class="h">{m.loyalty.card}</p>
-            <LoyaltyCard {m} filled={5} total={TOTAL} />
-            <span class="addbtn" class:tap={view === 'add'}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Zm2 3v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7h-4a3 3 0 0 1-6 0Z" /></svg>
-              {m.wallet.add}
-            </span>
-          </div>
-          {#if view === 'sheet'}
-            <div class="dim"></div>
-            <div class="sheet">
-              <div class="bar"><span>{m.wallet.cancel}</span><b>{m.wallet.sheetAdd}</b></div>
-              <WalletPass {m} filled={5} total={TOTAL} />
-            </div>
-          {/if}
-        {:else if view === 'reward'}
-          <div class="lock">
-            <p class="date">{m.wallet.lockDate}</p>
-            <p class="clock">14:32</p>
-            <div class="notif">
-              <img src="/brands/hopsira-mark-reversed.svg" alt="" />
-              <div><b>Hopsira</b><span>{m.wallet.notif}</span></div>
-            </div>
-          </div>
-        {:else}
-          <div class="wal">
-            <p class="wt">{m.wallet.app}</p>
-            <i class="other a"></i><i class="other b"></i>
-            <div class="in" class:flip={view === 'back'}>
-              {#key view === 'back'}
-                <WalletPass {m} {filled} total={TOTAL} back={view === 'back'} />
-              {/key}
-            </div>
-          </div>
-        {/if}
-      </IPhone>
+  <div class="scene" class:pinned bind:this={scene} use:scrub={{ onProgress }} data-testid="wallet-scene">
+    <div class="stick">
+      <div class="side">
+        <ol class="steps">
+          {#each m.wallet.steps as s, i (s.title)}
+            <li>
+              <button type="button" class:on={step === i} aria-pressed={step === i} onclick={() => pick(i)} data-testid="wallet-step-{i}">
+                <i class="no" aria-hidden="true">{i + 1}</i>
+                <b>{s.title}</b><span>{s.text}</span>
+              </button>
+            </li>
+          {/each}
+        </ol>
+        <button type="button" class="replay" onclick={() => pick(0)} data-testid="wallet-replay">↻ {m.wallet.replay}</button>
+        {#key step}
+          <p class="cap" aria-hidden="true"><b>{m.wallet.steps[step]?.title}</b>{m.wallet.steps[step]?.text}</p>
+        {/key}
+      </div>
+
+      <div class="stage">
+        <div class="phone" role="img" aria-label={m.wallet.alt} data-view={view} data-testid="wallet-phone">
+          <IPhone>
+            {#if view === 'add' || view === 'sheet'}
+              <div class="page">
+                <img class="logo" src="/brands/hopsira-logo.svg" alt="" />
+                <p class="h">{m.loyalty.card}</p>
+                <LoyaltyCard {m} filled={5} total={TOTAL} />
+                <span class="addbtn" class:tap={view === 'add'}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Zm2 3v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7h-4a3 3 0 0 1-6 0Z" /></svg>
+                  {m.wallet.add}
+                </span>
+              </div>
+              {#if view === 'sheet'}
+                <div class="dim"></div>
+                <div class="sheet">
+                  <div class="bar"><span>{m.wallet.cancel}</span><b>{m.wallet.sheetAdd}</b></div>
+                  <WalletPass {m} filled={5} total={TOTAL} />
+                </div>
+              {/if}
+            {:else if view === 'reward'}
+              <div class="lock">
+                <p class="date">{m.wallet.lockDate}</p>
+                <p class="clock">14:32</p>
+                <div class="notif">
+                  <img src="/brands/hopsira-mark-reversed.svg" alt="" />
+                  <div><b>Hopsira</b><span>{m.wallet.notif}</span></div>
+                </div>
+              </div>
+            {:else}
+              <div class="wal">
+                <p class="wt">{m.wallet.app}</p>
+                <i class="other a"></i><i class="other b"></i>
+                <div class="in" class:flip={view === 'back'}>
+                  {#key view === 'back'}
+                    <WalletPass {m} {filled} total={TOTAL} back={view === 'back'} />
+                  {/key}
+                </div>
+              </div>
+            {/if}
+          </IPhone>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -100,11 +114,35 @@
 <style>
   .wallet {
     display: grid;
-    grid-template-columns: minmax(280px, 1fr) 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s4);
+    padding: var(--s7) var(--s6) var(--s5);
+    /* Not "hidden": that would stop the phone from sticking. */
+    overflow: clip;
+  }
+  .stick {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: var(--s6);
-    padding: var(--s7) var(--s6);
-    overflow: hidden;
+  }
+  /* Pinned: the scene is several screens tall; steps and phone stay while the page scrolls past. */
+  .scene.pinned {
+    height: calc(100svh + 5 * 55svh);
+  }
+  .pinned .stick {
+    position: sticky;
+    top: 76px;
+    height: calc(100svh - 92px);
+  }
+  .side {
+    display: grid;
+    gap: var(--s3);
+    justify-items: start;
+  }
+  .no,
+  .cap {
+    display: none;
   }
   .txt {
     display: grid;
@@ -175,6 +213,9 @@
   }
   .phone {
     width: min(100%, 340px);
+  }
+  .pinned .phone {
+    width: min(100%, 340px, calc((100svh - 124px) * 0.466));
   }
   .page,
   .wal,
@@ -333,11 +374,77 @@
   }
   @media (max-width: 900px) {
     .wallet {
-      grid-template-columns: 1fr;
-      padding: var(--s6) var(--s4);
+      padding: var(--s6) var(--s4) var(--s4);
     }
-    .phone {
-      width: min(74%, 280px);
+    .stick {
+      gap: var(--s4);
+    }
+  }
+  /* On a phone: the handset, a row of step numbers, and the current step's text. */
+  @media (max-width: 640px) {
+    .stick {
+      grid-template-columns: 1fr;
+      align-content: center;
+      gap: var(--s3);
+    }
+    .stage {
+      order: -1;
+    }
+    .pinned .phone {
+      width: min(68vw, 270px, calc((100svh - 270px) * 0.466));
+    }
+    .side {
+      justify-items: center;
+    }
+    .steps {
+      display: flex;
+      justify-content: center;
+      gap: var(--s2);
+    }
+    .steps button,
+    .steps button.on {
+      padding: 4px;
+      border: 0;
+      background: none;
+    }
+    .steps button b,
+    .steps button.on span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .no {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--stone);
+      color: var(--ink);
+      font-style: normal;
+      font-weight: var(--w-display);
+      transition: background 0.3s;
+    }
+    .on .no {
+      background: var(--orange);
+    }
+    .replay {
+      display: none;
+    }
+    .cap {
+      display: grid;
+      gap: 4px;
+      align-content: start;
+      min-height: 92px;
+      text-align: center;
+      color: var(--grey);
+      font-size: 14px;
+    }
+    .cap b {
+      color: var(--ink);
+      font-size: 18px;
     }
   }
 </style>

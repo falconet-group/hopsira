@@ -6,14 +6,12 @@
 <script lang="ts">
   // The opening. The Hopsira logo writes itself on, in the order of the brand reveal
   // (brand/motion/reveal-cues.json, at about twice the speed): the h stem, its arch, the dot
-  // landing under it, the letters one by one, the dot hopping onto the ı. Then the logo flies
-  // to its place in the header and the page takes over. CSS alone ends it if JavaScript is off.
+  // landing under it, the letters one by one, the dot hopping onto the ı. Then it fades out where
+  // it stands and the page takes over (it no longer flies to the header: founder, 25 Dec 2026).
   import { onMount } from 'svelte';
   import { LOGO_DOT_H, LOGO_DOT_I, LOGO_H_ARCH, LOGO_H_STEM, LOGO_LETTERS, LOGO_STROKE_WIDTH, LOGO_VIEW_BOX } from '$lib/logo-parts';
 
   let gone = $state(played);
-  let root = $state<HTMLElement>();
-  let logo = $state<SVGSVGElement>();
 
   onMount(() => {
     const done = () => {
@@ -22,26 +20,15 @@
       document.documentElement.classList.add('intro-done');
     };
     if (played) return done();
-    const fly = setTimeout(() => {
-      const target = document.querySelector('header .brand svg');
-      if (!target || !logo || !root) return;
-      const from = logo.getBoundingClientRect();
-      const to = target.getBoundingClientRect();
-      logo.style.transform = `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${to.width / from.width})`;
-      root.classList.add('fly');
-    }, 2150);
     const end = setTimeout(done, 3050);
-    return () => {
-      clearTimeout(fly);
-      clearTimeout(end);
-    };
+    return () => clearTimeout(end);
   });
 </script>
 
 {#if !gone}
-  <div class="intro" bind:this={root} aria-hidden="true">
+  <div class="intro" aria-hidden="true">
     <div class="bg"></div>
-    <svg bind:this={logo} viewBox={LOGO_VIEW_BOX} overflow="visible">
+    <svg viewBox={LOGO_VIEW_BOX} overflow="visible">
       <g class="settle">
         <path class="stroke stem" d={LOGO_H_STEM} pathLength="1" stroke-width={LOGO_STROKE_WIDTH} />
         <path class="stroke arch" d={LOGO_H_ARCH} pathLength="1" stroke-width={LOGO_STROKE_WIDTH} />
@@ -73,13 +60,8 @@
   svg {
     position: relative;
     width: min(62vw, 520px);
-    transform-origin: 0 0;
-    /* Without JavaScript the logo simply fades with the background. */
-    animation: leave 0.5s 2.3s ease both;
-  }
-  .intro:global(.fly) svg {
-    animation: none;
-    transition: transform 0.8s cubic-bezier(0.7, 0, 0.15, 1);
+    /* Gone before the background opens, so it never lies over the page's text. */
+    animation: leave 0.25s 2.1s ease both;
   }
   @keyframes leave {
     to {

@@ -86,7 +86,7 @@ test('questions live on their own page, linked from the header', async ({ page }
   await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
 });
 
-test('the Apple Wallet card simulation plays through and can be replayed', async ({ page }) => {
+test('the Apple Wallet card simulation follows the chosen step', async ({ page }) => {
   await page.goto('/');
   const phone = page.getByTestId('wallet-phone');
   await page.getByTestId('wallet-step-2').click();
@@ -96,7 +96,7 @@ test('the Apple Wallet card simulation plays through and can be replayed', async
   await expect(phone).toContainText('6/8');
   await page.getByTestId('wallet-step-4').click();
   await expect(phone).toContainText('Ödülün hazır: 1 içecek bizden');
-  await page.getByTestId('wallet-replay').click();
+  await page.getByTestId('wallet-step-0').click();
   await expect(phone).toHaveAttribute('data-view', 'add');
   await expect(page.getByTestId('wallet-section')).not.toContainText('KFC');
 });
@@ -148,14 +148,35 @@ test('the buzzer light keeps circling even when the device asks for reduced moti
   await expect.poll(angle).not.toBe(first);
 });
 
-test('the Wallet demo plays by itself even when the device asks for reduced motion', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+test('scrolling walks through the Wallet steps while the phone stays on screen', async ({ page }) => {
+  for (const size of [{ width: 412, height: 839 }, { width: 875, height: 897 }, { width: 1440, height: 800 }]) {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    const phone = page.getByTestId('wallet-phone');
+    const scene = page.getByTestId('wallet-scene');
+    await expect(scene).toHaveClass(/pinned/);
+    const tops: number[] = [];
+    for (const [i, view] of ['add', 'sheet', 'wallet', 'stamp', 'reward', 'back'].entries()) {
+      await scene.evaluate((el, n) => {
+        const top = el.getBoundingClientRect().top + scrollY;
+        scrollTo({ top: top + ((n + 0.5) / 6) * ((el as HTMLElement).offsetHeight - innerHeight), behavior: 'instant' });
+      }, i);
+      await expect(phone).toHaveAttribute('data-view', view);
+      const box = (await phone.boundingBox())!;
+      expect(box.y).toBeGreaterThanOrEqual(0);
+      expect(box.y + box.height).toBeLessThanOrEqual(size.height);
+      tops.push(Math.round(box.y));
+    }
+    expect(Math.max(...tops) - Math.min(...tops)).toBeLessThanOrEqual(2);
+  }
+});
+
+test('the opening logo fades where it stands and never flies to the header', async ({ page }) => {
   await page.goto('/');
-  const phone = page.getByTestId('wallet-phone');
-  await expect(phone).toHaveAttribute('data-view', 'sheet', { timeout: 8000 });
-  await expect(phone).toHaveAttribute('data-view', 'wallet', { timeout: 8000 });
-  // Choosing a step still stops it there.
-  await page.getByTestId('wallet-step-3').click();
-  await page.waitForTimeout(4000);
-  await expect(phone).toHaveAttribute('data-view', 'stamp');
+  const logo = page.locator('.intro > svg');
+  const spot = async () => logo.evaluate((e) => (({ x, y, width }) => [x, y, width].map(Math.round).join())(e.getBoundingClientRect()));
+  const first = await spot();
+  await page.waitForTimeout(1700);
+  if (await logo.count()) expect(await spot()).toBe(first);
+  await expect(logo).toHaveCount(0);
 });
