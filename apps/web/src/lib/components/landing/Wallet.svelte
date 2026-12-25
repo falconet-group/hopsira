@@ -308,8 +308,7 @@
     line-height: 1;
   }
   .notif {
-    margin-top: auto;
-    margin-bottom: 14cqw;
+    margin-top: 8cqw;
     width: 100%;
     display: flex;
     gap: 3cqw;

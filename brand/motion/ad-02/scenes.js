@@ -1,13 +1,15 @@
 // Ad 02: window.seek(t) sets every style from t alone (seconds, 0 to 25). 120 BPM, a beat every 0.5 s.
 // The phone shows real captures of the running site (assets/screens, assets/sl); the Wallet screens are
-// captures of the landing page's simulation. Nothing on a screen is drawn here except the orange outline.
+// captures of the landing page's simulation. Nothing on a screen is drawn here except the orange outline and the brief darkening of a pressed button.
 const DUR = 25, LK = 800 / 3416.05, LX = 140, LY = 780;
 const HD = { x: LX + 473.95 * LK, y: LY + 750 * LK }, LR = 74.6 * LK;
 const SX = 240, SY = 458, TOP = 56;                               // the screen on the page; real pages sit under the island
 const S = (x, y, top = TOP) => ({ x: SX + x, y: SY + y + top });
 const KP = 600 / 390, KH = 600 / 752;                             // page px and games-capture px to film px
 const HOME = { x: 540, y: 392 };
-const TAPS = [2.75, 3.0, 3.6, 3.85, 4.6, 7.0, 10.0, 10.55, 15.5, 17.0, 18.0];
+const PRESS = [                                                   // [time, x, y, w, h, radius, colour] on the screen
+  [4.6, 62, 724, 476, 92, 28], [7.0, 25, 912, 550, 147, 34], [10.1, 185, 495, 147, 70, 35], [15.5, 37, 1058, 526, 99, 50],
+  [17.0, 38, 622, 524, 89, 18, '#fff'], [18.0, 500, 92, 76, 46, 12]];
 const ENTRY = [], GAME = [], WAL = {};
 let lts = [], arcs = [];
 
@@ -23,27 +25,7 @@ function init() {
   const P = (x, y, top) => S(x, y, top);
   const h = (t, p, r, d, hh) => HOPS.push({ t, x: p.x, y: p.y, r, d, h: hh });
   h(0, { x: 540, y: 1110 }, 40, 0, 0);
-  h(2.0, HOME, 22, 0.42, 200);
-  h(2.5, P(300, 238.6 * KP), 22, 0.4, 150);                       // the number field
-  h(3.5, P(300, 379 * KP), 22, 0.36, 110);                        // the check-code field
-  h(4.5, P(300, 464.4 * KP), 22, 0.36, 100);                      // "Takip et"
-  h(5.0, HOME, 22, 0.36, 60);
-  h(5.55, P(300, 860), 22, 0.4, 160);
-  h(6.3, P(300, 480), 22, 0.7, 0);                                // drag the page up
-  h(6.8, P(300, (1033.6 - 430) * KP), 22, 0.34, 120);             // "Oyunlar"
-  h(7.55, P(300, 900), 22, 0.4, 150);
-  h(8.6, P(300, 420), 22, 1.0, 0);                                // drag through the list of games
-  h(9.5, P(300, 900), 22, 0.6, 0);                                // and back to the top
-  h(9.9, P(259, 464), 22, 0.34, 130);                             // "Oyna" on Snakes and Ladders
-  h(10.5, P(455 * KH, 1051 * KH + 14), 22, 0.34, 120);            // "Zarı at"
-  h(11.1, HOME, 22, 0.44, 120);
-  h(15.3, P(314, 1108, 0), 22, 0.5, 220);                         // "Geliyorum"
-  h(16.0, HOME, 22, 0.4, 100);
-  h(16.75, P(300, 668, 0), 22, 0.42, 180);                        // "Apple Wallet'a ekle"
-  h(17.75, P(538, 114, 0), 22, 0.42, 160);                        // "Ekle"
-  h(19.0, P(244, 581, 0), 26, 0.5, 200);                          // into the sixth stamp
-  h(21.3, P(86, 1159, 0), 14, 0, 0);                              // out of the notification
-  h(21.75, { x: 540, y: 1107 }, 22, 0.4, 140);
+  h(21.6, { x: 540, y: 1107 }, 22, 0, 0);                        // back where the phone folds away
   h(22.5, HD, LR, 0.5, 280);
   return Promise.all(jobs);
 }
@@ -106,17 +88,18 @@ function text(t) {
   revT($('claims'), t, T + 0.75, 1e9, 0.32); revT($('soon'), t, T + 1.25, 1e9, 0.32);
 }
 
+// The dot only opens and closes the film. Nothing hovers over the phone: the screen reacts on its own,
+// and a button darkens for a moment before the page answers, as it does under a real finger.
 function dot(t) {
-  const o = dotAt(t);
-  let press = 1;
-  for (const tp of TAPS) if (t >= tp) press = Math.min(press, 1 - 0.3 * Math.exp(-(t - tp) * 20) * Math.cos((t - tp) * 30));
-  if (!o.air) { o.sx *= press; o.sy *= press; }
+  const o = dotAt(t), k = t < 2 ? 1 - ei(nm(t, 1.3, 1.55)) : eo(nm(t, 21.68, 21.8));
+  o.sx *= k; o.sy *= k;
   drawDot(o, '#FF5A20');
-  show($('dot'), !(t >= 19.0 && t < 21.3));
-  const tp = [...TAPS].reverse().find(x => t >= x), ring = $('tap'), p = tp == null ? 1 : nm(t, tp, tp + 0.3), e = eo(p);
-  show(ring, p < 1 && !o.air);
-  const R = o.r + 54 * e; ring.style.width = ring.style.height = R * 2 + 'px'; ring.style.borderWidth = 8 * (1 - e) + 'px';
-  ring.style.transform = `translate(${o.x - R}px,${o.y - R}px)`;
+  show($('dot'), k > 0.001);
+  const pr = $('press'), hit = PRESS.find(q => t >= q[0] - 0.2 && t < q[0]);
+  show(pr, !!hit); if (!hit) return;
+  const [tp, x, y, w, hh, r, c] = hit; pr.style.background = c || '#000';
+  pr.style.left = x + 'px'; pr.style.top = y + 'px'; pr.style.width = w + 'px'; pr.style.height = hh + 'px';
+  pr.style.borderRadius = r + 'px'; pr.style.opacity = 0.22 * eo(nm(t, tp - 0.2, tp - 0.12));
 }
 
 window.seek = t => { t = cl(t, 0, DUR - 1e-4); screens(t); phone(t); text(t); dot(t); };

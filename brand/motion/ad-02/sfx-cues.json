@@ -42,20 +42,6 @@
    "anchor": "start"
   },
   {
-   "t": 2.0,
-   "label": "dot lands above the phone",
-   "file": "D:/hopsira/brand/motion/sfx_clips/pop_2.wav",
-   "role": "pop",
-   "gain_db": -8
-  },
-  {
-   "t": 2.5,
-   "label": "dot lands on the number field",
-   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/bubble.wav",
-   "role": "pop",
-   "gain_db": -9
-  },
-  {
    "t": 2.75,
    "label": "4",
    "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/key.wav",
@@ -69,14 +55,6 @@
    "role": "click",
    "gain_db": -6,
    "pitch": 1
-  },
-  {
-   "t": 3.5,
-   "label": "dot lands on the code field",
-   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/bubble.wav",
-   "role": "pop",
-   "gain_db": -10,
-   "pitch": 2
   },
   {
    "t": 3.6,
@@ -94,13 +72,6 @@
    "gain_db": -6
   },
   {
-   "t": 4.5,
-   "label": "dot lands on Takip et",
-   "file": "D:/hopsira/brand/motion/sfx_clips/pop_1.wav",
-   "role": "pop",
-   "gain_db": -8
-  },
-  {
    "t": 4.6,
    "label": "tap Takip et",
    "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/key_enter.wav",
@@ -116,13 +87,6 @@
    "anchor": "start"
   },
   {
-   "t": 5.55,
-   "label": "dot lands on the page",
-   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/bubble.wav",
-   "role": "pop",
-   "gain_db": -10
-  },
-  {
    "t": 5.6,
    "label": "page scrolls",
    "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/paper_slide.wav",
@@ -130,13 +94,6 @@
    "gain_db": -10,
    "anchor": "start",
    "max_dur": 0.7
-  },
-  {
-   "t": 6.8,
-   "label": "dot lands on the games card",
-   "file": "D:/hopsira/brand/motion/sfx_clips/pop_2.wav",
-   "role": "pop",
-   "gain_db": -8
   },
   {
    "t": 7.0,
@@ -153,13 +110,6 @@
    "gain_db": -11,
    "anchor": "start",
    "pitch": 2
-  },
-  {
-   "t": 7.55,
-   "label": "dot lands on the list",
-   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/bubble.wav",
-   "role": "pop",
-   "gain_db": -10
   },
   {
    "t": 7.6,
@@ -188,14 +138,7 @@
    "gain_db": -6
   },
   {
-   "t": 9.9,
-   "label": "dot lands on Oyna",
-   "file": "D:/hopsira/brand/motion/sfx_clips/pop_1.wav",
-   "role": "pop",
-   "gain_db": -8
-  },
-  {
-   "t": 10.0,
+   "t": 10.1,
    "label": "tap Oyna",
    "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/click.wav",
    "role": "click",
@@ -209,13 +152,6 @@
    "gain_db": -11,
    "anchor": "start",
    "pitch": -2
-  },
-  {
-   "t": 10.5,
-   "label": "dot lands on the dice button",
-   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/bubble.wav",
-   "role": "pop",
-   "gain_db": -10
   },
   {
    "t": 10.55,
@@ -238,13 +174,6 @@
    "role": "pop",
    "gain_db": -12,
    "pitch": 3
-  },
-  {
-   "t": 11.1,
-   "label": "dot back above the phone",
-   "file": "D:/hopsira/brand/motion/sfx_clips/pop_2.wav",
-   "role": "pop",
-   "gain_db": -10
   },
   {
    "t": 11.2,
@@ -332,13 +261,6 @@
    "gain_db": -17
   },
   {
-   "t": 15.3,
-   "label": "dot lands on Geliyorum",
-   "file": "D:/hopsira/brand/motion/sfx_clips/pop_1.wav",
-   "role": "pop",
-   "gain_db": -8
-  },
-  {
    "t": 15.5,
    "label": "tap Geliyorum",
    "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/click.wav",
@@ -354,20 +276,6 @@
    "anchor": "start"
   },
   {
-   "t": 16.0,
-   "label": "dot above the phone",
-   "file": "D:/hopsira/brand/motion/sfx_clips/pop_2.wav",
-   "role": "pop",
-   "gain_db": -10
-  },
-  {
-   "t": 16.75,
-   "label": "dot lands on the Wallet button",
-   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/bubble.wav",
-   "role": "pop",
-   "gain_db": -9
-  },
-  {
    "t": 17.0,
    "label": "tap add to Wallet",
    "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/click.wav",
@@ -381,14 +289,6 @@
    "role": "whoosh",
    "gain_db": -10,
    "anchor": "start"
-  },
-  {
-   "t": 17.75,
-   "label": "dot lands on Ekle",
-   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/bubble.wav",
-   "role": "pop",
-   "gain_db": -9,
-   "pitch": 2
   },
   {
    "t": 18.0,
@@ -408,7 +308,7 @@
   },
   {
    "t": 19.0,
-   "label": "the dot becomes the sixth stamp",
+   "label": "sixth stamp arrives",
    "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/glass_ding.wav",
    "role": "chime",
    "gain_db": -8
@@ -438,15 +338,8 @@
    "pitch": 3
   },
   {
-   "t": 21.3,
-   "label": "dot pops out of the notification",
-   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/mouth.wav",
-   "role": "pop",
-   "gain_db": -8
-  },
-  {
    "t": 21.45,
-   "label": "phone folds into the dot",
+   "label": "phone folds away",
    "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/whoosh_swipe.wav",
    "role": "whoosh",
    "gain_db": -8,

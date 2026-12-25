@@ -1,15 +1,15 @@
 # Ad 02: the whole visit on one phone
 
 A 25-second vertical film (1080x1920, 60 fps) in the style of `intro-01`: Paper, Ink, Hop Orange, Manrope,
-120 BPM, and the orange dot as the guest's finger. Made for the founders to show in person to café and
+120 BPM, and nothing hovering over the phone: the screen reacts on its own and a button darkens when pressed (the orange dot only opens and closes the film). Made for the founders to show in person to café and
 restaurant owners. No KFC or other venue brand: every screen is Hopsira's own.
 
 Storyboard (seconds):
 0 "Sen otur, telefonun seni çağırsın." · 2 number entry: 42 and the check code, "Takip et" ·
 4.6 waiting page, scrolled to the games card · 7 games list, scrolled through, Snakes and Ladders opened ·
 10.1 a real roll: 3, up the ladder to 22 · 13.5 "Hop! Sıran geldi." takes over, phone buzzes ·
-15.5 stamp card, "Apple Wallet'a ekle" · 17 pass sheet, "Ekle" · 18 card in the wallet, the dot becomes the
-sixth stamp · 20.25 "Ödülün hazır" on the lock screen · 21.75 phone folds into the dot · 22.5 logo, claims,
+15.5 stamp card, "Apple Wallet'a ekle" · 17 pass sheet, "Ekle" · 18 card in the wallet, the sixth stamp
+arrives · 20.25 "Ödülün hazır" on the lock screen (notification under the clock) · 21.75 phone folds into the dot · 22.5 logo, claims,
 "çok yakında".
 
 What is real and what is not:
