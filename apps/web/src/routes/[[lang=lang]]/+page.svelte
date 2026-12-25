@@ -18,7 +18,7 @@
   import Story from '$lib/components/landing/Story.svelte';
   import Cursor from '$lib/components/landing/Cursor.svelte';
   import Ticker from '$lib/components/landing/Ticker.svelte';
-  import { reveal } from '$lib/motion';
+  import { restOffscreen, reveal } from '$lib/motion';
   import { scrub, startSmoothScroll } from '$lib/scroll';
   import { homeHref } from '$lib/i18n';
 
@@ -65,7 +65,7 @@
 <div class="frame">
 <SiteHeader {m} {locale} />
 
-<main id="main">
+<main id="main" use:restOffscreen={':scope > section, :scope > .sheet > *'}>
   <Hero {m} {locale} />
 
   <!-- Everything after the hero rides on one sheet that slides up over it. -->

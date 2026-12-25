@@ -7,7 +7,7 @@
   import GameArt from '$lib/games/components/GameArt.svelte';
   import { isPlayable } from '$lib/games/registry';
   import { getSession } from '$lib/games/session.svelte';
-  import { GAMES } from '@hopsira/games';
+  import { GAMES } from '@hopsira/games/registry';
   import { homeHref } from '$lib/i18n';
 
   const s = getSession();
@@ -109,6 +109,7 @@
     padding-block: 9px;
   }
   .page {
+    min-height: 100vh;
     min-height: 100dvh;
     display: grid;
     grid-template-rows: auto 1fr auto;

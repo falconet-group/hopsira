@@ -1,6 +1,7 @@
 // The game list. One entry per game; the web app adds how to load each one, the server adds
 // the rules of the two-player games. Adding a game = one entry here + one folder per side.
-import { z } from 'zod';
+// No imports on purpose: every page of the web app reads this list ('@hopsira/games/registry'),
+// so it must not drag the validation library into the browser.
 
 export const GAME_KEYS = [
   'snake-and-ladders',
@@ -13,8 +14,7 @@ export const GAME_KEYS = [
   'minesweeper',
 ] as const;
 
-export const GameKey = z.enum(GAME_KEYS);
-export type GameKey = z.infer<typeof GameKey>;
+export type GameKey = (typeof GAME_KEYS)[number];
 
 /** versus: two players over the network, server decides. solo: runs only on the phone. */
 export type GameMode = 'versus' | 'solo';
@@ -41,7 +41,7 @@ export const GAMES: readonly GameMeta[] = [
   { key: 'minesweeper', mode: 'solo', availability: 'playable', phase: 4 },
 ];
 
-export const isGameKey = (v: unknown): v is GameKey => GameKey.safeParse(v).success;
+export const isGameKey = (v: unknown): v is GameKey => typeof v === 'string' && (GAME_KEYS as readonly string[]).includes(v);
 
 export function gameMeta(key: GameKey): GameMeta {
   const meta = GAMES.find((g) => g.key === key);

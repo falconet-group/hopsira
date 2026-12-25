@@ -1,4 +1,5 @@
-import { LOCALES, type Locale } from '@hopsira/contracts';
+import type { Locale } from '@hopsira/contracts';
+import { LOCALES } from '@hopsira/contracts/constants';
 import type { Messages } from './tr.ts';
 
 export { LOCALES, type Locale, type Messages };

@@ -1,7 +1,8 @@
 // How the web app loads each game. Every game is its own chunk, fetched only when the guest
 // opens it (spec 11 §1). Games not listed here show as "Yakında" in the library.
 import type { Component } from 'svelte';
-import { GAMES, type AiLevel, type GameKey, type GameMeta } from '@hopsira/games';
+import type { AiLevel } from '@hopsira/games';
+import { GAMES, type GameKey, type GameMeta } from '@hopsira/games/registry';
 import type { Thinker } from './local-room.svelte';
 import type { SoloGameProps, VersusGameProps } from './types';
 

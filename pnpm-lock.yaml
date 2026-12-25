@@ -60,9 +60,6 @@ importers:
 
   apps/web:
     dependencies:
-      '@fontsource/barlow-condensed':
-        specifier: ^5.3.1
-        version: 5.3.1
       '@hopsira/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
@@ -914,9 +911,6 @@ packages:
 
   '@fastify/proxy-addr@5.1.3':
     resolution: {integrity: sha512-ptgIgB+abBNTs5lsKNvFaKMCauPaTOE6ZIjxJr3FxCLehmYQQKYGg4srwwNICR9QQlFrYw59jWAo+i9GalVCaw==}
-
-  '@fontsource/barlow-condensed@5.3.1':
-    resolution: {integrity: sha512-SEowCWoitdlMlYn4zSME7DcmpLwU5KFOnoyetqwJ7FowreqvUlBVIF1vD4csKU8zEcRMOlcE8yBmf0nuJKXBrg==}
 
   '@formatjs/ecma402-abstract@2.3.6':
     resolution: {integrity: sha512-HJnTFeRM2kVFVr5gr5kH1XP6K0JcJtE7Lzvtr3FS/so5f1kpsqqqxy5JF+FRaO6H2qmcMfAUIox7AJteieRtVw==}
@@ -3236,8 +3230,6 @@ snapshots:
     dependencies:
       '@fastify/forwarded': 3.1.2
       ipaddr.js: 2.5.0
-
-  '@fontsource/barlow-condensed@5.3.1': {}
 
   '@formatjs/ecma402-abstract@2.3.6':
     dependencies:

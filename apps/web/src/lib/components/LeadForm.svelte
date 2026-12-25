@@ -1,6 +1,7 @@
 <script lang="ts">
   // Demo request with a KVKK notice and the consent version stored with the lead (spec 01 W-4).
-  import { LEAD_CONSENT_VERSION, type Locale } from '@hopsira/contracts';
+  import type { Locale } from '@hopsira/contracts';
+  import { LEAD_CONSENT_VERSION } from '@hopsira/contracts/constants';
   import type { Messages } from '@hopsira/i18n';
   import { docHref } from '$lib/i18n';
 

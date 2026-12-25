@@ -116,6 +116,7 @@
 
 <style>
   .panel {
+    min-height: 100vh;
     min-height: 100dvh;
     display: grid;
     align-content: start;

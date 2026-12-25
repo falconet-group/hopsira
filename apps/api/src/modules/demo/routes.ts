@@ -58,11 +58,18 @@ export async function demoRoutes(app: FastifyInstance, { demo, bus, limiter, con
 
   for (const role of ['guest', 'staff'] as const) {
     app.get(`/public/demo/${role}/:token`, async (req, reply) => {
-      const { token, row } = await load(role, req);
       reply.header('cache-control', 'no-store');
-      const state = demo.toState(row, role === 'staff');
-      if (role === 'guest' && !(await demo.findGuest(token)).verified) return { ...state, reduced: true };
-      return state;
+      if (role === 'guest') {
+        // One lookup answers both "which order" and "is this a number-only session": this is the
+        // call every waiting phone repeats when it reconnects or falls back to polling.
+        const { token } = TokenParams.parse(req.params);
+        if (!isTokenShape(token)) throw new DemoError('not_found', 404);
+        const { row, verified } = await demo.findGuest(token);
+        const state = demo.toState(row);
+        return verified ? state : { ...state, reduced: true };
+      }
+      const { row } = await load(role, req);
+      return demo.toState(row, true);
     });
 
     app.get(`/public/demo/${role}/:token/stream`, async (req, reply) => {

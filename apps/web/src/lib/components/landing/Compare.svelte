@@ -9,12 +9,16 @@
 <div class="compare" data-testid="compare">
   <div class="col buzzer">
     <div class="head">
-      <svg class="device" viewBox="0 0 54 54" aria-hidden="true">
-        <rect width="54" height="54" rx="14" />
-        <circle class="ring" cx="27" cy="27" r="18" />
-        <text class="no" x="27" y="32.5">42</text>
-        <circle class="led" cx="27" cy="9" r="4" />
-      </svg>
+      <!-- The light is its own layer on top: turning a shape inside an SVG makes the browser lay the
+           page out again on every frame, turning a whole layer does not. -->
+      <span class="device" aria-hidden="true">
+        <svg viewBox="0 0 54 54">
+          <rect width="54" height="54" rx="14" />
+          <circle class="ring" cx="27" cy="27" r="18" />
+          <text class="no" x="27" y="32.5">42</text>
+        </svg>
+        <svg class="led" viewBox="0 0 54 54"><circle cx="27" cy="9" r="4" /></svg>
+      </span>
       <h3>{m.why.pagerTitle}</h3>
       <span class="stamp">{m.why.stamp}</span>
     </div>
@@ -93,6 +97,16 @@
     flex: none;
     height: 60px;
   }
+  .device {
+    position: relative;
+    width: 60px;
+  }
+  .device svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
   .device rect {
     fill: #24242b;
   }
@@ -104,7 +118,6 @@
   .led {
     fill: #ff3b30;
     /* The red light runs around the number, for everyone (founders' decision, see docs/STATUS.md). */
-    transform-origin: 27px 27px;
     animation: led 2.4s linear infinite;
   }
   @keyframes led {
@@ -173,6 +186,7 @@
     stroke-linejoin: round;
   }
   .buzzer .mark circle {
+    fill: #f5e2e0; /* the same tint, for browsers without color-mix */
     fill: color-mix(in srgb, var(--danger) 13%, var(--white));
   }
   .buzzer .mark path {

@@ -92,6 +92,7 @@
     letter-spacing: 0;
   }
   .gate {
+    min-height: 100vh;
     min-height: 100dvh;
     display: grid;
     place-content: center;

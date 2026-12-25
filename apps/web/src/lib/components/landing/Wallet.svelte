@@ -128,11 +128,13 @@
   }
   /* Pinned: the scene is several screens tall; steps and phone stay while the page scrolls past. */
   .scene.pinned {
+    height: calc(100vh + 5 * 55vh);
     height: calc(100svh + 5 * 55svh);
   }
   .pinned .stick {
     position: sticky;
     top: 76px;
+    height: calc(100vh - 92px);
     height: calc(100svh - 92px);
   }
   .side {
@@ -215,6 +217,7 @@
     width: min(100%, 340px);
   }
   .pinned .phone {
+    width: min(100%, 340px, calc((100vh - 124px) * 0.466));
     width: min(100%, 340px, calc((100svh - 124px) * 0.466));
   }
   .page,
@@ -391,6 +394,7 @@
       order: -1;
     }
     .pinned .phone {
+      width: min(68vw, 270px, calc((100vh - 270px) * 0.466));
       width: min(68vw, 270px, calc((100svh - 270px) * 0.466));
     }
     .side {
