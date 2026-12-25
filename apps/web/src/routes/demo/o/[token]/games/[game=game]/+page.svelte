@@ -2,7 +2,7 @@
   // Game launcher: the order bar on top, then the game. Two-player games go through the shared
   // lobby and room host; solo games run on the phone in the solo host.
   import { page } from '$app/state';
-  import { gameMeta, type GameKey } from '@hopsira/games';
+  import { gameMeta, type GameKey } from '@hopsira/games/registry';
   import OrderBar from '$lib/games/components/OrderBar.svelte';
   import SoloHost from '$lib/games/components/SoloHost.svelte';
   import VersusHost from '$lib/games/components/VersusHost.svelte';

@@ -1,7 +1,7 @@
 // What travels between the phone and the server for two-player games (docs/games/multiplayer-system.md).
 // Requests go as HTTP POSTs; room updates arrive over Server-Sent Events as `room.state`.
 import { z } from 'zod';
-import { GameKey } from './registry.ts';
+import { GAME_KEYS, type GameKey } from './registry.ts';
 import type { Seat } from './rules/types.ts';
 
 /** waiting: one player, looking for the second. playing: a round is on. finished: round over,
@@ -67,15 +67,16 @@ export interface RoomView<S = unknown> {
 
 export const ROOM_EVENT = 'room.state';
 
-export const MatchRequest = z.object({ game: GameKey }).strict();
-export const CreateRoomRequest = z.object({ game: GameKey }).strict();
+const GameKeySchema = z.enum(GAME_KEYS);
+export const MatchRequest = z.object({ game: GameKeySchema }).strict();
+export const CreateRoomRequest = z.object({ game: GameKeySchema }).strict();
 export const JoinRoomRequest = z.object({ code: z.string().regex(/^\d{4}$/) }).strict();
 export const MoveRequest = z.object({ seq: z.number().int().min(0), move: z.unknown() }).strict();
 
 /** A finished solo game. Scores come from the phone, so the server stores them as unverified. */
 export const ScoreRequest = z
   .object({
-    game: GameKey,
+    game: GameKeySchema,
     score: z.number().int().min(0).max(10_000_000),
     durationMs: z.number().int().min(0).max(86_400_000),
     variant: z.string().max(24).regex(/^[a-z0-9-]*$/).default(''),

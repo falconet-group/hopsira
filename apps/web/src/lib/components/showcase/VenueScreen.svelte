@@ -45,8 +45,9 @@
       </div>
       <p class="h">{m.screen.preparing}<span class="dots"><i></i><i></i><i></i></span></p>
       <div class="ring">
+        <!-- The turning dashes are a layer of their own, so only that layer moves (no layout per frame). -->
+        <svg class="dashes" viewBox="0 0 100 100"><circle class="dash" cx="50" cy="50" r="47" /></svg>
         <svg viewBox="0 0 100 100">
-          <circle class="dash" cx="50" cy="50" r="47" />
           <circle class="track" cx="50" cy="50" r="41" />
           <circle class="prog" cx="50" cy="50" r="41" pathLength="100" stroke-dasharray="{progress * 100} 100" />
         </svg>
@@ -252,12 +253,13 @@
     stroke-width: 0.9;
     stroke-dasharray: 5 4;
     opacity: 0.5;
-    transform-origin: center;
+  }
+  .dashes {
     animation: spin 40s linear infinite;
   }
   @keyframes spin {
     to {
-      rotate: 360deg;
+      rotate: 270deg;
     }
   }
   .track {

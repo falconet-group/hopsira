@@ -145,11 +145,13 @@
 
   /* Pinned: the scene is four screens tall and its content sticks while the steps pass. */
   .scene.pinned {
+    height: calc(100vh + 3 * 70vh);
     height: calc(100svh + 3 * 70svh);
   }
   .pinned .stick {
     position: sticky;
     top: 76px;
+    height: calc(100vh - 92px);
     height: calc(100svh - 92px);
     display: grid;
     grid-template-rows: 1fr auto;
@@ -239,6 +241,7 @@
     width: min(100%, 300px);
   }
   .pinned .phone {
+    width: min(300px, calc((100vh - 190px) * 0.466));
     width: min(300px, calc((100svh - 190px) * 0.466));
   }
   .cap {
@@ -294,6 +297,7 @@
       gap: var(--s3);
     }
     .pinned .phone {
+      width: min(62vw, 260px, calc((100vh - 330px) * 0.466));
       width: min(62vw, 260px, calc((100svh - 330px) * 0.466));
     }
     .pinned ol {

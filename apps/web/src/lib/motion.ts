@@ -114,3 +114,53 @@ export function tilt(node: HTMLElement, opts: { max?: number } = {}) {
     },
   };
 }
+
+/** Rests the endless animations (floating tiles, pulsing rings, the ticker) of every block that
+ *  is off screen, and starts them again just before it scrolls back. Nothing changes on screen;
+ *  a phone stops redrawing sections nobody is looking at. One-off entrances are left alone. */
+export function restOffscreen(root: HTMLElement, selector: string) {
+  if (typeof IntersectionObserver === 'undefined' || typeof root.getAnimations !== 'function') return;
+  const held = new Map<Element, Set<Animation>>();
+  const endless = (a: Animation) => a.effect?.getComputedTiming().iterations === Infinity;
+  const rest = (block: Element) => {
+    const set = held.get(block);
+    if (!set) return;
+    for (const a of block.getAnimations({ subtree: true })) {
+      if (a.playState === 'running' && endless(a)) {
+        a.pause();
+        set.add(a);
+      }
+    }
+  };
+  const wake = (block: Element) => {
+    for (const a of held.get(block) ?? []) if (a.playState === 'paused') a.play();
+    held.delete(block);
+  };
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) wake(e.target);
+        else {
+          if (!held.has(e.target)) held.set(e.target, new Set());
+          rest(e.target);
+        }
+      }
+    },
+    { rootMargin: '240px 0px' },
+  );
+  const blocks = [...root.querySelectorAll(selector)];
+  // A block that changes its picture by timer starts new animations while it is away.
+  const onStart = (e: Event) => {
+    const block = blocks.find((b) => b.contains(e.target as Node));
+    if (block && held.has(block)) rest(block);
+  };
+  root.addEventListener('animationstart', onStart);
+  for (const b of blocks) io.observe(b);
+  return {
+    destroy() {
+      io.disconnect();
+      root.removeEventListener('animationstart', onStart);
+      for (const b of [...held.keys()]) wake(b);
+    },
+  };
+}

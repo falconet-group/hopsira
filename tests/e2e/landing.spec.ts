@@ -145,6 +145,8 @@ test('the buzzer light keeps circling even when the device asks for reduced moti
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/en');
   const led = page.getByTestId('compare').locator('.led');
+  // Endless animations rest while their section is off screen, so bring it into view first.
+  await led.scrollIntoViewIfNeeded();
   const angle = () => led.evaluate((e) => getComputedStyle(e).transform);
   const first = await angle();
   expect(first).toContain('matrix');

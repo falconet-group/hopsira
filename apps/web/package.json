@@ -11,7 +11,6 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
-    "@fontsource/barlow-condensed": "^5.3.1",
     "@hopsira/contracts": "workspace:*",
     "@hopsira/games": "workspace:*",
     "@hopsira/i18n": "workspace:*",
