@@ -39,7 +39,6 @@ for (const L of LANGS) {
   const list = staff.locator('ul.orders'); await list.scrollIntoViewIfNeeded();
   const rel = async loc => { const a = await loc.boundingBox(), c = await list.boundingBox(); return { x: a.x - c.x, y: a.y - c.y, w: a.width, h: a.height }; };
   const meta = { list: await list.boundingBox(), row: await rel(row), readyBtn: await rel(row.getByTestId('counter-ready')) };
-  await list.screenshot({ path: `${O}/counter_wait.png` });
 
   const g = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: LOC[L] })).newPage();
   const left = new Set();
@@ -73,7 +72,7 @@ for (const L of LANGS) {
   // The takeover flashes between orange and white: wait for the orange phase so every language shows the same screen.
   await g.waitForFunction(() => getComputedStyle(document.querySelector('[role=alertdialog]')).backgroundColor.replace(/\s/g, '').startsWith('rgb(255,90,32'), null, { timeout: 5000, polling: 40 }).catch(() => console.log('ready: orange phase not seen'));
   await shot('ready');
-  await staff.waitForTimeout(400); await list.screenshot({ path: `${O}/counter_ready.png` });
+  await staff.waitForTimeout(400);
   await row.getByTestId('counter-done').click();
   await g.getByTestId('thanks').waitFor({ timeout: 8000 }); await g.waitForTimeout(900);
   await shot('thanks');

@@ -4,7 +4,9 @@ const LANG = new URLSearchParams(location.search).get('lang') || 'tr';
 const L = COPY[LANG], C = L.cue, M = META[LANG], A = `assets/${LANG}/`, RTL = L.dir === 'rtl';
 const DUR = +(C.end + 1.8).toFixed(2);
 const NAVY = '#14143C', OR = '#FF5A20', PAP = '#F7F6F2';
-const KP = 600 / 390, TOP = 56, TK = 752 / 480, ROW = M.row.h * TK;    // page px to phone-screen px; counter list px to tablet px
+const KP = 600 / 390, TOP = 56;                                   // page px to phone-screen px
+// The counter tablet shows the real cashier panel in dark mode (capture-kasa.mjs). It has Turkish and English only: the Arabic cut uses the English one.
+const KL = KASA[LANG] ? LANG : 'en', KA = `assets/${KL}/`, K = KASA[KL], KS = 840 / K.view.width;   // panel page px to tablet-screen px
 const FLIP = C.meet2 + 1.0;                                       // the buzzer turns into the phone
 const GAMEPLAY = LANG === 'tr';                                   // the recorded game is in Turkish, so only the Turkish cut enters it
 let lts = [], arcs = [], pend = [];
@@ -54,7 +56,7 @@ function init() {
   });
   const jobs = [];
   for (const [id, f] of [['sWait', 'wait_full'], ['sHub', 'hub'], ['sReady', 'ready'], ['sThanks', 'thanks']]) { $(id).src = A + f + '.png'; jobs.push($(id).decode().catch(() => 0)); }
-  for (const f of ['entry_0', 'entry_1', 'entry_2', 'entry_3', 'counter_wait', 'counter_ready']) { const i = new Image(); i.src = A + f + '.png'; jobs.push(i.decode().catch(() => 0)); }
+  for (const f of ['entry_0', 'entry_1', 'entry_2', 'entry_3', 'kasa_before', 'kasa_new', 'kasa_ready']) { const i = new Image(); i.src = (f[0] === 'k' ? KA : A) + f + '.png'; jobs.push(i.decode().catch(() => 0)); }
   return Promise.all(jobs);
 }
 
@@ -111,38 +113,43 @@ function brand(t) {
   }
 }
 
-// The till printer (drawn) prints the receipt; the order number lands on the counter screen (a real capture of the order list).
+// The till printer (drawn) prints the receipt; the order number lands on the cashier panel (real captures: before the order and with it).
 function printer(t) {
   const on = t >= C.print - 0.02 && t < C.scan + 0.2, out = 1500 * ei(nm(t, C.scan - 0.22, C.scan + 0.12));
   for (const id of ['prn', 'rcClip']) disp($(id), on);
   const pr = crit(t - C.print, 16), u = nm(t, C.print + 0.3, C.print + 1.7) * 7, st = Math.floor(u) + eo(cl((u % 1) * 2.4));
   tf($('prn'), 0, -out - 700 * (1 - pr)); $('prnL').style.opacity = Math.sin(t * 2 * Math.PI * 4) > 0 ? 1 : 0.3;
   tf($('rcClip'), 0, -out); tf($('rc'), 0, -400 + 400 * Math.min(1, st / 7));
-  const land = C.lands + 0.5, cx = 540 + (20 + TX + (RTL ? 455 : 25) * TK - 440) * 0.92, ty = 850 + (20 + TY + 31.5 * TK) * 0.92;      // the chip flies from the receipt to the list's top row
+  // the chip flies from the receipt to where the new order's number appears on the panel (the tablet is at 0.92 here)
+  const land = C.lands + 0.5, cx = 540 + (20 + (K.num.x + K.num.w / 2) * KS - 440) * 0.92, ty = 850 + (20 + (K.num.y + K.num.h / 2) * KS) * 0.92;
   const ch = $('chip'), fly = eio(nm(t, C.lands + 0.12, land));
   show(ch, on && t >= C.lands + 0.12 && t < land + 0.02);
-  tf(ch, lerp(540, cx, fly) - 95, lerp(718, ty, fly) - 65 - 170 * Math.sin(fly * Math.PI), 1 - 0.25 * fly, -8 * Math.sin(fly * Math.PI));
+  tf(ch, lerp(540, cx, fly) - 95, lerp(718, ty, fly) - 65 - 170 * Math.sin(fly * Math.PI), 1 - 0.6 * fly, -8 * Math.sin(fly * Math.PI));
   const ok = $('okb'), k = crit(t - C.nobody - 0.1, 18); show(ok, on && t >= C.nobody + 0.1);
   tf(ok, (RTL ? 60 : 890), 800 - out, k, -30 * (1 - k));
 }
-// The list capture is 480 px wide with a row every 102.6 px (a hairline above each row; the first is cropped). It sits inside the screen with a margin.
-const TX = 44, TY = 16, CROP = 3, PITCH = 102.6 * TK;
+// After "Ready" the order moves to the panel's lower list, so the page is scrolled until that tile is fully in view.
+const SCROLL = Math.max(0, (K.readyTile.y + K.readyTile.h + 18) * KS - 520);
 function tablet(t) {
   const el = $('tab'), s3 = t < C.scan + 0.2, tap = C.taps + 0.55;
-  let y, off = 0;
+  let y;
   if (s3) y = 850 + 1300 * (1 - eo(nm(t, C.print + 0.7, C.print + 1.2))) + 1500 * ei(nm(t, C.scan - 0.22, C.scan + 0.12));
-  else y = 250 - 1000 * (1 - eo(nm(t, C.up, C.up + 0.45))) - 1000 * ei(nm(t, C.phone - 0.12, C.phone + 0.25));
-  const on = s3 ? t >= C.print + 0.7 : t >= C.up && t < C.phone + 0.25; disp(el, on); if (!on) return;
+  else y = 250 - 1000 * (1 - eo(nm(t, C.up, C.up + 0.45))) - 1000 * ei(nm(t, C.phone - 0.04, C.phone + 0.3));
+  const on = s3 ? t >= C.print + 0.7 : t >= C.up && t < C.phone + 0.3; disp(el, on); if (!on) return;
   tf(el, 0, y, s3 ? 0.92 : 1);
-  if (s3) off = -(PITCH + TY) * (1 - crit(t - C.lands - 0.5, 14));
-  src($('tl'), A + (!s3 && t >= tap ? 'counter_ready' : 'counter_wait') + '.png'); tf($('tl'), 0, TY + off - CROP * TK);
-  const hl = $('thl'), a = s3 ? C.lands + 0.86 : tap;
-  show(hl, t >= a); hl.style.top = TY + 3 * TK + 'px'; hl.style.height = 102 * TK + 'px'; hl.style.opacity = (1 - 0.75 * nm(t, a + 1.2, a + 1.8)) * Math.min(1, (t - a) * 8);
-  tf(hl, 0, 0, 1.04 - 0.04 * crit(t - a, 22));
-  const b = M.readyBtn, pr = $('tpress'), rp = $('trip'), bx = TX + b.x * TK, by = TY + (b.y + 1.2 - CROP) * TK, bw = b.w * TK, bh = b.h * TK;
-  show(pr, !s3 && t >= tap - 0.2 && t < tap);
+  const a = s3 ? C.lands + 0.5 : tap + 0.06;                          // the screen changes: the order arrives / the panel answers the tap
+  const sc = s3 ? 0 : SCROLL * eio(nm(t, a, a + 0.4));
+  const mix = s3 ? nm(t, a, a + 0.14) : nm(sc, SCROLL * 0.5, SCROLL * 0.72);     // the new state fades in (once today's totals have left the screen)
+  src($('tl'), KA + (s3 ? 'kasa_before' : 'kasa_new') + '.png'); src($('tl2'), KA + (s3 ? 'kasa_new' : 'kasa_ready') + '.png');
+  tf($('tl'), 0, -sc); tf($('tl2'), 0, -sc); $('tl2').style.opacity = mix;
+  const r = s3 ? K.tile : K.readyTile, hl = $('thl'), h0 = s3 ? a + 0.1 : a + 0.34;
+  show(hl, t >= h0); hl.style.left = r.x * KS - 7 + 'px'; hl.style.top = r.y * KS - 7 - sc + 'px'; hl.style.width = r.w * KS + 14 + 'px'; hl.style.height = r.h * KS + 14 + 'px';
+  hl.style.opacity = (1 - 0.75 * nm(t, h0 + 1.2, h0 + 1.8)) * Math.min(1, (t - h0) * 8);
+  tf(hl, 0, 0, 1.06 - 0.06 * crit(t - h0, 22));
+  const b = K.readyBtn, pr = $('tpress'), rp = $('trip'), bx = b.x * KS, by = b.y * KS, bw = b.w * KS, bh = b.h * KS;
+  show(pr, !s3 && t >= tap - 0.2 && t < tap + 0.08);
   pr.style.left = bx + 'px'; pr.style.top = by + 'px'; pr.style.width = bw + 'px'; pr.style.height = bh + 'px'; pr.style.borderRadius = bh / 2 + 'px';
   pr.style.opacity = 0.28 * eo(nm(t, tap - 0.2, tap - 0.1));
   const g = eo(nm(t, tap - 0.05, tap + 0.5)), d = 60 + 260 * g; show(rp, !s3 && t >= tap - 0.05 && t < tap + 0.5);
-  rp.style.left = bx + bw / 2 - d / 2 + 'px'; rp.style.top = by + bh / 2 - d / 2 + 'px'; rp.style.width = rp.style.height = d + 'px'; rp.style.opacity = 1 - g;
+  rp.style.left = bx + bw / 2 - d / 2 + 'px'; rp.style.top = by + bh / 2 - d / 2 - sc + 'px'; rp.style.width = rp.style.height = d + 'px'; rp.style.opacity = 1 - g;
 }
