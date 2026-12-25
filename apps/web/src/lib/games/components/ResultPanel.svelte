@@ -1,7 +1,10 @@
 <script lang="ts">
   // End of a round, shared by all two-player games: who won and why, a small celebration,
-  // rematch (both must agree), a new opponent, or back to the library.
+  // rematch (both must agree), a new opponent, or back to the library. On a shared phone it
+  // names the winner ("Player 1 won!") and both people celebrate.
+  import { fmt } from '@hopsira/i18n';
   import type { GameRoom } from '../room.svelte';
+  import { isShared, seatName } from '../seats';
   import { getSession } from '../session.svelte';
 
   let {
@@ -17,10 +20,15 @@
   const v = $derived(room.view!);
   const r = $derived(v.result);
   const them = $derived(v.you === 0 ? 1 : 0);
-  const outcome = $derived(!r ? 'closed' : r.draw || r.winner === null ? 'draw' : r.winner === v.you ? 'win' : 'lose');
-  const title = $derived(
-    !r ? g.closed : outcome === 'win' ? g.win : outcome === 'lose' ? g.lose : r.reason === 'order_ready' ? g.closed : g.draw,
+  const shared = $derived(isShared(v));
+  const outcome = $derived(
+    !r ? 'closed' : r.draw || r.winner === null ? 'draw' : shared || r.winner === v.you ? 'win' : 'lose',
   );
+  const title = $derived.by(() => {
+    if (!r) return g.closed;
+    if (shared && r.winner !== null) return fmt(g.playerWon, { name: seatName(v, r.winner, s.g) });
+    return outcome === 'win' ? g.win : outcome === 'lose' ? g.lose : r.reason === 'order_ready' ? g.closed : g.draw;
+  });
   const reason = $derived.by(() => {
     if (!r) return null;
     if (r.reason === 'left') return outcome === 'win' ? g.reasonLeft : g.reasonLeftYou;
@@ -36,7 +44,7 @@
   const theyAsked = $derived(v.players[them]?.rematch ?? false);
 </script>
 
-<section class="result" data-outcome={outcome} data-testid="result" aria-live="assertive">
+<section class="result" data-outcome={outcome} data-winner={r?.winner ?? ''} data-testid="result" aria-live="assertive">
   {#if outcome === 'win'}
     <div class="confetti" aria-hidden="true">
       {#each Array.from({ length: 14 }, (_, i) => i) as i (i)}<i style:--k={i}></i>{/each}
@@ -55,7 +63,7 @@
         <button class="btn btn-primary" onclick={() => room.rematch()} disabled={room.busy} data-testid="rematch">{g.rematch}</button>
       {/if}
     {/if}
-    <button class="btn btn-secondary" onclick={onNewOpponent} disabled={room.busy} data-testid="new-opponent">{v.kind === 'computer' ? g.changeLevel : g.newOpponent}</button>
+    <button class="btn btn-secondary" onclick={onNewOpponent} disabled={room.busy} data-testid="new-opponent">{v.kind === 'computer' ? g.changeLevel : shared ? g.changeMode : g.newOpponent}</button>
     <a class="btn btn-quiet" href={s.href('/games')} data-testid="to-library">{s.g.shell.library}</a>
   </div>
 </section>

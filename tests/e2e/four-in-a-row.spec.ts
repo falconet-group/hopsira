@@ -53,10 +53,10 @@ test('Four in a Row against the computer: no network room, the computer answers,
   const t = await demoToken(request);
   await page.goto(`/demo/o/${t}/games/four-in-a-row`);
   await expect(page.getByTestId('vs-computer')).toBeVisible();
-  // Tic-Tac-Toe has no computer opponent, so its lobby has no levels.
-  await page.goto(`/demo/o/${t}/games/tic-tac-toe`);
-  await expect(page.getByTestId('lobby')).toBeVisible();
-  await expect(page.getByTestId('vs-computer')).toHaveCount(0);
+  // Snake and Ladders has a computer too, but no levels: the die decides every move.
+  await page.goto(`/demo/o/${t}/games/snake-and-ladders`);
+  await expect(page.getByTestId('vs-computer')).toBeVisible();
+  await expect(page.locator('[data-testid="level"]')).toHaveCount(0);
   await page.goto(`/demo/o/${t}/games/four-in-a-row`);
 
   await page.locator('[data-testid="level"][data-level="easy"]').click();
