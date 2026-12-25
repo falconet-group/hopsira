@@ -18,18 +18,20 @@ Last updated: 17 December 2026. Branch `claude/games-platform-cb1ae2`, pull requ
 
 | Game | Mode | State |
 |---|---|---|
-| Tic-Tac-Toe | 1v1 | **Playable.** Matchmaking, private code, turn timer, rematch, disconnect handling, Ready mid-game, ElevenLabs sounds |
-| Four in a Row | 1v1 and computer | **Playable.** 7 × 6, 30 s a move; quick match, friend code, rematch, Ready handling as the other 1v1 games. Against the computer: Kolay, Orta, Zor (looks 2, 4 or 6 moves ahead), thinks in a Web Worker, needs no network, no turn clock |
-| Snake and Ladders | 1v1 | **Playable.** 10 × 10 board, 9 ladders and 8 snakes; the server rolls the die so no phone can pick its number; reaching or passing 100 wins (no exact roll) and no extra roll on a 6, so a round is about 40 rolls in all; 20 s a roll; same matchmaking, codes, rematch and Ready handling as the other 1v1 games |
+| Tic-Tac-Toe | 1v1, same phone and computer | **Playable.** Matchmaking, private code, turn timer, rematch, disconnect handling, Ready mid-game, ElevenLabs sounds. Against the computer: Zor plays perfectly and never loses, Orta wins or blocks one move ahead and sometimes slips, Kolay mostly plays anywhere |
+| Four in a Row | 1v1, same phone and computer | **Playable.** 7 × 6, 30 s a move; quick match, friend code, rematch, Ready handling as the other 1v1 games. Against the computer: Kolay, Orta, Zor (looks 2, 4 or 6 moves ahead), thinks in a Web Worker, needs no network, no turn clock |
+| Snake and Ladders | 1v1, same phone and computer | **Playable.** 10 × 10 board, 9 ladders and 8 snakes; the server rolls the die so no phone can pick its number; reaching or passing 100 wins (no exact roll) and no extra roll on a 6, so a round is about 40 rolls in all; 20 s a roll; same matchmaking, codes, rematch and Ready handling as the other 1v1 games. Against the computer without levels: the die decides every move, so levels would mean nothing, and the lobby says so |
 | Snake | Solo | **Playable.** Runs on the phone, no network. Swipe, arrow keys or WASD, optional on-screen arrows; faster every 5 points; walls end the game unless "go through walls" is ticked; best score kept on the phone for each wall rule; pauses for the Ready alert and when the page is hidden |
 | 2048 | Solo | **Playable.** Runs on the phone, no network. 4 × 4, swipe, arrow keys or WASD; tiles slide and merge with short animations; reaching 2048 shows a banner and the game can go on; best score and the game in progress kept on the phone; "New game" asks once more before throwing points away; takes no moves while the Ready alert shows |
 | Memory Match | Solo | **Playable.** Runs on the phone, no network. Kolay 6 pairs, Orta 8, Zor 10; cards show ten brand shapes (the venue's own product photos once venues can upload them); a missed pair turns back by itself or on the next tap; moves and a clock that stops for the Ready alert; fewest moves kept per level; the game in progress kept on the phone |
 | Minesweeper | Solo | **Playable.** Runs on the phone, no network. Kolay 8 × 8 with 10 mines, Orta 9 × 11 with 18, Zor 9 × 14 with 28; the first tap is always safe and opens an area; flag by holding a square, by the Bayrak switch, by right click or F; a flagged square cannot be opened by a slip; tapping a number with its flags set opens the rest; a clock that stops for the Ready alert; fastest clear kept per level; the game in progress kept on the phone |
-| Dots and Boxes | 1v1 | **Playable.** 4 × 4 boxes, 20 s a move, closing a box gives another turn; same matchmaking, codes, rematch and Ready handling as Tic-Tac-Toe |
+| Dots and Boxes | 1v1, same phone and computer | **Playable.** 4 × 4 boxes, 20 s a move, closing a box gives another turn; same matchmaking, codes, rematch and Ready handling as Tic-Tac-Toe. Against the computer: Orta takes every box it can and avoids drawing a third side, Zor also gives away the fewest boxes when it must and keeps control at the end (it won 139 of 200 test games against Orta, 22 drawn), Kolay misses boxes and draws almost anywhere |
+
+Every 1v1 game can also be played by **two people on one phone** ("İki kişi, tek telefon"): they take turns, the bar says "Sıra: Oyuncu 1" or "Oyuncu 2", and the result names the winner ("Oyuncu 1 kazandı!"). No network, no turn clock, not remembered across a reload.
 
 ## Tests
 
-117 automatic game tests pass: 79 rules and computer-opponent tests (`packages/games`), 17 API tests (`apps/api/test/games.test.ts`), 21 browser tests (`tests/e2e/games.spec.ts`, `2048.spec.ts`, `memory-match.spec.ts`, `minesweeper.spec.ts`, `dots-and-boxes.spec.ts`, `four-in-a-row.spec.ts`, `snake.spec.ts`, `snake-and-ladders.spec.ts`). The existing demo and landing browser tests still pass with the guest page rebuilt as a layout. Details and the real-phone checklist: `game-testing.md`. Screenshots: `screenshots/`.
+131 automatic game tests pass: 88 rules and computer-opponent tests (`packages/games`), 17 API tests (`apps/api/test/games.test.ts`), 26 browser tests (`tests/e2e/games.spec.ts`, `2048.spec.ts`, `memory-match.spec.ts`, `minesweeper.spec.ts`, `dots-and-boxes.spec.ts`, `four-in-a-row.spec.ts`, `same-phone.spec.ts`, `snake.spec.ts`, `snake-and-ladders.spec.ts`). The existing demo and landing browser tests still pass with the guest page rebuilt as a layout. Details and the real-phone checklist: `game-testing.md`. Screenshots: `screenshots/`.
 
 ## Known bugs
 
@@ -55,7 +57,7 @@ None open. Not yet tested on real phones.
 
 ## Next tasks
 
-1. Phase 3 is done: Four in a Row, Snake, Snake and Ladders. Snake and Ladders has no computer opponent yet; with no choices to make it would be easy to add if wanted.
+1. Phase 3 is done: Four in a Row, Snake, Snake and Ladders. Every 1v1 game now also plays on one shared phone and against the computer.
 2. Snake: the spec asks for 60 fps on a mid-range Android (a Playwright trace with the CPU slowed 4 times). Not measured yet; the board is one canvas redrawn only when the snake moves, so it should be light.
 3. Phase 4 is done: 2048, Memory Match, Minesweeper. All eight games in the brief are playable.
 4. Sounds and card art for every game already exist.
