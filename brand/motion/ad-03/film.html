@@ -1,0 +1,114 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Hopsira ad 03</title>
+<style>
+@font-face { font-family: Manrope; src: url('../../fonts/Manrope%5Bwght%5D.ttf'); font-weight: 200 800; }
+html, body { margin: 0; background: #14143C; }
+#film { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #14143C;
+  font-family: Manrope, sans-serif; color: #14143C; font-weight: 800; letter-spacing: -0.02em; }
+#film.rtl { letter-spacing: 0; }
+#film * { position: absolute; box-sizing: border-box; margin: 0; }
+.full { left: 0; top: 0; width: 1080px; height: 1920px; }
+.t { white-space: nowrap; line-height: 1.12; left: 0; width: 1080px; text-align: center; }
+#live { object-fit: cover; }
+#shade { background: linear-gradient(180deg, rgb(10 10 30 / 0.55) 0, rgb(10 10 30 / 0) 26%, rgb(10 10 30 / 0) 62%, rgb(10 10 30 / 0.7) 100%); }
+.bub { left: 0; top: 0; padding: 22px 40px; border-radius: 48px; background: #fff; color: #14143C; font-size: 54px; white-space: nowrap;
+  box-shadow: 0 14px 34px rgb(0 0 0 / 0.28); transform-origin: 20% 100%; }
+#b4 { padding: 34px 58px; border-radius: 70px; background: #FF5A20; color: #fff; font-size: 96px; transform-origin: 50% 50%; }
+.hd { color: #fff; font-size: 108px; text-shadow: 0 6px 30px rgb(0 0 0 / 0.45); }
+#logo { overflow: visible; }
+#buz { left: 290px; top: 730px; width: 500px; height: 500px; overflow: visible; }
+#prn { left: 290px; top: 250px; width: 500px; height: 230px; }
+#prnB { left: 0; top: 0; width: 500px; height: 210px; border-radius: 40px; background: #14143C; }
+#prnT { left: 36px; top: 30px; width: 428px; height: 26px; border-radius: 13px; background: #2B2B66; }
+#prnS { left: 60px; top: 176px; width: 380px; height: 18px; border-radius: 9px; background: #07071A; }
+#prnL { left: 420px; top: 96px; width: 26px; height: 26px; border-radius: 50%; background: #FF5A20; }
+#rcClip { left: 370px; top: 438px; width: 340px; height: 420px; overflow: hidden; }
+#rc { left: 0; top: 0; width: 340px; height: 400px; background: #fff; border-radius: 0 0 10px 10px; }
+#rc i { left: 40px; height: 12px; border-radius: 6px; background: #D9D9E2; }
+#rc u { left: 30px; top: 146px; width: 280px; height: 0; border-top: 4px dashed #C6C6D2; }
+#rcL { left: 0; top: 170px; width: 340px; text-align: center; font-size: 26px; font-weight: 700; color: #6B6B80; letter-spacing: 0.08em; }
+#rcN { left: 0; top: 196px; width: 340px; text-align: center; font-size: 160px; line-height: 1; color: #14143C; }
+#chip { left: 0; top: 0; width: 190px; height: 130px; border-radius: 40px; background: #fff; color: #14143C; font-size: 92px; line-height: 130px; text-align: center;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.3); }
+#tab { left: 100px; top: 0; width: 880px; height: 560px; border-radius: 46px; background: #07071A; box-shadow: 0 30px 70px rgb(10 10 40 / 0.35); transform-origin: 50% 0; }
+#tscr { left: 20px; top: 20px; width: 840px; height: 520px; border-radius: 28px; overflow: hidden; background: rgb(20, 20, 60); }
+#tl { left: 0; top: 0; width: 840px; display: block; }
+#thl { left: 0; top: 0; width: 840px; border: 8px solid #FF5A20; border-radius: 26px; }
+#tpress { background: #000; } #trip { border: 10px solid #fff; border-radius: 50%; }
+#okb { left: 0; top: 0; width: 130px; height: 130px; border-radius: 50%; background: #fff; box-shadow: 0 12px 30px rgb(0 0 0 / 0.3); }
+#okb svg { left: 27px; top: 27px; width: 76px; height: 76px; }
+#qr { left: 300px; top: 300px; width: 480px; height: 640px; transform-origin: 240px 320px; }
+#qrC { left: 0; top: 0; width: 480px; height: 520px; border-radius: 44px; background: #14143C; }
+#qrW { left: 50px; top: 44px; width: 380px; height: 380px; border-radius: 26px; background: #fff; }
+#qrW svg { left: 29px; top: 29px; width: 322px; height: 322px; }
+#qrM { left: 215px; top: 444px; width: 50px; height: 50px; }
+#qrF { left: 195px; top: 518px; width: 90px; height: 80px; background: #14143C; }
+#qrB { left: 90px; top: 590px; width: 300px; height: 36px; border-radius: 18px; background: #14143C; }
+#phone { left: 222px; top: 440px; width: 636px; height: 1334px; border-radius: 96px; background: #0B0B14; transform-origin: 318px 667px;
+  box-shadow: 0 40px 90px rgb(10 10 40 / 0.3); }
+#scr { left: 18px; top: 18px; width: 600px; height: 1298px; border-radius: 80px; overflow: hidden; background: #F1F1F6; }
+#scr img { left: 0; top: 0; width: 600px; display: block; }
+#sCam { left: 0; top: 0; width: 600px; height: 1298px; background: #0E0E16; }
+#camW { left: 110px; top: 420px; width: 380px; height: 380px; border-radius: 26px; background: #fff; }
+#camW svg { left: 29px; top: 29px; width: 322px; height: 322px; }
+#camF { left: 70px; top: 380px; width: 460px; height: 460px; }
+#camL { left: 86px; top: 0; width: 428px; height: 8px; border-radius: 4px; background: #FF5A20; box-shadow: 0 0 26px #FF5A20; }
+#hl { border: 8px solid #FF5A20; border-radius: 40px; }
+#press { background: #000; }
+#island { left: 223px; top: 36px; width: 190px; height: 56px; border-radius: 28px; background: #0B0B14; }
+#arcs { left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 1107px; overflow: visible; }
+#arcs path { fill: none; stroke: #fff; stroke-width: 14; stroke-linecap: round; }
+.star { left: 0; top: 0; width: 130px; height: 130px; filter: drop-shadow(0 8px 0 rgb(20 20 60 / 0.22)); }
+.no { left: 0; top: 0; width: 1080px; height: 1920px; }
+.no .ic { left: 280px; top: 400px; width: 520px; height: 520px; overflow: visible; }
+.no .x { left: 700px; top: 350px; width: 210px; height: 210px; }
+.no .tx { top: 1010px; font-size: 128px; }
+.fin { font-size: 104px; color: #14143C; }
+#cta { top: 1050px; font-size: 54px; font-weight: 700; letter-spacing: 0; color: #14143C; }
+#handle { top: 1150px; font-size: 72px; font-weight: 700; letter-spacing: 0; color: #FF5A20; direction: ltr; }
+#cap { left: 70px; width: 940px; bottom: 330px; text-align: center; }
+#cap * { position: static; }
+#capIn { display: inline-block; padding: 20px 38px 24px; border-radius: 40px; background: #14143C; color: #fff; font-size: 56px; line-height: 1.22;
+  font-weight: 700; letter-spacing: -0.01em; box-shadow: 0 0 0 3px rgb(255 255 255 / 0.22), 0 14px 34px rgb(0 0 0 / 0.3); text-wrap: balance; }
+#film.rtl #capIn { letter-spacing: 0; font-size: 60px; }
+#capIn .hi { color: #FF7A45; }
+</style></head>
+<body>
+<div id="film">
+  <div id="bg0" class="full"></div>
+  <img id="live" class="full"><div id="shade" class="full"></div>
+  <div id="bg1" class="full"></div>
+  <div class="bub" id="b1"></div><div class="bub" id="b2"></div><div class="bub" id="b3"></div><div class="bub" id="b4"></div>
+  <div id="hd1" class="t hd" style="top:250px"></div><div id="hd2" class="t hd" style="top:376px"></div>
+  <div id="logoHost"></div>
+  <svg id="buz" viewBox="0 0 54 54"><rect x="4" y="4" width="46" height="46" rx="13" fill="#2F2F74"/><circle cx="27" cy="29" r="13" fill="none" stroke="#FF5A20" stroke-width="3.4"/>
+    <text x="27" y="34.2" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="Manrope">42</text><circle id="buzL" cx="27" cy="10.5" r="2.6" fill="#FF5A20"/></svg>
+  <div id="prn"><div id="prnB"></div><div id="prnT"></div><div id="prnL"></div><div id="prnS"></div></div>
+  <div id="rcClip"><div id="rc"><i style="top:40px;width:260px"></i><i style="top:72px;width:200px"></i><i style="top:104px;width:230px"></i><u></u>
+    <div id="rcL"></div><div id="rcN">42</div></div></div>
+  <div id="tab"><div id="tscr"><img id="tl"><div id="thl"></div><div id="tpress"></div><div id="trip"></div></div></div>
+  <div id="chip">42</div>
+  <div id="okb"><svg viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11" fill="none" stroke="#FF5A20" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div id="qr"><div id="qrF"></div><div id="qrB"></div><div id="qrC"></div><div id="qrW"><svg id="qrS" viewBox="0 0 23 23"></svg></div><img id="qrM" src="assets/hopsira-mark-reversed.svg"></div>
+  <svg id="arcs" viewBox="0 0 1080 1920">
+    <path class="arc" pathLength="1" d="M176 960 Q130 1107 176 1254"/><path class="arc" pathLength="1" d="M112 880 Q40 1107 112 1334"/>
+    <path class="arc" pathLength="1" d="M904 960 Q950 1107 904 1254"/><path class="arc" pathLength="1" d="M968 880 Q1040 1107 968 1334"/>
+  </svg>
+  <div id="phone">
+    <div id="scr">
+      <div id="sCam"><div id="camW"><svg id="camS" viewBox="0 0 23 23"></svg></div>
+        <svg id="camF" viewBox="0 0 460 460"><path d="M10 110V40a30 30 0 0 1 30-30h70M350 10h70a30 30 0 0 1 30 30v70M450 350v70a30 30 0 0 1-30 30h-70M110 450H40a30 30 0 0 1-30-30v-70" fill="none" stroke="#FF5A20" stroke-width="14" stroke-linecap="round"/></svg>
+        <div id="camL"></div></div>
+      <img id="sEntry"><img id="sWait"><img id="sHub"><div id="hl"></div><img id="sGame"><img id="sReady"><img id="sThanks"><div id="press"></div>
+    </div>
+    <div id="island"></div>
+  </div>
+  <div id="stars"></div>
+  <div class="no" id="n1"></div><div class="no" id="n2"></div><div class="no" id="n3"></div>
+  <div id="f1" class="t fin" style="top:610px"></div><div id="f2" class="t fin" style="top:740px"></div>
+  <div id="cta" class="t"></div><div id="handle" class="t">@hopsira.tr</div>
+  <div id="cap"><div id="capIn"></div></div>
+</div>
+<script src="logo.js"></script><script src="engine.js"></script><script src="copy.js"></script><script src="meta.js"></script>
+<script src="parts.js"></script><script src="scenes.js"></script>
+</body></html>

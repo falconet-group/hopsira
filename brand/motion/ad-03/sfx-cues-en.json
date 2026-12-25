@@ -1,0 +1,579 @@
+{
+ "video": "D:/claude-tmp/claude/s/511079251034/scratchpad/ad3/pv_en.mp4",
+ "keep_audio": "yes",
+ "cues": [
+  {
+   "t": 0.5,
+   "label": "question bubble 1",
+   "file": "D:/hopsira/brand/motion/sfx_clips/pop_1.wav",
+   "role": "pop",
+   "gain_db": -11,
+   "pitch": 0
+  },
+  {
+   "t": 1.15,
+   "label": "question bubble 2",
+   "file": "D:/hopsira/brand/motion/sfx_clips/pop_1.wav",
+   "role": "pop",
+   "gain_db": -11,
+   "pitch": 2
+  },
+  {
+   "t": 1.75,
+   "label": "question bubble 3",
+   "file": "D:/hopsira/brand/motion/sfx_clips/pop_1.wav",
+   "role": "pop",
+   "gain_db": -11,
+   "pitch": 4
+  },
+  {
+   "t": 2.76,
+   "label": "the big question",
+   "file": "D:/hopsira/brand/motion/sfx_clips/pop_2.wav",
+   "role": "pop",
+   "gain_db": -6
+  },
+  {
+   "t": 2.76,
+   "label": "cut to the barista",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/whoosh_air.wav",
+   "role": "whoosh",
+   "gain_db": -12,
+   "anchor": "start"
+  },
+  {
+   "t": 4,
+   "label": "bubbles leave, cut to her table",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/whoosh_swing.wav",
+   "role": "whoosh",
+   "gain_db": -8,
+   "anchor": "start"
+  },
+  {
+   "t": 6.12,
+   "label": "navy opens",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/whoosh_swipe.wav",
+   "role": "whoosh",
+   "gain_db": -7,
+   "anchor": "start"
+  },
+  {
+   "t": 6.27,
+   "label": "logo writes on",
+   "file": "D:/hopsira/brand/motion/sfx_clips/stroke_a.wav",
+   "role": "whoosh",
+   "gain_db": -6,
+   "anchor": "start",
+   "fit_dur": 0.45
+  },
+  {
+   "t": 6.57,
+   "label": "dot under the h",
+   "file": "D:/hopsira/brand/motion/sfx_clips/pop_1.wav",
+   "role": "pop",
+   "gain_db": -9
+  },
+  {
+   "t": 6.62,
+   "label": "buzzer pops in",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/bubble.wav",
+   "role": "pop",
+   "gain_db": -10
+  },
+  {
+   "t": 7.45,
+   "label": "buzzer shakes",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/vibrate_short.wav",
+   "role": "hit",
+   "gain_db": -13
+  },
+  {
+   "t": 8.29,
+   "label": "buzzer turns into the phone",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/whoosh_swing.wav",
+   "role": "whoosh",
+   "gain_db": -9,
+   "anchor": "start",
+   "pitch": 3
+  },
+  {
+   "t": 8.65,
+   "label": "phone rings",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/ding.wav",
+   "role": "chime",
+   "gain_db": -12
+  },
+  {
+   "t": 8.65,
+   "label": "phone buzz",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/vibrate_short.wav",
+   "role": "hit",
+   "gain_db": -13
+  },
+  {
+   "t": 9.6,
+   "label": "phone buzz again",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/vibrate_short.wav",
+   "role": "hit",
+   "gain_db": -15
+  },
+  {
+   "t": 10.96,
+   "label": "orange opens, printer drops in",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/whoosh_air.wav",
+   "role": "whoosh",
+   "gain_db": -9,
+   "anchor": "start"
+  },
+  {
+   "t": 11.26,
+   "label": "printer feeds",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/paper_slide.wav",
+   "role": "whoosh",
+   "gain_db": -11,
+   "anchor": "start",
+   "max_dur": 0.17,
+   "pitch": 0
+  },
+  {
+   "t": 11.46,
+   "label": "printer feeds",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/paper_slide.wav",
+   "role": "whoosh",
+   "gain_db": -11,
+   "anchor": "start",
+   "max_dur": 0.17,
+   "pitch": 1
+  },
+  {
+   "t": 11.66,
+   "label": "printer feeds",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/paper_slide.wav",
+   "role": "whoosh",
+   "gain_db": -11,
+   "anchor": "start",
+   "max_dur": 0.17,
+   "pitch": 0
+  },
+  {
+   "t": 11.66,
+   "label": "counter screen rises",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/whoosh_swipe.wav",
+   "role": "whoosh",
+   "gain_db": -12,
+   "anchor": "start"
+  },
+  {
+   "t": 11.86,
+   "label": "printer feeds",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/paper_slide.wav",
+   "role": "whoosh",
+   "gain_db": -11,
+   "anchor": "start",
+   "max_dur": 0.17,
+   "pitch": 1
+  },
+  {
+   "t": 12.06,
+   "label": "printer feeds",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/paper_slide.wav",
+   "role": "whoosh",
+   "gain_db": -11,
+   "anchor": "start",
+   "max_dur": 0.17,
+   "pitch": 0
+  },
+  {
+   "t": 12.26,
+   "label": "printer feeds",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/paper_slide.wav",
+   "role": "whoosh",
+   "gain_db": -11,
+   "anchor": "start",
+   "max_dur": 0.17,
+   "pitch": 1
+  },
+  {
+   "t": 12.46,
+   "label": "printer feeds",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/paper_slide.wav",
+   "role": "whoosh",
+   "gain_db": -11,
+   "anchor": "start",
+   "max_dur": 0.17,
+   "pitch": 0
+  },
+  {
+   "t": 13.71,
+   "label": "number flies to the list",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/whoosh_swing.wav",
+   "role": "whoosh",
+   "gain_db": -11,
+   "anchor": "start",
+   "pitch": 4
+  },
+  {
+   "t": 14.09,
+   "label": "order lands",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/glass_ding.wav",
+   "role": "chime",
+   "gain_db": -9
+  },
+  {
+   "t": 14.09,
+   "label": "order lands",
+   "file": "D:/hopsira/brand/motion/sfx_clips/pop_1.wav",
+   "role": "pop",
+   "gain_db": -8
+  },
+  {
+   "t": 16.28,
+   "label": "tick: nothing typed",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/ding.wav",
+   "role": "chime",
+   "gain_db": -11,
+   "pitch": 3
+  },
+  {
+   "t": 18.48,
+   "label": "paper opens",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/whoosh_air.wav",
+   "role": "whoosh",
+   "gain_db": -9,
+   "anchor": "start"
+  },
+  {
+   "t": 18.53,
+   "label": "QR stand pops",
+   "file": "D:/hopsira/brand/motion/sfx_clips/pop_2.wav",
+   "role": "pop",
+   "gain_db": -9
+  },
+  {
+   "t": 20.08,
+   "label": "code read",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/glass_ding.wav",
+   "role": "chime",
+   "gain_db": -11,
+   "pitch": 5
+  },
+  {
+   "t": 20.38,
+   "label": "number page slides in",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/whoosh_swipe.wav",
+   "role": "whoosh",
+   "gain_db": -11,
+   "anchor": "start"
+  },
+  {
+   "t": 20.88,
+   "label": "4",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/key.wav",
+   "role": "click",
+   "gain_db": -6
+  },
+  {
+   "t": 21.13,
+   "label": "2",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/key.wav",
+   "role": "click",
+   "gain_db": -6,
+   "pitch": 1
+  },
+  {
+   "t": 21.74,
+   "label": "tap Track",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/key_enter.wav",
+   "role": "click",
+   "gain_db": -6
+  },
+  {
+   "t": 21.74,
+   "label": "waiting page slides in",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/whoosh_swipe.wav",
+   "role": "whoosh",
+   "gain_db": -11,
+   "anchor": "start"
+  },
+  {
+   "t": 22.94,
+   "label": "tap the games card",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/click.wav",
+   "role": "click",
+   "gain_db": -6
+  },
+  {
+   "t": 22.94,
+   "label": "games page slides in",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/whoosh_swipe.wav",
+   "role": "whoosh",
+   "gain_db": -11,
+   "anchor": "start",
+   "pitch": 2
+  },
+  {
+   "t": 23.24,
+   "label": "list scrolls",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/paper_slide.wav",
+   "role": "whoosh",
+   "gain_db": -10,
+   "anchor": "start",
+   "max_dur": 0.5
+  },
+  {
+   "t": 23.75,
+   "label": "zoom to the wait time",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/whoosh_air.wav",
+   "role": "whoosh",
+   "gain_db": -13,
+   "anchor": "start"
+  },
+  {
+   "t": 23.85,
+   "label": "wait time outlined",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/tick.wav",
+   "role": "click",
+   "gain_db": -6
+  },
+  {
+   "t": 25.94,
+   "label": "counter screen drops in",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/whoosh_air.wav",
+   "role": "whoosh",
+   "gain_db": -10,
+   "anchor": "start"
+  },
+  {
+   "t": 27.36,
+   "label": "cashier taps Ready",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/key_enter.wav",
+   "role": "click",
+   "gain_db": -4
+  },
+  {
+   "t": 27.36,
+   "label": "Ready",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/glass_ding.wav",
+   "role": "chime",
+   "gain_db": -12
+  },
+  {
+   "t": 28.19,
+   "label": "phone comes forward",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/whoosh_swing.wav",
+   "role": "whoosh",
+   "gain_db": -9,
+   "anchor": "start"
+  },
+  {
+   "t": 29.36,
+   "label": "phone rings",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/ding.wav",
+   "role": "chime",
+   "gain_db": -6
+  },
+  {
+   "t": 29.36,
+   "label": "phone buzz",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/vibrate_short.wav",
+   "role": "hit",
+   "gain_db": -8
+  },
+  {
+   "t": 30.21,
+   "label": "phone rings again",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/ding.wav",
+   "role": "chime",
+   "gain_db": -9,
+   "pitch": 2
+  },
+  {
+   "t": 30.21,
+   "label": "phone buzz again",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/vibrate_short.wav",
+   "role": "hit",
+   "gain_db": -10
+  },
+  {
+   "t": 30.97,
+   "label": "thank-you page, orange opens",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/whoosh_swipe.wav",
+   "role": "whoosh",
+   "gain_db": -9,
+   "anchor": "start"
+  },
+  {
+   "t": 31.82,
+   "label": "star 1",
+   "file": "D:/hopsira/brand/motion/sfx_clips/pop_1.wav",
+   "role": "pop",
+   "gain_db": -9,
+   "pitch": 0
+  },
+  {
+   "t": 31.91,
+   "label": "star 2",
+   "file": "D:/hopsira/brand/motion/sfx_clips/pop_1.wav",
+   "role": "pop",
+   "gain_db": -9,
+   "pitch": 2
+  },
+  {
+   "t": 32,
+   "label": "star 3",
+   "file": "D:/hopsira/brand/motion/sfx_clips/pop_1.wav",
+   "role": "pop",
+   "gain_db": -9,
+   "pitch": 4
+  },
+  {
+   "t": 32.09,
+   "label": "star 4",
+   "file": "D:/hopsira/brand/motion/sfx_clips/pop_1.wav",
+   "role": "pop",
+   "gain_db": -9,
+   "pitch": 5
+  },
+  {
+   "t": 32.18,
+   "label": "star 5",
+   "file": "D:/hopsira/brand/motion/sfx_clips/pop_1.wav",
+   "role": "pop",
+   "gain_db": -9,
+   "pitch": 7
+  },
+  {
+   "t": 32.82,
+   "label": "tap the review button",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/click.wav",
+   "role": "click",
+   "gain_db": -6
+  },
+  {
+   "t": 33.65,
+   "label": "no 1",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/whoosh_swing.wav",
+   "role": "whoosh",
+   "gain_db": -7,
+   "anchor": "start",
+   "pitch": -2
+  },
+  {
+   "t": 33.95,
+   "label": "cross lands",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/key_enter.wav",
+   "role": "click",
+   "gain_db": -5,
+   "pitch": -4
+  },
+  {
+   "t": 33.95,
+   "label": "cross lands",
+   "file": "D:/hopsira/brand/motion/sfx_clips/pop_2.wav",
+   "role": "pop",
+   "gain_db": -8
+  },
+  {
+   "t": 35.62,
+   "label": "no 2",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/whoosh_swing.wav",
+   "role": "whoosh",
+   "gain_db": -7,
+   "anchor": "start",
+   "pitch": 0
+  },
+  {
+   "t": 35.92,
+   "label": "cross lands",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/key_enter.wav",
+   "role": "click",
+   "gain_db": -5,
+   "pitch": -4
+  },
+  {
+   "t": 35.92,
+   "label": "cross lands",
+   "file": "D:/hopsira/brand/motion/sfx_clips/pop_2.wav",
+   "role": "pop",
+   "gain_db": -8
+  },
+  {
+   "t": 37.01,
+   "label": "no 3",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/whoosh_swing.wav",
+   "role": "whoosh",
+   "gain_db": -7,
+   "anchor": "start",
+   "pitch": 2
+  },
+  {
+   "t": 37.31,
+   "label": "cross lands",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/key_enter.wav",
+   "role": "click",
+   "gain_db": -5,
+   "pitch": -4
+  },
+  {
+   "t": 37.31,
+   "label": "cross lands",
+   "file": "D:/hopsira/brand/motion/sfx_clips/pop_2.wav",
+   "role": "pop",
+   "gain_db": -8
+  },
+  {
+   "t": 39.06,
+   "label": "paper opens",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/whoosh_air.wav",
+   "role": "whoosh",
+   "gain_db": -9,
+   "anchor": "start"
+  },
+  {
+   "t": 41.77,
+   "label": "logo writes on",
+   "file": "D:/hopsira/brand/motion/sfx_clips/stroke_a.wav",
+   "role": "whoosh",
+   "gain_db": -5,
+   "anchor": "start",
+   "fit_dur": 0.45
+  },
+  {
+   "t": 42.07,
+   "label": "dot under the h",
+   "file": "D:/hopsira/brand/motion/sfx_clips/pop_1.wav",
+   "role": "pop",
+   "gain_db": -8
+  },
+  {
+   "t": 42.27,
+   "label": "logo done",
+   "file": "D:/hopsira/brand/motion/sfx_clips/kalimba_c5.wav",
+   "role": "chime",
+   "gain_db": -8,
+   "layers": [
+    {
+     "dt": 0,
+     "file": "D:/hopsira/brand/motion/sfx_clips/sansula_f4.wav",
+     "role": "chime",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "t": 42.42,
+   "label": "call to action",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/tick.wav",
+   "role": "click",
+   "gain_db": -10
+  },
+  {
+   "t": 42.67,
+   "label": "handle",
+   "file": "D:/hopsira/brand/motion/ad-01/sfx_clips/tick.wav",
+   "role": "click",
+   "gain_db": -10,
+   "pitch": 2
+  }
+ ]
+}
