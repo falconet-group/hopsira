@@ -10,7 +10,6 @@
   import SiteHeader from '$lib/components/SiteHeader.svelte';
   import Compare from '$lib/components/landing/Compare.svelte';
   import Closing from '$lib/components/landing/Closing.svelte';
-  import Loyalty from '$lib/components/landing/Loyalty.svelte';
   import Wallet from '$lib/components/landing/Wallet.svelte';
   import Bento from '$lib/components/landing/Bento.svelte';
   import Hero from '$lib/components/landing/Hero.svelte';
@@ -94,8 +93,6 @@
     <Story {m} {locale} />
 
     <Closing {m} />
-
-    <Loyalty {m} />
 
     <Wallet {m} />
 

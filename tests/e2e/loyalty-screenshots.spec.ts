@@ -86,11 +86,4 @@ test('shots', async ({ context, browser }) => {
   await arPage.getByTestId('loyalty-remove').click();
   await arPage.getByTestId('loyalty').screenshot({ path: `${dir}/13-arabic-delete-confirm.png` });
   await ar.close();
-
-  // The landing section, now without the "design example" note.
-  const land = await context.newPage();
-  await land.goto('/#loyalty');
-  await land.getByTestId('loyalty-section').scrollIntoViewIfNeeded();
-  await land.waitForTimeout(2500);
-  await land.getByTestId('loyalty-section').screenshot({ path: `${dir}/14-landing-section.png` });
 });

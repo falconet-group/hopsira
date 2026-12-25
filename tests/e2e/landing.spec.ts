@@ -10,13 +10,10 @@ test('Turkish landing shows the promise, lira prices and honest labels', async (
   await expect(page.getByTestId('plan-free')).toContainText('Ücretsiz');
   await expect(page.getByTestId('plan-enterprise')).toContainText('Teklif ile');
   // Order tracking, the Ready alert and the games are built and say so.
-  // The stamp card works in the demo: its section no longer calls itself a design example and
-  // points to the demo.
   await expect(page.getByText('Yakında', { exact: true })).toHaveCount(0);
-  await expect(page.getByTestId('loyalty-section')).not.toContainText('Tasarım örneği');
-  await expect(page.getByTestId('loyalty-section')).toContainText('3 damga kaldı');
-  await expect(page.getByTestId('loyalty-section')).toContainText('8. damgada içeceğin bizden');
-  await expect(page.getByTestId('loyalty-try')).toHaveAttribute('href', '#demo');
+  // The separate stamp card section was removed (founder, 25 Dec 2026); the Wallet section shows the card.
+  await expect(page.getByTestId('loyalty-section')).toHaveCount(0);
+  await expect(page.getByTestId('wallet-section')).toBeVisible();
   // The platform cards and the venue-reviews placeholders were removed (founder, 17 Dec 2026).
   await expect(page.locator('#platform')).toHaveCount(0);
   await expect(page.locator('[data-testid^="feature-"]')).toHaveCount(0);
