@@ -3,6 +3,7 @@
   import LangSwitcher from '$lib/components/LangSwitcher.svelte';
   import LoyaltyPanel from '$lib/components/LoyaltyPanel.svelte';
   import TrackingCard from '$lib/components/TrackingCard.svelte';
+  import ReviewStars from '$lib/components/ReviewStars.svelte';
   import GameArt from '$lib/games/components/GameArt.svelte';
   import { isPlayable } from '$lib/games/registry';
   import { getSession } from '$lib/games/session.svelte';
@@ -32,8 +33,8 @@
       <div class="box thanks" data-testid="thanks">
         <h1>{m.guest.thanks}</h1>
         {#if s.order.reviewUrl}
-          <a class="btn btn-primary" href={s.order.reviewUrl} target="_blank" rel="noopener noreferrer" data-testid="review"
-            >{m.guest.review}</a
+          <a class="btn btn-primary rv" href={s.order.reviewUrl} target="_blank" rel="noopener noreferrer" data-testid="review"
+            >{m.guest.review}<ReviewStars /></a
           >
         {:else}
           <p class="tip" data-testid="review-demo">{m.guest.reviewDemoThanks}</p>
@@ -55,8 +56,8 @@
         {#if s.order.status === 'ready' && !s.showTakeover}
           <p class="unlocked" role="status" data-testid="ack">✓ {m.guest.acknowledged}</p>
           {#if s.order.reviewUrl}
-            <a class="btn btn-primary" href={s.order.reviewUrl} target="_blank" rel="noopener noreferrer" data-testid="review"
-              >{m.guest.review}</a
+            <a class="btn btn-primary rv" href={s.order.reviewUrl} target="_blank" rel="noopener noreferrer" data-testid="review"
+              >{m.guest.review}<ReviewStars /></a
             >
           {:else}
             <p class="tip" data-testid="review-demo">{m.guest.reviewDemo}</p>
@@ -103,6 +104,11 @@
 </div>
 
 <style>
+  .rv {
+    flex-direction: column;
+    gap: 3px;
+    padding-block: 9px;
+  }
   .page {
     min-height: 100dvh;
     display: grid;
